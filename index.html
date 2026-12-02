@@ -214,6 +214,27 @@ main { padding-block: 10px 40px; }
 .about p { margin: 0 0 12px; color: var(--soft); max-width: 62ch; }
 @media (max-width: 600px) { .about { grid-template-columns: 1fr; justify-items: center; text-align: center; } .about .actions { justify-content: center; } }
 
+/* ===== 密碼視窗 ===== */
+.card.locked { cursor: pointer; }
+.card.locked:hover .go.lock { color: var(--accent); }
+.pw { width: min(380px, calc(100% - 32px)); border: 0; padding: 28px 24px 24px; border-radius: calc(var(--r) + 4px); text-align: center; color: var(--ink);
+  background: var(--surface); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 0 0 1px var(--line), 0 30px 80px rgba(0,0,0,.45); }
+.pw[open] { animation: pop .3s cubic-bezier(.2, .8, .2, 1); }
+@keyframes pop { from { opacity: 0; transform: scale(.92) translateY(10px); } }
+.pw::backdrop { background: rgba(5, 8, 25, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.pw-x { position: absolute; top: 10px; right: 12px; border: 0; background: none; color: var(--muted); font-size: 18px; cursor: pointer; padding: 6px; }
+.pw-lock { font-size: 40px; line-height: 1; }
+.pw h3 { margin: 8px 0 4px; font-size: 20px; font-weight: 900; }
+.pw p { margin: 0 0 14px; color: var(--soft); font-size: 14px; }
+.pw input { width: 100%; border: 2px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 10px 16px; font: inherit; font-size: 16px; text-align: center; letter-spacing: .1em; }
+.pw input:focus { outline: none; border-color: var(--accent); }
+.go-btn { margin-top: 12px; justify-content: center; padding: 9px 22px; background: var(--accent); color: var(--accent-ink); font-size: 15px; }
+.go-btn:hover { box-shadow: 0 8px 22px var(--glow); }
+.pw-msg { min-height: 22px; margin-top: 8px; font-size: 13px; color: var(--muted); }
+.pw-msg.bad { color: #FF6B8B; font-weight: 700; animation: shake .35s; }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.pw-yay { font-weight: 700; color: var(--ink) !important; }
+
 /* ===== 頁尾 ===== */
 footer { border-top: 1px solid var(--line); background: var(--foot-bg); padding-block: 22px calc(22px + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: 13px; }
 footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
@@ -233,9 +254,6 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
       <div class="me">
         <span class="kicker">PERSONAL WEBSITE</span>
         <h1>徐丙忠 <span>Ericson</span></h1>
-        <div class="actions">
-          <a class="btn yt" href="https://www.youtube.com/@ericson1617" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#E62117" d="M9.8 15.3V8.7l5.7 3.3z"/></svg>YouTube 頻道</a>
-        </div>
       </div>
       <div class="stats" aria-live="polite">
         <div><b id="stat-works">0</b><small>個作品</small></div>
@@ -274,6 +292,22 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
   </div>
 </main>
 
+<dialog class="pw" id="pw" aria-labelledby="pw-title">
+  <button class="pw-x" id="pw-close" type="button" aria-label="關閉">✕</button>
+  <div class="pw-lock" aria-hidden="true">🔒</div>
+  <h3 id="pw-title"></h3>
+  <form id="pw-form">
+    <p>這是校內使用的作品，請輸入密碼解鎖。</p>
+    <input id="pw-input" type="password" autocomplete="off" placeholder="請輸入密碼" aria-label="密碼">
+    <button class="btn go-btn" type="submit">解鎖</button>
+    <div class="pw-msg" id="pw-msg" aria-live="polite"></div>
+  </form>
+  <div id="pw-ok" hidden>
+    <p class="pw-yay">🎉 解鎖成功！這台裝置之後都不用再輸入了。</p>
+    <a class="btn go-btn" id="pw-go" target="_blank" rel="noopener">前往 <span id="pw-go-name"></span> ↗</a>
+  </div>
+</dialog>
+
 <footer>
   <div class="wrap">
     <span class="maker"><img src="assets/avatar.jpg" alt="" width="34" height="34" loading="lazy">徐丙忠 Ericson 製作</span>
@@ -294,11 +328,13 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
 
   function cardHTML(w, i) {
     const badges = (w.featured ? '<span class="badge">⭐ 精選</span>' : '') + (isNew(w) ? '<span class="badge new">NEW</span>' : '');
-    const linked = !!w.url;
-    const open = linked ? `<a class="card${w.featured ? ' featured' : ''}" href="${esc(w.url)}" target="_blank" rel="noopener"` : `<div class="card nolink${w.featured ? ' featured' : ''}" tabindex="0"`;
+    const url = w.url || unlocked[w.title] || '';
+    const linked = !!url, locked = !linked && !!w.locked;
+    const open = linked ? `<a class="card${w.featured ? ' featured' : ''}" href="${esc(url)}" target="_blank" rel="noopener"`
+      : `<div class="card nolink${locked ? ' locked' : ''}${w.featured ? ' featured' : ''}" tabindex="0"${locked ? ` role="button" aria-label="${esc(w.title)}（輸入密碼解鎖）" data-lock="${esc(w.title)}"` : ''}`;
     const go = linked
       ? '<span class="go">前往看看<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>'
-      : `<span class="go lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>${esc(w.note || '校內使用')}</span>`;
+      : `<span class="go lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>${locked ? '輸入密碼解鎖' : esc(w.note || '校內使用')}</span>`;
     return `${open} style="--d:${(i * 0.07).toFixed(2)}s" data-title="${esc(w.title)}">
       <div class="cover">${badges ? `<div class="badges">${badges}</div>` : ''}<img src="${esc(w.cover)}" alt="${esc(w.title)} 的畫面" loading="lazy" width="800" height="500"></div>
       <div class="body">
@@ -345,6 +381,42 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
     history.replaceState(null, '', current === 'all' ? location.pathname : '#' + current);
   });
   $('q').addEventListener('input', render);
+
+  // ===== 密碼解鎖（網址用密碼 AES 加密存在 works.json，密碼本身不存在網站裡）=====
+  let unlocked = {};
+  try { unlocked = JSON.parse(localStorage.getItem('ericson-unlocked') || '{}'); } catch (e) {}
+  const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  async function decrypt(lock, pw) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(lock.salt), iterations: 150000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(lock.iv) }, key, b64(lock.data)));
+  }
+  let target = null;
+  function openLock(title) {
+    target = works.find((w) => w.title === title); if (!target) return;
+    $('pw-title').textContent = target.title; $('pw-input').value = ''; $('pw-msg').textContent = ''; $('pw-msg').className = 'pw-msg';
+    $('pw-form').hidden = false; $('pw-ok').hidden = true;
+    $('pw').showModal(); setTimeout(() => $('pw-input').focus(), 50);
+  }
+  $('shelves').addEventListener('click', (e) => { const c = e.target.closest('[data-lock]'); if (c) openLock(c.dataset.lock); });
+  $('shelves').addEventListener('keydown', (e) => { const c = e.target.closest('[data-lock]'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLock(c.dataset.lock); } });
+  $('pw-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const pw = $('pw-input').value; if (!pw || !target) return;
+    $('pw-msg').textContent = '解鎖中…'; $('pw-msg').className = 'pw-msg';
+    let ok = false;
+    for (const w of works.filter((x) => x.locked)) {   // 同一組密碼可以一次解開全部
+      try { unlocked[w.title] = await decrypt(w.locked, pw); if (w === target) ok = true; } catch (err) {}
+    }
+    if (!ok) { $('pw-msg').textContent = '密碼不對喔，再試一次！'; $('pw-msg').className = 'pw-msg bad'; $('pw-input').select(); return; }
+    try { localStorage.setItem('ericson-unlocked', JSON.stringify(unlocked)); } catch (err) {}
+    render();
+    $('pw-go').href = unlocked[target.title]; $('pw-go-name').textContent = target.title;
+    $('pw-form').hidden = true; $('pw-ok').hidden = false; $('pw-go').focus();
+  });
+  $('pw-close').addEventListener('click', () => $('pw').close());
+  $('pw-go').addEventListener('click', () => setTimeout(() => $('pw').close(), 100));
+  $('pw').addEventListener('click', (e) => { if (e.target === $('pw')) $('pw').close(); });
 
   fetch('works.json', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : {}))
@@ -393,6 +465,9 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
     sunset: { stops: ['#2C2459', '#8C3B6E', '#E8644A', '#FFB04A'], stars: .3, starTop: .3, sun: { x: .5, y: .95, r: 110, c: '#FFC46B', g: 'rgba(255,120,60,.55)' }, clouds: { n: 4, c: 'rgba(120,50,100,.45)', top: .3, bottom: .7 } },
     night:  { stops: ['#0B1026', '#070A1A', '#04050C'], stars: .45, moon: { x: .82, y: .17, r: 38 } },
   };
+  // 懸浮、飄落的數學符號（顏色跟著時段）
+  const MATH = ['π', '∑', '√', '∞', '∫', 'Δ', 'θ', 'x²', '÷', '×', '+', '−', '=', '%', 'sin', 'cos', 'eˣ', 'y=ax+b', 'a²+b²=c²', '∠', '≠', '≈', '∴', 'f(x)', '½', '¾', '3.14', 'n!', 'log', '△', '○', 'λ', 'α', 'β'];
+  const MATH_COLOR = { stars: '200,215,255', dawn: '255,235,220', clear: '30,80,150', rain: '40,60,85', sunset: '255,225,200', night: '200,210,240' };
   const THEME_COLOR = { stars: '#141B5D', dawn: '#2B1B4F', clear: '#5AAEF2', rain: '#8193A7', sunset: '#2C2459', night: '#0B1026' };
   const tw = () => new Date(Date.now() + 8 * 36e5); // 台灣時間（用 UTC 欄位讀）
   function weather(slot) {
@@ -418,7 +493,7 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
   }
 
   const cv = $('sky'), ctx = cv.getContext('2d');
-  let W = 0, H = 0, theme = '', S = null, grad = null, stars = [], meteors = [], nextMeteor = 0, clouds = [], drops = [];
+  let maths = [], W = 0, H = 0, theme = '', S = null, grad = null, stars = [], meteors = [], nextMeteor = 0, clouds = [], drops = [];
   function setup() {
     S = SKIES[theme];
     grad = ctx.createLinearGradient(0, 0, 0, H);
@@ -433,6 +508,13 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
       w: (120 + Math.random() * 160) * (C.big || 1) * Math.min(1.3, Math.max(.6, W / 1200)), v: (.08 + Math.random() * .18) * (i % 2 ? 1 : .7) })) : [];
     drops = S.rain ? Array.from({ length: Math.round(W * H / 5500) }, () => ({ x: Math.random() * W, y: Math.random() * H, l: 10 + Math.random() * 14, v: 7 + Math.random() * 6 })) : [];
     meteors = [];
+    const n = Math.round(Math.max(14, Math.min(40, W * H / 36000)));
+    maths = Array.from({ length: n }, () => newMath(Math.random() * H));
+  }
+  function newMath(y) {
+    const t = MATH[Math.floor(Math.random() * MATH.length)];
+    return { t, x: Math.random() * W, y, size: (t.length > 4 ? 13 : 16) + Math.random() * 16, a: .14 + Math.random() * .22,
+      v: .15 + Math.random() * .35, sw: Math.random() * 6.28, sa: 8 + Math.random() * 18, r: (Math.random() - .5) * .6, vr: (Math.random() - .5) * .004 };
   }
   function applyTheme() {
     const t = themeNow(); if (t === theme) return;
@@ -490,6 +572,15 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
       if (!reduce) { c.x += c.v; if (c.x - c.w > W) c.x = -c.w; }
       cloud(c, S.clouds.c);
     }
+    const mc = MATH_COLOR[theme];
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (const m of maths) {
+      if (!reduce) { m.y += m.v; m.sw += .01; m.r += m.vr; if (m.y > H + 40) Object.assign(m, newMath(-40)); }
+      ctx.save(); ctx.translate(m.x + Math.sin(m.sw) * m.sa, m.y); ctx.rotate(m.r);
+      ctx.globalAlpha = m.a; ctx.fillStyle = `rgb(${mc})`;
+      ctx.font = `700 ${m.size}px "Zen Maru Gothic", "Times New Roman", serif`; ctx.fillText(m.t, 0, 0); ctx.restore();
+    }
+    ctx.globalAlpha = 1;
     if (drops.length) {
       ctx.strokeStyle = 'rgba(225,235,245,.55)'; ctx.lineWidth = 1.2; ctx.lineCap = 'round'; ctx.beginPath();
       for (const d of drops) {

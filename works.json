@@ -49,7 +49,7 @@
     {
       "title": "北政國中考試時鐘",
       "category": "school",
-      "url": "https://ericson1617.github.io/beizheng-clock/",
+      "url": "",
       "cover": "assets/works/beizheng-clock.webp",
       "desc": "教室大螢幕用的無廣告時鐘，考試時自動顯示本節科目與進度條，老師可在後台輸入考程。",
       "tags": [
@@ -57,20 +57,29 @@
         "考試",
         "分年級"
       ],
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "locked": {
+        "salt": "iy8uOyfg3RoUikl8hZfGmQ==",
+        "iv": "N7b9jRnKAcERRMlh",
+        "data": "lM9tOML0NPWsFOdnMqGDezfFp9KZVAQKnt+BMW3u1a0wtbgIAeQob7P8OsjhXYLSzX/HtW6EjotWuSK0WQ=="
+      }
     },
     {
       "title": "北政國中巡堂缺失登記",
       "category": "school",
       "url": "",
-      "note": "校內使用",
       "cover": "assets/works/patrol.webp",
       "desc": "行政巡堂時用手機就能快速登記各班的缺失，資料自動存進 Google 試算表，方便事後統計追蹤。",
       "tags": [
         "Google 試算表",
         "手機登記",
         "行政"
-      ]
+      ],
+      "locked": {
+        "salt": "EkhcdFgXT4IXPDd6xEHEgg==",
+        "iv": "fRj46qES+V/TQIqw",
+        "data": "epn/+yfeBtBMucol3puLh2pTdEdmx5KevPCePB8P0/WMp9+uppIVzOPnO/uM7OgYU0NZXnVU7BkVbFdCrmPC41CS4WJrIkSuBn6ZSAnAXO1Y8zAHf4xvUnKM6fDmQ+dz5ZkiwjSl7DL4wf+KZM9cEyCFi52cjP4p2bExxLq2FOw="
+      }
     },
     {
       "title": "軟Q的阿光 YouTube 頻道",
