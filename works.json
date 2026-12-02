@@ -1,0 +1,88 @@
+{
+  "categories": [
+    {
+      "id": "fun",
+      "name": "好玩的網站",
+      "icon": "🎮",
+      "desc": "興趣做的小網站，逛起來輕鬆又療癒。"
+    },
+    {
+      "id": "school",
+      "name": "教學與學校工具",
+      "icon": "🏫",
+      "desc": "在學校用得到的小工具，讓上課、考試更順手。"
+    },
+    {
+      "id": "video",
+      "name": "影音頻道",
+      "icon": "🎬",
+      "desc": "我拍的影片都在這裡。"
+    }
+  ],
+  "works": [
+    {
+      "title": "賽爾號Q版圖庫",
+      "category": "fun",
+      "url": "https://ericson1617.github.io/seer-q-gallery/",
+      "cover": "assets/works/seer-q-gallery.webp",
+      "desc": "收藏我畫的賽爾號Q版角色，可以搜尋、按讚、下載，還有小賽爾陪你每日一抽。",
+      "tags": [
+        "圖庫",
+        "每日一抽",
+        "星空"
+      ],
+      "date": "2026-11-26",
+      "featured": true
+    },
+    {
+      "title": "2027 舒壓日曆",
+      "category": "fun",
+      "url": "https://ericson1617.github.io/2027_Calender/",
+      "cover": "assets/works/2027-calendar.webp",
+      "desc": "2027 年每天一句不太正經的舒壓小語，選一天就能翻開那一頁。",
+      "tags": [
+        "日曆",
+        "每日一句"
+      ],
+      "date": "2026-11-29"
+    },
+    {
+      "title": "北政國中考試時鐘",
+      "category": "school",
+      "url": "https://ericson1617.github.io/beizheng-clock/",
+      "cover": "assets/works/beizheng-clock.webp",
+      "desc": "教室大螢幕用的無廣告時鐘，考試時自動顯示本節科目與進度條，老師可在後台輸入考程。",
+      "tags": [
+        "教室大屏",
+        "考試",
+        "分年級"
+      ],
+      "date": "2026-12-02"
+    },
+    {
+      "title": "北政國中巡堂缺失登記",
+      "category": "school",
+      "url": "",
+      "note": "校內使用",
+      "cover": "assets/works/patrol.webp",
+      "desc": "行政巡堂時用手機就能快速登記各班的缺失，資料自動存進 Google 試算表，方便事後統計追蹤。",
+      "tags": [
+        "Google 試算表",
+        "手機登記",
+        "行政"
+      ]
+    },
+    {
+      "title": "軟Q的阿光 YouTube 頻道",
+      "category": "video",
+      "url": "https://www.youtube.com/@ericson1617",
+      "cover": "assets/works/youtube.webp",
+      "desc": "我的 YouTube 頻道「軟Q的阿光」，歡迎訂閱、開啟小鈴鐺！",
+      "tags": [
+        "YouTube",
+        "影片"
+      ],
+      "date": "2026-11-01"
+    }
+  ]
+}

@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>徐丙忠 Ericson｜個人網站</title>
+<meta name="description" content="徐丙忠（Ericson）的個人網站：做過的網站、教學與學校工具、影片，通通收在這裡。">
+<meta name="theme-color" content="#141B5D">
+<meta property="og:title" content="徐丙忠 Ericson 的個人網站">
+<meta property="og:description" content="徐丙忠（Ericson）做過的網站、工具與影片，分類收藏在這裡。">
+<meta property="og:image" content="assets/banner.jpg">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root {
+  --sky-top: #141B5D;
+  --sky-bottom: #090A2C;
+  --surface: rgba(27, 35, 112, .72);
+  --surface-2: rgba(255, 255, 255, .06);
+  --ink: #EEF2FF;
+  --muted: #A9B4E0;
+  --line: rgba(160, 175, 255, .2);
+  --accent: #F6BE3A;
+  --accent-ink: #1B1440;
+  --cyan: #6FD3FF;
+  --font: "Zen Maru Gothic", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+  --r: 20px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; background: var(--sky-bottom); scroll-behavior: smooth; }
+body { margin: 0; background: transparent; color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.65; overflow-x: hidden; }
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font-family: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wrap { width: min(1180px, 100%); margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right)); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ===== 頁首：banner＋大頭照名片 ===== */
+.hero { padding-top: calc(env(safe-area-inset-top, 0px) + clamp(12px, 2.5vw, 28px)); }
+.banner-box { position: relative; border-radius: var(--r); overflow: hidden; box-shadow: 0 18px 50px rgba(0, 0, 0, .45), 0 0 0 1px var(--line); }
+.banner { width: 100%; height: auto; aspect-ratio: 1672 / 371; object-fit: cover; }
+.banner-box::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,10,44,0) 55%, rgba(9,10,44,.55)); pointer-events: none; }
+.card-me { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 12px 22px; padding: 0 clamp(4px, 2vw, 24px); margin-top: 14px; }
+.avatar { position: relative; z-index: 1; width: clamp(104px, 15vw, 156px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover;
+  border: 6px solid var(--sky-top); box-shadow: 0 0 0 3px var(--accent), 0 0 34px rgba(246, 190, 58, .35); background: var(--sky-top);
+  margin-top: calc(-1 * clamp(56px, 8vw, 96px)); align-self: start; }
+.me { min-width: 0; padding-bottom: 6px; }
+.kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--cyan); }
+.kicker::before { content: ""; width: 18px; height: 2px; border-radius: 2px; background: currentColor; }
+h1 { margin: 2px 0 0; font-size: clamp(28px, 5vw, 46px); font-weight: 900; line-height: 1.15; letter-spacing: .03em; text-wrap: balance; }
+h1 span { color: var(--accent); }
+.intro { margin: 6px 0 0; color: #C9D2F0; font-weight: 700; font-size: clamp(14px, 1.8vw, 16px); }
+.intro b { color: var(--accent); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 7px; border: 0; border-radius: 999px; padding: 7px 16px 7px 12px; font-size: 14px; font-weight: 700; line-height: 1.4; text-decoration: none; cursor: pointer; transition: transform .15s, background .15s, box-shadow .15s; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn:hover { transform: translateY(-2px); }
+.btn.yt { background: #E62117; color: #fff; }
+.btn.yt:hover { background: #FF2A1F; box-shadow: 0 8px 22px rgba(230, 33, 23, .35); }
+.btn.lucky { background: var(--accent); color: var(--accent-ink); }
+.btn.lucky:hover { box-shadow: 0 8px 22px rgba(246, 190, 58, .35); }
+.stats { display: flex; gap: 22px; padding-bottom: 10px; font-variant-numeric: tabular-nums; }
+.stats div { display: grid; justify-items: center; }
+.stats b { font-size: 28px; font-weight: 900; line-height: 1.1; }
+.stats small { color: var(--muted); font-size: 12px; letter-spacing: .08em; }
+@media (max-width: 760px) {
+  .card-me { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .avatar { margin-top: -18px; width: 108px; }
+  .me { padding-bottom: 0; }
+  .actions { justify-content: center; }
+  .stats { padding-bottom: 0; }
+}
+
+/* ===== 分類列 ===== */
+.bar { position: sticky; top: 0; z-index: 5; margin-top: 26px; padding-top: env(safe-area-inset-top, 0px); background: rgba(13, 17, 71, .78); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-block: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; gap: 12px; padding-block: 10px; }
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; padding: 2px; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; border: 2px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: border-color .15s, background .15s; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chip i { font-style: normal; opacity: .6; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.search { position: relative; flex: 0 1 240px; min-width: 120px; }
+.search svg { position: absolute; left: 12px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--muted); }
+.search input { width: 100%; border: 2px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 7px 14px 7px 36px; font: inherit; font-size: 14px; }
+.search input::placeholder { color: var(--muted); }
+.search input:focus { outline: none; border-color: var(--accent); }
+@media (max-width: 560px) { .bar .wrap { flex-wrap: wrap; } .search { flex-basis: 100%; } }
+
+/* ===== 作品區 ===== */
+main { padding-block: 10px 40px; }
+.shelf { padding-top: 34px; scroll-margin-top: 80px; min-width: 0; }
+@media (min-width: 900px) { #shelves { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; } .shelf { grid-column: span 2; } .shelf.half { grid-column: span 1; } .shelf.half .card.featured { grid-column: auto; flex-direction: column; } }
+.shelf-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.shelf-icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; font-size: 24px; background: linear-gradient(145deg, rgba(111, 211, 255, .22), rgba(246, 190, 58, .18)); box-shadow: inset 0 0 0 1px var(--line); }
+.shelf-head h2 { margin: 0; font-size: clamp(20px, 2.6vw, 24px); font-weight: 900; line-height: 1.25; }
+.shelf-head h2 small { margin-left: 8px; font-size: 14px; color: var(--muted); font-weight: 700; }
+.shelf-head p { margin: 0; color: var(--muted); font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+
+.card { position: relative; display: flex; flex-direction: column; min-width: 0; text-decoration: none; color: inherit; border-radius: var(--r); background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgba(0, 0, 0, .25); overflow: hidden;
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s; animation: rise .6s cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--d, 0s); }
+.card:hover { transform: translateY(-6px); box-shadow: 0 0 0 2px var(--accent), 0 18px 44px rgba(0, 0, 0, .4), 0 0 40px rgba(246, 190, 58, .18); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+.cover { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #10164F; }
+.cover img { width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.card:hover .cover img { transform: scale(1.05); }
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,10,44,0) 60%, rgba(9,10,44,.5)); }
+.badges { position: absolute; z-index: 1; top: 12px; left: 12px; display: flex; gap: 6px; }
+.badge { font-size: 12px; font-weight: 900; letter-spacing: .06em; padding: 2px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+.badge.new { background: #FF6B8B; color: #fff; }
+.body { display: flex; flex-direction: column; gap: 8px; flex: 1; padding: 16px 18px 18px; }
+.body h3 { margin: 0; font-size: 19px; font-weight: 900; line-height: 1.3; }
+.body p { margin: 0; color: #C9D2F0; font-size: 14px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { font-size: 12px; font-weight: 700; color: var(--cyan); background: rgba(111, 211, 255, .1); border-radius: 999px; padding: 1px 10px; }
+.foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 6px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.go { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-weight: 900; font-size: 14px; }
+.go svg { width: 16px; height: 16px; transition: transform .2s; }
+.card:hover .go svg { transform: translate(2px, -2px); }
+.go.lock { color: var(--muted); font-weight: 700; font-size: 13px; }
+.card.nolink { cursor: default; }
+.card:hover .go.lock svg { transform: none; }
+@media (min-width: 900px) {
+  .card.featured { grid-column: span 2; flex-direction: row; }
+  .card.featured .cover { flex: 1.35; aspect-ratio: auto; min-height: 300px; }
+  .card.featured .body { flex: 1; padding: 24px; justify-content: center; }
+  .card.featured h3 { font-size: 26px; }
+  .card.featured p { font-size: 15px; }
+}
+.card.lucky-hit { animation: lucky 1.6s ease-out 1; }
+@keyframes lucky { 0%, 100% { box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgba(0,0,0,.25); }
+  20%, 60% { box-shadow: 0 0 0 4px var(--accent), 0 0 70px rgba(246, 190, 58, .7); transform: translateY(-6px) scale(1.02); } }
+
+.soon { display: grid; place-items: center; gap: 6px; text-align: center; min-height: 160px; padding: 24px; border-radius: var(--r); border: 2px dashed var(--line); color: var(--muted); font-weight: 700; }
+.soon b { color: var(--ink); font-size: 17px; }
+.soon .spark { font-size: 28px; animation: twinkle 2.4s ease-in-out infinite; }
+@keyframes twinkle { 50% { transform: scale(1.2) rotate(15deg); opacity: .6; } }
+.empty { padding: 60px 0; text-align: center; color: var(--muted); }
+.empty b { display: block; color: var(--ink); font-size: 18px; }
+
+/* ===== 關於阿光 ===== */
+.about { margin-top: 56px; display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; padding: clamp(20px, 3vw, 32px); border-radius: calc(var(--r) + 6px);
+  background: linear-gradient(135deg, rgba(27, 35, 112, .85), rgba(20, 27, 93, .6)); box-shadow: 0 0 0 1px var(--line); position: relative; overflow: hidden; }
+.about::before { content: "✦"; position: absolute; right: 24px; top: 10px; font-size: 80px; color: rgba(246, 190, 58, .12); }
+.about img { width: 110px; height: 110px; border-radius: 50%; box-shadow: 0 0 0 3px var(--accent); }
+.about h2 { margin: 0 0 6px; font-size: 22px; font-weight: 900; }
+.about p { margin: 0 0 12px; color: #C9D2F0; max-width: 62ch; }
+@media (max-width: 600px) { .about { grid-template-columns: 1fr; justify-items: center; text-align: center; } .about .actions { justify-content: center; } }
+
+/* ===== 頁尾 ===== */
+footer { border-top: 1px solid var(--line); background: rgba(9, 10, 44, .6); padding-block: 22px calc(22px + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: 13px; }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.maker { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; }
+.maker img { width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 0 0 2px var(--accent); }
+.views b { color: var(--accent); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="banner-box"><img class="banner" src="assets/banner.jpg" alt="軟Q的阿光 頻道橫幅" width="1672" height="371"></div>
+    <div class="card-me">
+      <img class="avatar" src="assets/avatar.jpg" alt="徐丙忠 Ericson 的大頭貼" width="156" height="156">
+      <div class="me">
+        <span class="kicker">PERSONAL WEBSITE</span>
+        <h1>徐丙忠 <span>Ericson</span></h1>
+        <p class="intro">國中老師，也是 YouTube 頻道 <b>軟Q的阿光</b>。我做過的網站、工具和影片都收在這裡！</p>
+        <div class="actions">
+          <a class="btn yt" href="https://www.youtube.com/@ericson1617" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#E62117" d="M9.8 15.3V8.7l5.7 3.3z"/></svg>YouTube 頻道</a>
+          <button class="btn lucky" id="lucky" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.3L21 9l-4.9 4.3L17.5 20 12 16.6 6.5 20l1.4-6.7L3 9l6.4-.7z"/></svg>隨機逛一個</button>
+        </div>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div><b id="stat-works">0</b><small>個作品</small></div>
+        <div><b id="stat-cats">0</b><small>個分類</small></div>
+        <div id="stat-views-box" hidden><b id="stat-views">0</b><small>次瀏覽</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="作品分類">
+  <div class="wrap">
+    <div class="chips" id="chips" role="group" aria-label="分類"></div>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="搜尋作品" aria-label="搜尋作品">
+    </label>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <div id="shelves"></div>
+    <div class="empty" id="empty" hidden><b>找不到作品</b>換個關鍵字或分類試試看。</div>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <img src="assets/avatar.jpg" alt="" width="110" height="110" loading="lazy">
+      <div>
+        <h2 id="about-title">關於我</h2>
+        <p>嗨！我是徐丙忠，大家也叫我 Ericson 或阿光，平常在國中教書。上課之外，我喜歡把腦袋裡的點子變成小網站、小工具和影片，有的是做給學生和同事用的，有的純粹是好玩。這個網站會一直長大，常回來看看有什麼新作品喔！</p>
+        <div class="actions">
+          <a class="btn yt" href="https://www.youtube.com/@ericson1617" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#E62117" d="M9.8 15.3V8.7l5.7 3.3z"/></svg>訂閱我的頻道</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="maker"><img src="assets/avatar.jpg" alt="" width="34" height="34" loading="lazy">徐丙忠 Ericson 製作</span>
+    <span class="views" id="foot-views" hidden>這個網站已經有 <b id="foot-views-n">0</b> 次瀏覽 ✨</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const NEW_DAYS = 14;
+  let cats = [], works = [], current = 'all';
+
+  const isNew = (w) => w.date && (Date.now() - new Date(w.date + 'T00:00:00+08:00')) / 864e5 < NEW_DAYS;
+  const fmtDate = (d) => (d ? d.slice(0, 7).replace('-', '.') : '');
+
+  function cardHTML(w, i) {
+    const badges = (w.featured ? '<span class="badge">⭐ 精選</span>' : '') + (isNew(w) ? '<span class="badge new">NEW</span>' : '');
+    const linked = !!w.url;
+    const open = linked ? `<a class="card${w.featured ? ' featured' : ''}" href="${esc(w.url)}" target="_blank" rel="noopener"` : `<div class="card nolink${w.featured ? ' featured' : ''}" tabindex="0"`;
+    const go = linked
+      ? '<span class="go">前往看看<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>'
+      : `<span class="go lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>${esc(w.note || '校內使用')}</span>`;
+    return `${open} style="--d:${(i * 0.07).toFixed(2)}s" data-title="${esc(w.title)}">
+      <div class="cover">${badges ? `<div class="badges">${badges}</div>` : ''}<img src="${esc(w.cover)}" alt="${esc(w.title)} 的畫面" loading="lazy" width="800" height="500"></div>
+      <div class="body">
+        <h3>${esc(w.title)}</h3>
+        <p>${esc(w.desc)}</p>
+        ${w.tags?.length ? `<div class="tags">${w.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+        <div class="foot"><span>${fmtDate(w.date)}</span>${go}</div>
+      </div>
+    ${linked ? '</a>' : '</div>'}`;
+  }
+
+  function renderChips() {
+    const n = (id) => works.filter((w) => w.category === id).length;
+    $('chips').innerHTML = [`<button class="chip" data-c="all" aria-pressed="${current === 'all'}">全部<i>${works.length}</i></button>`]
+      .concat(cats.map((c) => `<button class="chip" data-c="${esc(c.id)}" aria-pressed="${current === c.id}">${c.icon} ${esc(c.name)}<i>${n(c.id)}</i></button>`))
+      .join('');
+  }
+
+  function render() {
+    const q = $('q').value.trim().toLowerCase();
+    const match = (w) => !q || [w.title, w.desc, ...(w.tags || [])].join(' ').toLowerCase().includes(q);
+    let html = '', total = 0;
+    for (const c of cats) {
+      if (current !== 'all' && current !== c.id) continue;
+      const list = works.filter((w) => w.category === c.id && match(w))
+        .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.date || '').localeCompare(a.date || ''));
+      if (!list.length) continue;
+      total += list.length;
+      html += `<section class="shelf${list.length === 1 ? ' half' : ''}" id="cat-${esc(c.id)}" aria-labelledby="h-${esc(c.id)}">
+        <div class="shelf-head"><span class="shelf-icon" aria-hidden="true">${c.icon}</span>
+          <div><h2 id="h-${esc(c.id)}">${esc(c.name)}<small>${list.length} 個</small></h2><p>${esc(c.desc)}</p></div></div>
+        <div class="grid">${list.map(cardHTML).join('')}</div></section>`;
+    }
+    if (total && !q && current === 'all') {
+      html += `<section class="shelf"><div class="soon"><span class="spark" aria-hidden="true">✨</span><b>下一個作品製作中…</b>正在想新點子，敬請期待！</div></section>`;
+    }
+    $('shelves').innerHTML = html;
+    $('empty').hidden = total > 0;
+  }
+
+  $('chips').addEventListener('click', (e) => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    current = b.dataset.c; renderChips(); render();
+    history.replaceState(null, '', current === 'all' ? location.pathname : '#' + current);
+  });
+  $('q').addEventListener('input', render);
+
+  // 隨機逛一個：捲到一張作品卡並讓它閃一下
+  $('lucky').addEventListener('click', () => {
+    if (current !== 'all' || $('q').value) { $('q').value = ''; current = 'all'; renderChips(); render(); }
+    const cards = [...document.querySelectorAll('.card')]; if (!cards.length) return;
+    const c = cards[Math.floor(Math.random() * cards.length)];
+    c.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    c.classList.remove('lucky-hit'); void c.offsetWidth; c.classList.add('lucky-hit');
+    setTimeout(() => c.focus({ preventScroll: true }), 500);
+  });
+
+  fetch('works.json', { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : {}))
+    .catch(() => ({}))
+    .then((d) => {
+      cats = d.categories || [];
+      works = (d.works || []).filter((w) => !w.hidden && cats.some((c) => c.id === w.category));
+      const h = location.hash.slice(1);
+      if (cats.some((c) => c.id === h)) current = h;
+      $('stat-works').textContent = works.length;
+      $('stat-cats').textContent = cats.filter((c) => works.some((w) => w.category === c.id)).length;
+      renderChips(); render();
+    });
+
+  // 瀏覽次數：只在正式網站（github.io）計數；兩個服務都失敗就不顯示
+  if (/github\.io$/.test(location.hostname)) {
+    const NS = 'ericson1617-ericson', KEY = 'visits';
+    const day = new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10).replace(/-/g, '');
+    fetch(`https://abacus.jasoncameron.dev/hit/${NS}/day-${day}`).catch(() => {});
+    const counters = [
+      () => fetch(`https://abacus.jasoncameron.dev/hit/${NS}/${KEY}`).then((r) => r.json()).then((d) => d.value),
+      () => fetch(`https://api.counterapi.dev/v1/${NS}/${KEY}/up`).then((r) => r.json()).then((d) => d.count),
+    ];
+    (async () => {
+      for (const hit of counters) {
+        try {
+          const n = await hit();
+          if (Number.isFinite(n)) {
+            const s = n.toLocaleString('zh-TW');
+            $('stat-views').textContent = s; $('stat-views-box').hidden = false;
+            $('foot-views-n').textContent = s; $('foot-views').hidden = false;
+            return;
+          }
+        } catch (e) { /* 換下一個服務 */ }
+      }
+    })();
+  }
+
+  // ===== 星空背景：閃爍的星星＋偶爾劃過的流星 =====
+  const cv = $('sky'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, stars = [], meteors = [], nextMeteor = 0, sky = null;
+  function resize() {
+    const r = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+    sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#141B5D'); sky.addColorStop(.55, '#0E1250'); sky.addColorStop(1, '#090A2C');
+    stars = Array.from({ length: Math.round(W * H / 4200) }, () => ({
+      x: Math.random() * W, y: Math.random() * H, s: Math.random() * 1.3 + .3, p: Math.random() * 6.28, k: Math.random() * .8 + .4,
+      c: Math.random() < .12 ? '#F6BE3A' : Math.random() < .2 ? '#A9C4FF' : '#FFFFFF' }));
+    if (reduce) paint(0);
+  }
+  function nebula(x, y, rad, col) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  function paint(t) {
+    ctx.globalAlpha = 1; ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+    nebula(W * .15, H * .25, Math.max(W, H) * .45, 'rgba(90,70,200,.18)');
+    nebula(W * .85, H * .75, Math.max(W, H) * .5, 'rgba(40,120,220,.14)');
+    for (const s of stars) {
+      ctx.globalAlpha = reduce ? .75 : .3 + .6 * Math.abs(Math.sin(t / 1000 * s.k + s.p));
+      ctx.fillStyle = s.c; ctx.beginPath(); ctx.arc(s.x, s.y, s.s, 0, 6.283); ctx.fill();
+    }
+    if (reduce) return;
+    if (t > nextMeteor) {
+      const len = 140 + Math.random() * 160, ang = Math.PI * (0.72 + Math.random() * 0.08);
+      meteors.push({ x: W * (.35 + Math.random() * .75), y: -20 + Math.random() * H * .35, vx: Math.cos(ang) * 11, vy: Math.sin(ang) * 11, len, life: 1 });
+      nextMeteor = t + 1800 + Math.random() * 4200;
+    }
+    meteors = meteors.filter((m) => m.life > 0 && m.y < H + 200);
+    for (const m of meteors) {
+      m.x += m.vx; m.y += m.vy; m.life -= 0.012;
+      const n = Math.hypot(m.vx, m.vy), tx = m.x - m.vx / n * m.len, ty = m.y - m.vy / n * m.len;
+      const g = ctx.createLinearGradient(m.x, m.y, tx, ty);
+      g.addColorStop(0, 'rgba(255,245,210,1)'); g.addColorStop(.25, 'rgba(246,190,58,.55)'); g.addColorStop(1, 'rgba(120,150,255,0)');
+      ctx.globalAlpha = Math.min(1, m.life * 1.5); ctx.strokeStyle = g; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(tx, ty); ctx.stroke();
+      ctx.fillStyle = '#FFF6DC'; ctx.beginPath(); ctx.arc(m.x, m.y, 2, 0, 6.283); ctx.fill();
+    }
+  }
+  function loop(t) { paint(t); requestAnimationFrame(loop); }
+  resize(); addEventListener('resize', resize);
+  if (!reduce) requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
