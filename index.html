@@ -133,15 +133,11 @@ h1 span { color: var(--title-accent); }
 .cl-side { display: grid; gap: 2px; text-align: left; font-size: 12.5px; line-height: 1.35; }
 .cl-date { font-weight: 800; color: var(--ink); white-space: nowrap; }
 .cl-sky { color: var(--muted); white-space: nowrap; }
-.stats { padding-top: 8px; border-top: 1px dashed var(--line); text-align: center; font-size: 12.5px; color: var(--muted); }
-.stats[hidden] { display: none; }
-.stats b { color: var(--ink); font-weight: 900; }
 @media (max-width: 760px) {
   .card-me { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   .avatar { width: 120px; }
   .me { padding-bottom: 0; }
   .actions { justify-content: center; }
-  .stats { padding-bottom: 0; }
 }
 
 /* ===== 分類列 ===== */
@@ -300,7 +296,6 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
           <span class="cl-time" id="cl-time">--<i>:</i>--</span>
           <span class="cl-side"><span class="cl-date" id="cl-date"></span><span class="cl-sky" id="cl-sky"></span></span>
         </div>
-        <div class="stats" id="stat-views-box" aria-live="polite" hidden>已經有 <b id="stat-views">0</b> 次瀏覽</div>
       </div>
     </div>
   </div>
@@ -526,7 +521,6 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
           const n = await hit();
           if (Number.isFinite(n)) {
             const s = n.toLocaleString('zh-TW');
-            $('stat-views').textContent = s; $('stat-views-box').hidden = false;
             $('foot-views-n').textContent = s; $('foot-views').hidden = false;
             return;
           }
