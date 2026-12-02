@@ -256,13 +256,13 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
 .views b { color: var(--accent); font-variant-numeric: tabular-nums; }
 
 /* ===== 阿光（每日一抽入口）：沿著畫面下緣走路、奔跑，滑過會揮手，點了會跳起來打開每日一抽 ===== */
-.ag { position: fixed; z-index: 14; left: 0; bottom: calc(2px + env(safe-area-inset-bottom, 0px)); width: 64px; height: 112px; padding: 0; border: 0; background: none;
+.ag { position: fixed; z-index: 14; left: 0; bottom: calc(2px + env(safe-area-inset-bottom, 0px)); width: 92px; height: 160px; padding: 0; border: 0; background: none;
   cursor: pointer; font: inherit; -webkit-tap-highlight-color: transparent; will-change: transform; }
 .ag-body { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); }
-.ag-body img { display: block; height: 100px; width: auto; max-width: none; pointer-events: none; user-select: none; -webkit-user-drag: none;
+.ag-body canvas { display: block; height: 144px; width: auto; aspect-ratio: 130 / 200; pointer-events: none; user-select: none;
   filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, .8)) drop-shadow(0 4px 8px rgba(0, 0, 0, .35)); }
-.ag::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: -2px; height: 7px; border-radius: 50%; background: rgba(0, 0, 0, .35); filter: blur(2px); z-index: -1; }
-.ag:hover .ag-body img, .ag:focus-visible .ag-body img { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 12px var(--glow)); }
+.ag::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: -2px; height: 7px; border-radius: 50%; background: rgba(0, 0, 0, .35); filter: blur(2px); z-index: -1; }
+.ag:hover .ag-body canvas, .ag:focus-visible .ag-body canvas { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 12px var(--glow)); }
 .ag .dot { position: absolute; top: 4px; right: 2px; width: 13px; height: 13px; border-radius: 50%; background: #FF4D5E; border: 2px solid #fff; box-shadow: 0 0 8px rgba(255, 77, 94, .8); }
 .ag-bubble { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(calc(-50% + var(--shift, 0px))); z-index: 1;
   background: #fff; color: #1B1440; border: 2px solid #F6BE3A; border-radius: 14px; padding: 6px 12px; font-size: 14px; font-weight: 900; line-height: 1.4;
@@ -270,9 +270,10 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
 .ag-bubble::after { content: ""; position: absolute; top: 100%; left: calc(50% - var(--shift, 0px)); margin-left: -7px; border: 7px solid transparent; border-top-color: #F6BE3A; }
 .ag-bubble b { color: #D4361F; }
 @keyframes ag-bubble { from { opacity: 0; transform: translateX(calc(-50% + var(--shift, 0px))) translateY(6px) scale(.85); } }
-@media (max-width: 600px) { .ag { width: 54px; height: 96px; } .ag-body img { height: 86px; } .ag-bubble { font-size: 13px; padding: 5px 10px; } }
+@media (max-width: 600px) { .ag { width: 54px; height: 96px; } .ag-body canvas { height: 86px; } .ag-bubble { font-size: 13px; padding: 5px 10px; } }
 @media (prefers-reduced-motion: reduce) { .ag-bubble { animation: none; } }
-footer { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
+footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 600px) { footer { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); } }
 </style>
 <link rel="stylesheet" href="/seer-q-gallery/daily-draw/draw.css">
 </head>
@@ -347,7 +348,7 @@ footer { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
 
 <button class="ag" id="ag" type="button" aria-haspopup="dialog" aria-label="每日一抽：點阿光抽一張今天的守護精靈">
   <span class="ag-bubble" id="ag-bubble" hidden></span>
-  <span class="ag-body"><img id="ag-img" src="assets/aguang/idle/0.webp" alt="" width="97" height="200"></span>
+  <span class="ag-body"><canvas id="ag-img" width="260" height="400" aria-hidden="true"></canvas></span>
   <span class="dot" id="ag-dot" hidden></span>
 </button>
 
@@ -534,9 +535,17 @@ footer { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
     // 每種動作的格數與每秒格數
     const ANIM = { idle: [6, 5], runR: [8, 13], runL: [8, 13], wave: [4, 7], jump: [5, 12], look8: [8, 5], talk: [6, 8] };
     const src = (a, i) => `assets/aguang/${a}/${i}.webp`;
-    // 先載入走路／待機，其他動作稍後再載
-    const preload = (names) => names.forEach((a) => { for (let i = 0; i < ANIM[a][0]; i++) { const im = new Image(); im.src = src(a, i); } });
-    preload(['idle', 'runR', 'runL']); setTimeout(() => preload(['wave', 'jump', 'look8', 'talk']), 1500);
+    // 每一格都先載好、解碼好留在記憶體，用 canvas 畫，換動作時不會卡在舊的那一格
+    const FR = {}, ok = (im) => im.complete && im.naturalWidth > 0;
+    const load = (names) => names.forEach((a) => { FR[a] = Array.from({ length: ANIM[a][0] }, (_, i) => { const im = new Image(); im.decoding = 'async'; im.src = src(a, i); im.decode?.().catch(() => {}); return im; }); });
+    const loaded = (a) => !!FR[a] && FR[a].every(ok);
+    load(['idle', 'runR', 'runL']); setTimeout(() => load(['wave', 'jump', 'look8', 'talk']), 1200);
+    const ctx = img.getContext('2d'), BW = img.width, BH = img.height;
+    function draw() {
+      const im = FR[anim]?.[frame]; if (!im || !ok(im)) return;   // 還沒載好就保留上一格
+      const dh = BH * .96, dw = im.naturalWidth * dh / im.naturalHeight;
+      ctx.clearRect(0, 0, BW, BH); ctx.drawImage(im, (BW - dw) / 2, BH - dh, dw, dh);
+    }
 
     DailyDraw.init({
       siteName: '徐丙忠 Ericson 的網站',
@@ -545,7 +554,13 @@ footer { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
     });
 
     let x = 16, dir = 1, target = 0, speed = 0, fps = 13, mode = 'idle', anim = 'idle', frame = 0, ft = 0, last = 0, until = 0, once = null, hold = false, holdTimer = 0;
-    function setAnim(a, loop = true, done = null) { if (anim !== a) { anim = a; frame = 0; ft = 0; } once = loop ? null : done; img.src = src(anim, frame); }
+    function setAnim(a, loop = true, done = null) {
+      if (a !== 'idle' && !loaded(a)) {                  // 動作還沒載好就先待機（一次性動作直接接下一步）
+        if (!loop && done) setTimeout(done, 0);
+        a = 'idle'; loop = true; done = null;
+      }
+      if (anim !== a) { anim = a; frame = 0; ft = 0; } once = loop ? null : done; draw();
+    }
     const maxX = () => Math.max(24, innerWidth - btn.offsetWidth - 10);
     function place() { btn.style.transform = `translateX(${x.toFixed(1)}px)`; }
     function placeBubble() {
@@ -564,9 +579,11 @@ footer { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
       target = Math.random() * mx;
       if (Math.abs(target - x) < 80) target = x < mx / 2 ? Math.min(mx, x + 160 + Math.random() * 200) : Math.max(8, x - 160 - Math.random() * 200);
       dir = target > x ? 1 : -1;
+      const run = dir > 0 ? 'runR' : 'runL';
+      if (!loaded(run)) { mode = 'rest'; until = t + 400; setAnim('idle'); return; }   // 跑步圖還沒好就先別動
       const sprint = Math.random() < .4;
-      speed = sprint ? 120 : 52; fps = sprint ? 14 : 8;
-      mode = 'move'; setAnim(dir > 0 ? 'runR' : 'runL');
+      speed = sprint ? 150 : 66; fps = sprint ? 14 : 9;
+      mode = 'move'; setAnim(run);
     }
     function rest(t) {
       mode = 'rest'; until = t + 1600 + Math.random() * 3000;
@@ -586,7 +603,9 @@ footer { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
       const dt = Math.min(64, t - (last || t)); last = t;
       if (!hold) {
         if (mode === 'move') {
-          x += dir * speed * dt / 1000;
+          const run = dir > 0 ? 'runR' : 'runL';
+          if (anim !== run) setAnim(run);                  // 移動時一定是跑步動作、方向正確
+          if (anim === run) x += dir * speed * dt / 1000;
           if ((dir > 0 && x >= target) || (dir < 0 && x <= target)) { x = target; rest(t); }
         } else if (t > until && !once) plan(t);
       }
@@ -595,7 +614,7 @@ footer { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
       if (ft > 1000 / rate) {
         ft = 0; frame++;
         if (frame >= ANIM[anim][0]) { if (once) { const f = once; once = null; frame = ANIM[anim][0] - 1; f(); } else frame = 0; }
-        img.src = src(anim, frame);
+        draw();
       }
       place();
       requestAnimationFrame(tick);
