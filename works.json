@@ -53,28 +53,28 @@
       "date": "2026-11-29"
     },
     {
-      "title": "艾薛爾鑲嵌工作室",
+      "title": "艾薛爾平移鑲嵌",
       "category": "math",
-      "url": "https://ericson1617.github.io/115-1-_---/tessellation.html",
+      "url": "https://ericson1617.github.io/115-1-_---/escher-translation.html",
       "cover": "assets/works/escher-tessellation.webp",
-      "desc": "拖拉邊線就能設計自己的鑲嵌圖塊，右邊即時密鋪成艾薛爾風格的圖案；另有平移、旋轉、綜合創作三堂分站課程。",
+      "desc": "選一條邊拖拉控制點或自由畫線，對邊自動平移配對；四步驟演示剪貼、移動、接合到密鋪，還有 12 種造型靈感，可下載 PNG 或直接列印。",
       "tags": [
-        "鑲嵌",
-        "平移與旋轉",
+        "平移鑲嵌",
+        "四步驟演示",
         "可列印"
       ],
-      "date": "2026-10-11"
+      "date": "2026-10-18"
     },
     {
-      "title": "線對稱打洞模擬器",
+      "title": "線對稱打洞模擬器・進階版",
       "category": "math",
-      "url": "https://ericson1617.github.io/115-1-_---/",
+      "url": "https://ericson1617.github.io/115-1-_---/advanced2.html",
       "cover": "assets/works/fold-punch.webp",
-      "desc": "把紙對摺幾次再打洞，展開猜猜洞會出現在哪裡，用動畫看懂線對稱；有初級版和進階版可以挑戰。",
+      "desc": "直摺、斜摺、偏移斜摺、局部摺通通有，摺好再打洞，展開檢查洞會出現在哪裡；還有關卡目標可以挑戰。",
       "tags": [
         "線對稱",
         "摺紙",
-        "初級／進階"
+        "關卡挑戰"
       ],
       "date": "2026-10-04"
     },
