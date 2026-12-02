@@ -19,6 +19,12 @@
       "desc": "在學校用得到的小工具，讓考試、行政更順手。"
     },
     {
+      "id": "ai",
+      "name": "AI 影片製作",
+      "icon": "🤖",
+      "desc": "用 AI 做的短影片，看阿光動起來！"
+    },
+    {
       "id": "video",
       "name": "影音頻道",
       "icon": "🎬",
@@ -124,6 +130,20 @@
         "影片"
       ],
       "date": "2026-11-01"
+    },
+    {
+      "title": "阿光的數學魔法",
+      "category": "ai",
+      "video": "assets/videos/aguang-math.mp4",
+      "poster": "assets/videos/aguang-math-poster.webp",
+      "cover": "assets/works/aguang-math.webp",
+      "desc": "阿光拿起平板一筆一畫，數學符號在身邊發光飛舞，用 AI 讓自己的角色動起來的第一支短片。",
+      "tags": [
+        "AI 動畫",
+        "直式短片",
+        "數學"
+      ],
+      "date": "2026-12-02"
     }
   ]
 }
