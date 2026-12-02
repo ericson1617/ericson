@@ -125,7 +125,15 @@ h1 span { color: var(--title-accent); }
 .btn:hover { transform: translateY(-2px); }
 .btn.mail { background: var(--accent); color: var(--accent-ink); overflow-wrap: anywhere; }
 .btn.mail:hover { box-shadow: 0 8px 22px var(--glow); }
-.stats { position: relative; z-index: 1; display: flex; gap: 22px; padding: 12px 22px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.18); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-variant-numeric: tabular-nums; }
+.info { position: relative; z-index: 1; display: grid; gap: 10px; padding: 12px 20px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.18); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-variant-numeric: tabular-nums; }
+.clock { display: flex; align-items: center; justify-content: center; gap: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+.cl-time { font-size: 30px; font-weight: 900; line-height: 1; letter-spacing: .02em; color: var(--title-accent); }
+.cl-time i { font-style: normal; animation: cl-blink 1s steps(1) infinite; }
+@keyframes cl-blink { 50% { opacity: .25; } }
+.cl-side { display: grid; gap: 2px; text-align: left; font-size: 12.5px; line-height: 1.35; }
+.cl-date { font-weight: 800; color: var(--ink); white-space: nowrap; }
+.cl-sky { color: var(--muted); white-space: nowrap; }
+.stats { display: flex; justify-content: center; gap: 22px; }
 .stats div { display: grid; justify-items: center; }
 .stats b { font-size: 28px; font-weight: 900; line-height: 1.1; }
 .stats small { color: var(--muted); font-size: 12px; letter-spacing: .08em; }
@@ -288,10 +296,16 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
         <span class="kicker">PERSONAL WEBSITE</span>
         <h1>徐丙忠 <span>Ericson</span></h1>
       </div>
-      <div class="stats" aria-live="polite">
-        <div><b id="stat-works">0</b><small>個作品</small></div>
-        <div><b id="stat-cats">0</b><small>個分類</small></div>
-        <div id="stat-views-box" hidden><b id="stat-views">0</b><small>次瀏覽</small></div>
+      <div class="info">
+        <div class="clock" id="clock" aria-label="台灣時間">
+          <span class="cl-time" id="cl-time">--<i>:</i>--</span>
+          <span class="cl-side"><span class="cl-date" id="cl-date"></span><span class="cl-sky" id="cl-sky"></span></span>
+        </div>
+        <div class="stats" aria-live="polite">
+          <div><b id="stat-works">0</b><small>個作品</small></div>
+          <div><b id="stat-cats">0</b><small>個分類</small></div>
+          <div id="stat-views-box" hidden><b id="stat-views">0</b><small>次瀏覽</small></div>
+        </div>
       </div>
     </div>
   </div>
@@ -793,6 +807,21 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   function loop(t) { paint(t); requestAnimationFrame(loop); }
   resize(); applyTheme(); addEventListener('resize', resize);
   setInterval(applyTheme, 60000); // 跨時段時自動換天空
+
+  // ===== 小日曆時鐘（台灣時間，旁邊的天氣字樣跟著背景時段）=====
+  const SKY_LABEL = { stars: '🌌 星空深夜', dawn: '🌅 清晨日出', clear: '☀️ 晴朗好天氣', rain: '🌧️ 細雨綿綿', sunset: '🌇 傍晚日落', night: '🌙 晚安夜空' };
+  const WEEK = '日一二三四五六', pad = (n) => String(n).padStart(2, '0');
+  let lastMin = '';
+  function tickClock() {
+    const d = tw(), hm = pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes());
+    if (hm === lastMin) return; lastMin = hm;
+    $('cl-time').innerHTML = hm.replace(':', '<i>:</i>');
+    $('cl-date').textContent = `${d.getUTCMonth() + 1}月${d.getUTCDate()}日 星期${WEEK[d.getUTCDay()]}`;
+    $('cl-sky').textContent = SKY_LABEL[theme] || '';
+    $('clock').setAttribute('aria-label', `台灣時間 ${$('cl-date').textContent} ${hm}`);
+  }
+  tickClock(); setInterval(() => { tickClock(); }, 1000);
+  setInterval(() => { lastMin = ''; tickClock(); }, 60000);   // 換時段後天氣字樣也更新
   if (!reduce) requestAnimationFrame(loop);
 })();
 </script>
