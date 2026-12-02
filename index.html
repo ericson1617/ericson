@@ -126,17 +126,16 @@ h1 span { color: var(--title-accent); }
 .btn.mail { background: var(--accent); color: var(--accent-ink); overflow-wrap: anywhere; }
 .btn.mail:hover { box-shadow: 0 8px 22px var(--glow); }
 .info { position: relative; z-index: 1; display: grid; gap: 10px; padding: 12px 20px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.18); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-variant-numeric: tabular-nums; }
-.clock { display: flex; align-items: center; justify-content: center; gap: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+.clock { display: flex; align-items: center; justify-content: center; gap: 12px; }
 .cl-time { font-size: 30px; font-weight: 900; line-height: 1; letter-spacing: .02em; color: var(--title-accent); }
 .cl-time i { font-style: normal; animation: cl-blink 1s steps(1) infinite; }
 @keyframes cl-blink { 50% { opacity: .25; } }
 .cl-side { display: grid; gap: 2px; text-align: left; font-size: 12.5px; line-height: 1.35; }
 .cl-date { font-weight: 800; color: var(--ink); white-space: nowrap; }
 .cl-sky { color: var(--muted); white-space: nowrap; }
-.stats { display: flex; justify-content: center; gap: 22px; }
-.stats div { display: grid; justify-items: center; }
-.stats b { font-size: 28px; font-weight: 900; line-height: 1.1; }
-.stats small { color: var(--muted); font-size: 12px; letter-spacing: .08em; }
+.stats { padding-top: 8px; border-top: 1px dashed var(--line); text-align: center; font-size: 12.5px; color: var(--muted); }
+.stats[hidden] { display: none; }
+.stats b { color: var(--ink); font-weight: 900; }
 @media (max-width: 760px) {
   .card-me { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   .avatar { width: 120px; }
@@ -301,11 +300,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
           <span class="cl-time" id="cl-time">--<i>:</i>--</span>
           <span class="cl-side"><span class="cl-date" id="cl-date"></span><span class="cl-sky" id="cl-sky"></span></span>
         </div>
-        <div class="stats" aria-live="polite">
-          <div><b id="stat-works">0</b><small>個作品</small></div>
-          <div><b id="stat-cats">0</b><small>個分類</small></div>
-          <div id="stat-views-box" hidden><b id="stat-views">0</b><small>次瀏覽</small></div>
-        </div>
+        <div class="stats" id="stat-views-box" aria-live="polite" hidden>已經有 <b id="stat-views">0</b> 次瀏覽</div>
       </div>
     </div>
   </div>
@@ -513,8 +508,6 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
       works = (d.works || []).filter((w) => !w.hidden && cats.some((c) => c.id === w.category));
       const h = location.hash.slice(1);
       if (cats.some((c) => c.id === h)) current = h;
-      $('stat-works').textContent = works.length;
-      $('stat-cats').textContent = cats.filter((c) => works.some((w) => w.category === c.id)).length;
       renderChips(); render();
     });
 
