@@ -144,6 +144,24 @@
       }
     },
     {
+      "title": "班級網站（705 示範）",
+      "category": "school",
+      "url": "",
+      "cover": "assets/works/class-site.webp",
+      "desc": "聯絡簿、公佈欄、課表、投票、班級相簿一站搞定；學生用自己的號碼牌＋密碼查缺交，導師後台一次派發作業、登記缺交、叮嚀好幾位同學。",
+      "tags": [
+        "班級經營",
+        "缺交號碼牌",
+        "Google 試算表"
+      ],
+      "date": "2026-12-03",
+      "locked": {
+        "salt": "veTlpmbYwmmZjWrFLHB4yg==",
+        "iv": "sYMgeJML8bns2J8p",
+        "data": "Q2OL0a3XxrlxxJf3/y8AAGCB/XJ/jj7TtcxwvpfUNFn8U1ZTMCfv68J5PoYT1oI7BSBR+Oo8ZZOPuIiCVRCGhsFDJd2Xcw=="
+      }
+    },
+    {
       "title": "軟Q的阿光 YouTube 頻道",
       "category": "video",
       "url": "https://www.youtube.com/@ericson1617",
@@ -292,6 +310,20 @@
         "同儕互評",
         "Google 試算表",
         "學習證據"
+      ],
+      "date": "2026-12-03"
+    },
+    {
+      "title": "班級網站",
+      "category": "aicode",
+      "pack": "assets/aicode/class-site.json",
+      "file": "aicode-class-site.md",
+      "cover": "assets/works/aicode-classsite.webp",
+      "desc": "班級網站的完整做法：筆記本聯絡簿、便利貼公佈欄、課表、投票、相簿，學生號碼牌查缺交，導師後台一次派發給很多人，學生資料只存在導師自己的試算表。",
+      "tags": [
+        "班級經營",
+        "Google 試算表",
+        "號碼牌"
       ],
       "date": "2026-12-03"
     }
