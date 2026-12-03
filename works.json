@@ -206,6 +206,20 @@
         "關卡挑戰"
       ],
       "date": "2026-12-03"
+    },
+    {
+      "title": "教室大螢幕考試時鐘",
+      "category": "aicode",
+      "pack": "assets/aicode/exam-clock.json",
+      "file": "aicode-exam-clock.md",
+      "cover": "assets/works/aicode-clock.webp",
+      "desc": "無廣告的教室時鐘，考試時自動顯示本節科目與進度條；老師用密碼在後台排考程，資料存在 Google 試算表，免費又不用伺服器。",
+      "tags": [
+        "教室大屏",
+        "Google 試算表",
+        "考試"
+      ],
+      "date": "2026-12-03"
     }
   ]
 }
