@@ -135,13 +135,13 @@ h1 span { color: var(--title-accent); }
 .cl-side { display: grid; gap: 2px; text-align: left; font-size: 12.5px; line-height: 1.35; }
 .cl-date { font-weight: 800; color: var(--ink); white-space: nowrap; }
 .cl-sky { color: var(--muted); white-space: nowrap; }
-.wish-btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 7px 14px; border: 0; border-radius: 999px; cursor: pointer;
-  font: inherit; font-size: 14px; font-weight: 900; color: var(--accent-ink); background: linear-gradient(135deg, #FFD36B, var(--accent)); box-shadow: 0 4px 14px var(--glow);
-  transition: transform .15s, box-shadow .15s; -webkit-tap-highlight-color: transparent; }
-.wish-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px var(--glow); }
+.wish-btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 800; color: var(--ink); background: transparent;
+  transition: transform .15s, background .15s, border-color .15s; -webkit-tap-highlight-color: transparent; }
+.wish-btn:hover { transform: translateY(-1px); background: var(--surface-2); border-color: var(--accent); }
 .wish-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .wish-btn .star { display: inline-block; animation: twinkle-star 2.4s ease-in-out infinite; }
-.wish-btn small { font-weight: 700; opacity: .75; font-size: 12px; }
+.wish-btn small { font-weight: 600; color: var(--muted); font-size: 12px; }
 @keyframes twinkle-star { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.25) rotate(18deg); } }
 @media (prefers-reduced-motion: reduce) { .wish-btn .star { animation: none; } }
 .vd.wish { width: min(560px, calc(100% - 24px)); }
