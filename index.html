@@ -324,6 +324,17 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
 @media (max-width: 600px) { .ag { width: 54px; height: 96px; } .ag-body canvas { height: 86px; } .ag-bubble { font-size: 13px; padding: 5px 10px; } }
 @media (prefers-reduced-motion: reduce) { .ag-bubble { animation: none; } }
 footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
+/* 回到頂端：捲下去才出現，放在阿光走路的高度上面，不會擋到他 */
+.totop { position: fixed; z-index: 15; right: calc(18px + env(safe-area-inset-right, 0px)); bottom: calc(176px + env(safe-area-inset-bottom, 0px));
+  display: grid; place-items: center; width: 50px; height: 50px; padding: 0; border-radius: 50%; cursor: pointer; color: var(--ink);
+  border: 1px solid var(--line); background: var(--bar-bg); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px var(--shadow); opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none;
+  transition: opacity .25s, transform .25s cubic-bezier(.2, .8, .2, 1), background .2s, color .2s; -webkit-tap-highlight-color: transparent; }
+.totop.show { opacity: 1; transform: none; pointer-events: auto; }
+.totop:hover { background: var(--accent); color: var(--accent-ink); transform: translateY(-3px); }
+.totop:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.totop svg { width: 22px; height: 22px; }
+@media (max-width: 600px) { .totop { right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(112px + env(safe-area-inset-bottom, 0px)); width: 44px; height: 44px; } }
 @media (max-width: 600px) { footer { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); } }
 </style>
 <link rel="stylesheet" href="/seer-q-gallery/daily-draw/draw.css">
@@ -413,6 +424,8 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   <span class="ag-body"><canvas id="ag-img" width="260" height="400" aria-hidden="true"></canvas></span>
   <span class="dot" id="ag-dot" hidden></span>
 </button>
+
+<button class="totop" id="totop" type="button" aria-label="回到頂端" title="回到頂端"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg></button>
 
 <footer>
   <div class="wrap">
@@ -577,6 +590,16 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     history.replaceState(null, '', current === 'all' ? location.pathname : '#' + current);
   });
   $('q').addEventListener('input', render);
+
+
+  // ===== 回到頂端：捲超過一個畫面高才出現 =====
+  (() => {
+    const b = $('totop'); let on = false;
+    const check = () => { const v = scrollY > Math.max(500, innerHeight * .8); if (v !== on) { on = v; b.classList.toggle('show', v); b.tabIndex = v ? 0 : -1; } };
+    b.tabIndex = -1;
+    addEventListener('scroll', check, { passive: true }); check();
+    b.addEventListener('click', () => { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); b.blur(); });
+  })();
 
   // ===== 影片播放 =====
   const vd = $('vd'), vdv = $('vd-video');
