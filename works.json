@@ -330,6 +330,20 @@
         "號碼牌"
       ],
       "date": "2026-12-03"
+    },
+    {
+      "title": "網站許願池",
+      "category": "aicode",
+      "pack": "assets/aicode/wish-pool.json",
+      "file": "aicode-wish-pool.md",
+      "cover": "assets/works/aicode-wish.webp",
+      "desc": "就是首頁時鐘下面那顆「🌟許願池」：透明按鈕＋彈出對話框，嵌入免費線上表單收訪客的願望，不用伺服器，網址加 #wish 就能直接打開。",
+      "tags": [
+        "許願池",
+        "Jotform",
+        "訪客留言"
+      ],
+      "date": "2026-12-04"
     }
   ]
 }
