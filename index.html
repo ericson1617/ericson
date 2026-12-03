@@ -187,6 +187,29 @@ main { padding-block: 10px 40px; }
 .cover img { width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
 .card:hover .cover img { transform: scale(1.05); }
 .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,10,44,0) 60%, rgba(9,10,44,.5)); }
+/* 按讚：封面右下角的半透明愛心膠囊（跟賽爾號圖庫同一套） */
+.like { position: absolute; z-index: 2; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 11px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .25); background: rgba(10, 14, 50, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  color: #fff; font: inherit; font-size: 13px; font-weight: 800; line-height: 1; cursor: pointer; font-variant-numeric: tabular-nums;
+  transition: background .2s ease, transform .15s ease, color .2s ease; -webkit-tap-highlight-color: transparent; }
+.like svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; transition: fill .2s ease; }
+.like:hover { background: rgba(10, 14, 50, .8); transform: scale(1.06); }
+.like:focus-visible { outline: 2px solid #FF7A98; outline-offset: 2px; }
+.like[aria-pressed="true"] { color: #FF8FA8; border-color: rgba(255, 122, 152, .6); }
+.like[aria-pressed="true"] svg { fill: currentColor; }
+.like span:empty { display: none; }
+.like::after { content: ""; position: absolute; inset: -3px; border-radius: inherit; border: 2px solid #FF7A98; opacity: 0; pointer-events: none; }
+.like.pop svg { animation: heartpop .55s cubic-bezier(.3, 1.6, .5, 1); }
+.like.pop::after { animation: ring .6s ease-out; }
+.like.again svg { animation: nudge .35s ease-in-out; }
+@keyframes heartpop { 0% { transform: scale(1); } 30% { transform: scale(.65); } 70% { transform: scale(1.4); } 100% { transform: scale(1); } }
+@keyframes ring { from { opacity: 1; transform: scale(.85); } to { opacity: 0; transform: scale(1.45); } }
+@keyframes nudge { 0%,100% { transform: rotate(0); } 30% { transform: rotate(-14deg); } 70% { transform: rotate(14deg); } }
+@media (max-width: 600px) { .like { right: 8px; bottom: 8px; height: 30px; padding: 0 10px; } }
+@media (prefers-reduced-motion: reduce) { .like.pop svg, .like.pop::after, .like.again svg { animation: none; } }
+.toast { position: fixed; z-index: 60; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 10px 18px; border-radius: 999px;
+  background: rgba(10, 14, 50, .88); color: #fff; font-weight: 700; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.25); transition: opacity .25s, transform .25s; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
 .badges { display: inline-flex; gap: 6px; vertical-align: 3px; margin-left: 8px; }
 .badge { font-size: 11px; font-weight: 900; letter-spacing: .06em; line-height: 1.6; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); white-space: nowrap; }
 .badge.new { background: #FF6B8B; color: #fff; }
@@ -400,6 +423,65 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   const isNew = (w) => w.date && (Date.now() - new Date(w.date + 'T00:00:00+08:00')) / 864e5 < NEW_DAYS;
   const fmtDate = (d) => (d ? d.slice(0, 7).replace('-', '.') : '');
 
+
+  // ===== 按讚：讚數存在免費計數服務（大家共用），自己按過的記在這台裝置 =====
+  const LIKE_NS = 'ericson1617-ericson';
+  const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>';
+  // 作品名稱轉成固定的英數 key（計數服務只收英數）
+  const likeKey = (w) => { let h = 5381; for (const ch of w.title) h = ((h * 33) ^ ch.codePointAt(0)) >>> 0; return 'like-' + h.toString(36); };
+  const likes = {};
+  let liked = new Set();
+  try { liked = new Set(JSON.parse(localStorage.getItem('ericson-liked') || '[]')); } catch (e) { /* 沒有儲存空間也能按 */ }
+  const saveLiked = () => { try { localStorage.setItem('ericson-liked', JSON.stringify([...liked])); } catch (e) { /* ignore */ } };
+  const fmtN = (n) => n >= 10000 ? (n / 10000).toFixed(1).replace(/\.0$/, '') + '萬' : String(n);
+  function likeBtn(w) {
+    const k = likeKey(w), n = likes[k];
+    return `<button type="button" class="like" data-k="${k}" aria-pressed="${liked.has(k)}" aria-label="按讚 ${esc(w.title)}" title="按讚">${HEART}<span>${n ? fmtN(n) : ''}</span></button>`;
+  }
+  function paintLike(b) { const k = b.dataset.k, n = likes[k]; b.setAttribute('aria-pressed', liked.has(k)); b.querySelector('span').textContent = n ? fmtN(n) : ''; }
+  const paintAll = (k) => document.querySelectorAll(`.like[data-k="${k}"]`).forEach(paintLike);
+  const likeQ = [], asked = new Set(); let likeRun = 0;
+  function loadLike(k) { if (asked.has(k)) return; asked.add(k); likeQ.push(k); pumpLikes(); }
+  function pumpLikes() {
+    while (likeRun < 3 && likeQ.length) {
+      const k = likeQ.shift(); likeRun++;
+      fetch(`https://abacus.jasoncameron.dev/get/${LIKE_NS}/${k}`)
+        .then((r) => (r.status === 404 ? { value: 0 } : r.ok ? r.json() : Promise.reject()))
+        .then((d) => { if (Number.isFinite(d.value)) { likes[k] = Math.max(d.value, likes[k] || 0); paintAll(k); } })
+        .catch(() => asked.delete(k))
+        .finally(() => { likeRun--; pumpLikes(); });
+    }
+  }
+  const likeIO = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { likeIO.unobserve(e.target); loadLike(e.target.dataset.k); }
+  }), { rootMargin: '200px 0px' }) : null;
+  function watchLikes() {
+    if (likeIO) likeIO.disconnect();
+    document.querySelectorAll('#shelves .like').forEach((b) => { paintLike(b); likeIO ? likeIO.observe(b) : loadLike(b.dataset.k); });
+  }
+  let toastT;
+  function toast(msg) {
+    let t = document.querySelector('.toast');
+    if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800);
+  }
+  function likeAnim(b, cls) { b.classList.remove('pop', 'again'); void b.offsetWidth; b.classList.add(cls); setTimeout(() => b.classList.remove(cls), 650); }
+  // 用捕獲階段攔截，按讚時不會順便打開作品、影片或密碼視窗
+  const likeGuard = (e) => {
+    const b = e.target.closest && e.target.closest('.like'); if (!b) return;
+    if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault(); e.stopPropagation();
+    const k = b.dataset.k;
+    if (liked.has(k)) { likeAnim(b, 'again'); toast('你已經按過讚囉 ♥'); return; }
+    liked.add(k); saveLiked();
+    likes[k] = (likes[k] || 0) + 1; paintAll(k); likeAnim(b, 'pop');
+    fetch(`https://abacus.jasoncameron.dev/hit/${LIKE_NS}/${k}`)
+      .then((r) => r.json()).then((d) => { if (Number.isFinite(d.value)) { likes[k] = d.value; paintAll(k); } })
+      .catch(() => {});
+  };
+  document.addEventListener('click', likeGuard, true);
+  document.addEventListener('keydown', (e) => { if (e.target.closest && e.target.closest('.like')) likeGuard(e); }, true);
+
   function cardHTML(w, i) {
     const badges = (w.featured ? '<span class="badge">⭐ 精選</span>' : '') + (isNew(w) ? '<span class="badge new">NEW</span>' : '');
     if (w.video) return videoCardHTML(w, i, badges);
@@ -412,7 +494,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
       ? '<span class="go">前往看看<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>'
       : `<span class="go lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>${locked ? '輸入密碼解鎖' : esc(w.note || '校內使用')}</span>`;
     return `${open} style="--d:${(i * 0.07).toFixed(2)}s" data-title="${esc(w.title)}">
-      <div class="cover"><img src="${esc(w.cover)}" alt="${esc(w.title)} 的畫面" loading="lazy" width="800" height="500"></div>
+      <div class="cover"><img src="${esc(w.cover)}" alt="${esc(w.title)} 的畫面" loading="lazy" width="800" height="500">${likeBtn(w)}</div>
       <div class="body">
         <h3>${esc(w.title)}${badges ? `<span class="badges">${badges}</span>` : ''}</h3>
         <p>${esc(w.desc)}</p>
@@ -424,7 +506,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
 
   function videoCardHTML(w, i, badges) {
     return `<div class="card vcard${w.featured ? ' featured' : ''}" tabindex="0" role="button" aria-label="播放影片：${esc(w.title)}" data-video="${esc(w.title)}" style="--d:${(i * 0.07).toFixed(2)}s" data-title="${esc(w.title)}">
-      <div class="cover"><img src="${esc(w.cover)}" alt="${esc(w.title)} 的畫面" loading="lazy" width="800" height="500"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></div>
+      <div class="cover"><img src="${esc(w.cover)}" alt="${esc(w.title)} 的畫面" loading="lazy" width="800" height="500"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>${likeBtn(w)}</div>
       <div class="body">
         <h3>${esc(w.title)}${badges ? `<span class="badges">${badges}</span>` : ''}</h3>
         <p>${esc(w.desc)}</p>
@@ -437,7 +519,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   function packCardHTML(w, i, badges) {
     const got = !!packs[w.title];
     return `<div class="card locked pack${w.featured ? ' featured' : ''}" tabindex="0" role="button" aria-label="${esc(w.title)}（${got ? '下載 AI 程式碼' : '輸入密碼取得 AI 程式碼'}）" data-lock="${esc(w.title)}" style="--d:${(i * 0.07).toFixed(2)}s" data-title="${esc(w.title)}">
-      <div class="cover"><img src="${esc(w.cover)}" alt="${esc(w.title)} 的 AI 程式碼包" loading="lazy" width="800" height="500"></div>
+      <div class="cover"><img src="${esc(w.cover)}" alt="${esc(w.title)} 的 AI 程式碼包" loading="lazy" width="800" height="500">${likeBtn(w)}</div>
       <div class="body">
         <h3>${esc(w.title)}${badges ? `<span class="badges">${badges}</span>` : ''}</h3>
         <p>${esc(w.desc)}</p>
@@ -475,6 +557,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
       html += `<section class="shelf"><div class="soon"><span class="spark" aria-hidden="true">✨</span><b>下一個作品製作中…</b>正在想新點子，敬請期待！</div></section>`;
     }
     $('shelves').innerHTML = html;
+    watchLikes();
     $('empty').hidden = total > 0;
   }
 
