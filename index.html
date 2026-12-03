@@ -135,6 +135,19 @@ h1 span { color: var(--title-accent); }
 .cl-side { display: grid; gap: 2px; text-align: left; font-size: 12.5px; line-height: 1.35; }
 .cl-date { font-weight: 800; color: var(--ink); white-space: nowrap; }
 .cl-sky { color: var(--muted); white-space: nowrap; }
+.wish-btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 7px 14px; border: 0; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 900; color: var(--accent-ink); background: linear-gradient(135deg, #FFD36B, var(--accent)); box-shadow: 0 4px 14px var(--glow);
+  transition: transform .15s, box-shadow .15s; -webkit-tap-highlight-color: transparent; }
+.wish-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px var(--glow); }
+.wish-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.wish-btn .star { display: inline-block; animation: twinkle-star 2.4s ease-in-out infinite; }
+.wish-btn small { font-weight: 700; opacity: .75; font-size: 12px; }
+@keyframes twinkle-star { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.25) rotate(18deg); } }
+@media (prefers-reduced-motion: reduce) { .wish-btn .star { animation: none; } }
+.vd.wish { width: min(560px, calc(100% - 24px)); }
+.wish-sub { margin: -4px 8px 0; color: var(--muted); font-size: 13px; }
+.wish-sub a { color: var(--accent); font-weight: 700; }
+.vd.wish iframe { display: block; width: 100%; height: min(620px, calc(100dvh - 150px)); border: 0; border-radius: var(--r); background: #fff; }
 @media (max-width: 760px) {
   .card-me { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   .avatar { width: 120px; }
@@ -355,6 +368,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
           <span class="cl-time" id="cl-time">--<i>:</i>--</span>
           <span class="cl-side"><span class="cl-date" id="cl-date"></span><span class="cl-sky" id="cl-sky"></span></span>
         </div>
+        <button class="wish-btn" id="wish-open" type="button" aria-haspopup="dialog"><span class="star" aria-hidden="true">🌟</span>許願池<small>想看什麼作品？</small></button>
       </div>
     </div>
   </div>
@@ -410,6 +424,12 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
       <button class="btn go-btn alt" id="pack-copy" type="button">📋 複製全文</button>
     </div>
   </div>
+</dialog>
+
+<dialog class="vd wish" id="wish" aria-labelledby="wish-title">
+  <div class="vd-head"><h3 id="wish-title">🌟 許願池</h3><button class="vd-x" id="wish-close" type="button" aria-label="關閉許願池">✕</button></div>
+  <p class="wish-sub">想看什麼新作品、哪裡怪怪的，或只是打聲招呼都可以！表單沒出現？<a href="https://form.jotform.com/263364039034050" target="_blank" rel="noopener">點這裡在新分頁許願</a></p>
+  <iframe id="wish-frame" title="許願池表單" data-src="https://form.jotform.com/263364039034050"></iframe>
 </dialog>
 
 <dialog class="vd" id="vd" aria-labelledby="vd-title">
@@ -599,6 +619,16 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     b.tabIndex = -1;
     addEventListener('scroll', check, { passive: true }); check();
     b.addEventListener('click', () => { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); b.blur(); });
+  })();
+
+  // ===== 許願池（Jotform 表單，第一次打開才載入）=====
+  (() => {
+    const d = $('wish'), f = $('wish-frame');
+    const open = () => { if (!f.src) f.src = f.dataset.src; d.showModal(); };
+    $('wish-open').addEventListener('click', open);
+    $('wish-close').addEventListener('click', () => d.close());
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    if (location.hash === '#wish') open();
   })();
 
   // ===== 影片播放 =====
