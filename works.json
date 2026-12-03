@@ -126,6 +126,24 @@
       }
     },
     {
+      "title": "課堂同儕互評公佈欄",
+      "category": "school",
+      "url": "",
+      "cover": "assets/works/class-feedback.webp",
+      "desc": "學生上台報告時，台下用手機掃 QR Code 各項評分、提問、分享想法，投影公佈欄即時更新；下課後每組拿到一份老師＋同學的回饋報告。",
+      "tags": [
+        "同儕互評",
+        "即時公佈欄",
+        "Google 試算表"
+      ],
+      "date": "2026-12-03",
+      "locked": {
+        "salt": "m5MgSOhfGSbEkhuECncG3g==",
+        "iv": "/AvTr/x9SCfk/75f",
+        "data": "qd/WINnAa/mblk/qV2/lEcH73K7TYGL7o1dCWNPgIw1YyaN4Cjc9sVG4JH5pWDJhRpcMfwHZic+94iYz1uLShgwihNW1Cqc="
+      }
+    },
+    {
       "title": "軟Q的阿光 YouTube 頻道",
       "category": "video",
       "url": "https://www.youtube.com/@ericson1617",
@@ -260,6 +278,20 @@
         "AI 繪圖",
         "Q版",
         "透明 PNG"
+      ],
+      "date": "2026-12-03"
+    },
+    {
+      "title": "課堂同儕互評",
+      "category": "aicode",
+      "pack": "assets/aicode/class-feedback.json",
+      "file": "aicode-class-feedback.md",
+      "cover": "assets/works/aicode-feedback.webp",
+      "desc": "同儕互評公佈欄的完整做法：多項目評分、提問與想法、投影即時更新、老師評語、各組可列印的回饋報告，以及交給 AI 分析學習證據的指令。",
+      "tags": [
+        "同儕互評",
+        "Google 試算表",
+        "學習證據"
       ],
       "date": "2026-12-03"
     }
