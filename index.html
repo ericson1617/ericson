@@ -134,7 +134,7 @@ h1 span { color: var(--title-accent); }
 @keyframes cl-blink { 50% { opacity: .25; } }
 .cl-side { display: grid; gap: 2px; text-align: left; font-size: 12.5px; line-height: 1.35; }
 .cl-date { font-weight: 800; color: var(--ink); white-space: nowrap; }
-.cl-sky { color: var(--muted); white-space: nowrap; }
+.cl-week { color: var(--muted); white-space: nowrap; }
 .wish-btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer;
   font: inherit; font-size: 14px; font-weight: 800; color: var(--ink); background: transparent;
   transition: transform .15s, background .15s, border-color .15s; -webkit-tap-highlight-color: transparent; }
@@ -366,7 +366,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
       <div class="info">
         <div class="clock" id="clock" aria-label="台灣時間">
           <span class="cl-time" id="cl-time">--<i>:</i>--</span>
-          <span class="cl-side"><span class="cl-date" id="cl-date"></span><span class="cl-sky" id="cl-sky"></span></span>
+          <span class="cl-side"><span class="cl-date" id="cl-date"></span><span class="cl-week" id="cl-week"></span></span>
         </div>
         <button class="wish-btn" id="wish-open" type="button" aria-haspopup="dialog"><span class="star" aria-hidden="true">🌟</span>許願池<small>想看什麼作品？</small></button>
       </div>
@@ -1145,20 +1145,17 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   resize(); applyTheme(); addEventListener('resize', resize);
   setInterval(applyTheme, 60000); // 跨時段時自動換天空
 
-  // ===== 小日曆時鐘（台灣時間，旁邊的天氣字樣跟著背景時段）=====
-  const SKY_LABEL = { stars: '🌌 星空深夜', dawn: '🌅 清晨日出', clear: '☀️ 晴朗好天氣', rain: '🌧️ 細雨綿綿', sunset: '🌇 傍晚日落', night: '🌙 晚安夜空' };
+  // ===== 小日曆時鐘（台灣時間）=====
   const WEEK = '日一二三四五六', pad = (n) => String(n).padStart(2, '0');
   let lastMin = '';
   function tickClock() {
     const d = tw(), hm = pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes());
     if (hm === lastMin) return; lastMin = hm;
     $('cl-time').innerHTML = hm.replace(':', '<i>:</i>');
-    $('cl-date').textContent = `${d.getUTCMonth() + 1}月${d.getUTCDate()}日 星期${WEEK[d.getUTCDay()]}`;
-    $('cl-sky').textContent = SKY_LABEL[theme] || '';
-    $('clock').setAttribute('aria-label', `台灣時間 ${$('cl-date').textContent} ${hm}`);
+    $('cl-date').textContent = `${d.getUTCMonth() + 1}月${d.getUTCDate()}日`; $('cl-week').textContent = `星期${WEEK[d.getUTCDay()]}`;
+    $('clock').setAttribute('aria-label', `台灣時間 ${$('cl-date').textContent} ${$('cl-week').textContent} ${hm}`);
   }
   tickClock(); setInterval(() => { tickClock(); }, 1000);
-  setInterval(() => { lastMin = ''; tickClock(); }, 60000);   // 換時段後天氣字樣也更新
   if (!reduce) requestAnimationFrame(loop);
 })();
 </script>
