@@ -25,6 +25,12 @@
       "desc": "用 AI 做的短影片，看阿光動起來！"
     },
     {
+      "id": "aicode",
+      "name": "AI 程式碼",
+      "icon": "📦",
+      "desc": "把我的作品打包成給 AI 看的說明書，輸入密碼就能帶走，貼給 AI 做出類似的東西。"
+    },
+    {
       "id": "video",
       "name": "影音頻道",
       "icon": "🎬",
@@ -144,6 +150,34 @@
         "數學"
       ],
       "date": "2026-12-02"
+    },
+    {
+      "title": "會變天空的個人網站",
+      "category": "aicode",
+      "pack": "assets/aicode/personal-site.json",
+      "file": "aicode-personal-site.md",
+      "cover": "assets/works/aicode-site.webp",
+      "desc": "就是你現在看到的這個網站：依台灣時間換天空、飄落的數學符號、分類作品卡、密碼解鎖、會跑的小角色，整份規格打包帶走。",
+      "tags": [
+        "作品集",
+        "動態背景",
+        "GitHub Pages"
+      ],
+      "date": "2026-12-03"
+    },
+    {
+      "title": "星空角色圖庫＋每日一抽",
+      "category": "aicode",
+      "pack": "assets/aicode/seer-gallery.json",
+      "file": "aicode-star-gallery-daily-draw.md",
+      "cover": "assets/works/aicode-seer.webp",
+      "desc": "賽爾號Q版圖庫的做法：丟圖片就自動更新的圖片牆、按讚下載、星空流星背景，還有翻牌的每日一抽。",
+      "tags": [
+        "圖庫",
+        "每日一抽",
+        "自動發布"
+      ],
+      "date": "2026-12-03"
     }
   ]
 }

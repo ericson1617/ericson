@@ -249,6 +249,11 @@ main { padding-block: 10px 40px; }
 .vd h3 { margin: 0; font-size: 17px; font-weight: 900; }
 .vd-x { border: 0; background: none; color: var(--muted); font-size: 18px; cursor: pointer; padding: 6px; }
 .vd video { display: block; width: 100%; max-height: calc(100dvh - 90px); aspect-ratio: 9 / 16; object-fit: contain; border-radius: var(--r); background: #000; }
+.pw:has(#pw-pack:not([hidden])) { width: min(460px, calc(100% - 32px)); }
+.pack-peek { margin: 0 0 4px; max-height: 150px; overflow: auto; text-align: left; white-space: pre-wrap; word-break: break-word; font: 12.5px/1.6 ui-monospace, Menlo, Consolas, monospace;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; color: var(--soft); }
+.pack-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.go-btn.alt { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--accent); }
 .pw-yay { font-weight: 700; color: var(--ink) !important; }
 
 /* ===== 頁尾 ===== */
@@ -331,10 +336,10 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
 
 <dialog class="pw" id="pw" aria-labelledby="pw-title">
   <button class="pw-x" id="pw-close" type="button" aria-label="關閉">✕</button>
-  <div class="pw-lock" aria-hidden="true">🔒</div>
+  <div class="pw-lock" id="pw-icon" aria-hidden="true">🔒</div>
   <h3 id="pw-title"></h3>
   <form id="pw-form">
-    <p>這是校內使用的作品，請輸入密碼解鎖。</p>
+    <p id="pw-desc">這是校內使用的作品，請輸入密碼解鎖。</p>
     <input id="pw-input" type="password" autocomplete="off" placeholder="請輸入密碼" aria-label="密碼">
     <button class="btn go-btn" type="submit">解鎖</button>
     <div class="pw-msg" id="pw-msg" aria-live="polite"></div>
@@ -342,6 +347,14 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   <div id="pw-ok" hidden>
     <p class="pw-yay">🎉 解鎖成功！這台裝置之後都不用再輸入了。</p>
     <a class="btn go-btn" id="pw-go" target="_blank" rel="noopener">前往 <span id="pw-go-name"></span> ↗</a>
+  </div>
+  <div id="pw-pack" hidden>
+    <p class="pw-yay">🎉 拿到了！把這份 .md 丟給 AI，請它照著做就行。</p>
+    <pre class="pack-peek" id="pack-peek"></pre>
+    <div class="pack-btns">
+      <a class="btn go-btn" id="pack-dl" href="#" download>⬇ 下載 .md</a>
+      <button class="btn go-btn alt" id="pack-copy" type="button">📋 複製全文</button>
+    </div>
   </div>
 </dialog>
 
@@ -378,6 +391,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   function cardHTML(w, i) {
     const badges = (w.featured ? '<span class="badge">⭐ 精選</span>' : '') + (isNew(w) ? '<span class="badge new">NEW</span>' : '');
     if (w.video) return videoCardHTML(w, i, badges);
+    if (w.pack) return packCardHTML(w, i, badges);
     const url = w.url || unlocked[w.title] || '';
     const linked = !!url, locked = !linked && !!w.locked;
     const open = linked ? `<a class="card${w.featured ? ' featured' : ''}" href="${esc(url)}" target="_blank" rel="noopener"`
@@ -404,6 +418,21 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
         <p>${esc(w.desc)}</p>
         ${w.tags?.length ? `<div class="tags">${w.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
         <div class="foot"><span>${fmtDate(w.date)}</span><span class="go">播放影片<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div>
+      </div>
+    </div>`;
+  }
+
+  function packCardHTML(w, i, badges) {
+    const got = !!packs[w.title];
+    return `<div class="card locked pack${w.featured ? ' featured' : ''}" tabindex="0" role="button" aria-label="${esc(w.title)}（${got ? '下載 AI 程式碼' : '輸入密碼取得 AI 程式碼'}）" data-lock="${esc(w.title)}" style="--d:${(i * 0.07).toFixed(2)}s" data-title="${esc(w.title)}">
+      <div class="cover"><img src="${esc(w.cover)}" alt="${esc(w.title)} 的 AI 程式碼包" loading="lazy" width="800" height="500"></div>
+      <div class="body">
+        <h3>${esc(w.title)}${badges ? `<span class="badges">${badges}</span>` : ''}</h3>
+        <p>${esc(w.desc)}</p>
+        ${w.tags?.length ? `<div class="tags">${w.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+        <div class="foot"><span>${fmtDate(w.date)}</span><span class="go lock">${got
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>下載 .md'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>輸入密碼取得'}</span></div>
       </div>
     </div>`;
   }
@@ -460,8 +489,9 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   vd.addEventListener('close', () => { vdv.pause(); vdv.removeAttribute('src'); vdv.load(); });
 
   // ===== 密碼解鎖（網址用密碼 AES 加密存在 works.json，密碼本身不存在網站裡）=====
-  let unlocked = {};
+  let unlocked = {}, packs = {};
   try { unlocked = JSON.parse(localStorage.getItem('ericson-unlocked') || '{}'); } catch (e) {}
+  try { packs = JSON.parse(localStorage.getItem('ericson-aicode') || '{}'); } catch (e) {}
   const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   async function decrypt(lock, pw) {
     const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
@@ -472,9 +502,28 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   function openLock(title) {
     target = works.find((w) => w.title === title); if (!target) return;
     $('pw-title').textContent = target.title; $('pw-input').value = ''; $('pw-msg').textContent = ''; $('pw-msg').className = 'pw-msg';
-    $('pw-form').hidden = false; $('pw-ok').hidden = true;
-    $('pw').showModal(); setTimeout(() => $('pw-input').focus(), 50);
+    $('pw-icon').textContent = target.pack ? '📦' : '🔒';
+    $('pw-desc').textContent = target.pack ? '這是 AI 程式碼包，輸入密碼後可以下載 .md 檔，貼給 AI 就能做出類似的作品。' : '這是校內使用的作品，請輸入密碼解鎖。';
+    $('pw-form').hidden = false; $('pw-ok').hidden = true; $('pw-pack').hidden = true;
+    $('pw').showModal();
+    if (target.pack && packs[target.title]) showPack(target); else setTimeout(() => $('pw-input').focus(), 50);
   }
+  let packUrl = '';
+  function showPack(w) {
+    const md = packs[w.title];
+    $('pw-icon').textContent = '📦';
+    $('pack-peek').textContent = md.split('\n').filter((l) => l.trim()).slice(0, 6).join('\n') + '\n…';
+    if (packUrl) URL.revokeObjectURL(packUrl);
+    packUrl = URL.createObjectURL(new Blob([md], { type: 'text/markdown;charset=utf-8' }));
+    $('pack-dl').href = packUrl; $('pack-dl').download = w.file || w.title + '.md';
+    $('pack-copy').textContent = '📋 複製全文';
+    $('pw-form').hidden = true; $('pw-ok').hidden = true; $('pw-pack').hidden = false; $('pack-dl').focus();
+  }
+  $('pack-copy').addEventListener('click', async () => {
+    const md = target && packs[target.title]; if (!md) return;
+    try { await navigator.clipboard.writeText(md); $('pack-copy').textContent = '✅ 已複製'; }
+    catch (err) { $('pack-copy').textContent = '複製失敗，請改用下載'; }
+  });
   $('shelves').addEventListener('click', (e) => { const c = e.target.closest('[data-lock]'); if (c) openLock(c.dataset.lock); });
   $('shelves').addEventListener('keydown', (e) => { const c = e.target.closest('[data-lock]'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLock(c.dataset.lock); } });
   $('pw-form').addEventListener('submit', async (e) => {
@@ -482,8 +531,18 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     const pw = $('pw-input').value; if (!pw || !target) return;
     $('pw-msg').textContent = '解鎖中…'; $('pw-msg').className = 'pw-msg';
     let ok = false;
-    for (const w of works.filter((x) => x.locked)) {   // 同一組密碼可以一次解開全部
-      try { unlocked[w.title] = await decrypt(w.locked, pw); if (w === target) ok = true; } catch (err) {}
+    if (target.pack) {
+      await Promise.all(works.filter((x) => x.pack).map(async (w) => {   // 同一組密碼一次解開全部程式碼包
+        try {
+          const lock = await (await fetch(w.pack, { cache: 'no-cache' })).json();
+          packs[w.title] = await decrypt(lock, pw); if (w === target) ok = true;
+        } catch (err) {}
+      }));
+      if (ok) { try { localStorage.setItem('ericson-aicode', JSON.stringify(packs)); } catch (err) {} render(); showPack(target); return; }
+    } else {
+      for (const w of works.filter((x) => x.locked)) {   // 同一組密碼可以一次解開全部
+        try { unlocked[w.title] = await decrypt(w.locked, pw); if (w === target) ok = true; } catch (err) {}
+      }
     }
     if (!ok) { $('pw-msg').textContent = '密碼不對喔，再試一次！'; $('pw-msg').className = 'pw-msg bad'; $('pw-input').select(); return; }
     try { localStorage.setItem('ericson-unlocked', JSON.stringify(unlocked)); } catch (err) {}
