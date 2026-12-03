@@ -178,6 +178,34 @@
         "自動發布"
       ],
       "date": "2026-12-03"
+    },
+    {
+      "title": "艾薛爾平移鑲嵌互動教室",
+      "category": "aicode",
+      "pack": "assets/aicode/escher-translation.json",
+      "file": "aicode-escher-translation.md",
+      "cover": "assets/works/aicode-escher.webp",
+      "desc": "平移鑲嵌網頁的完整做法：拖曳控制點或自由畫線改邊、對邊自動配對、防交叉、四步驟演示、同位／錯位密鋪、依實際尺寸列印。",
+      "tags": [
+        "鑲嵌",
+        "數學教材",
+        "可列印"
+      ],
+      "date": "2026-12-03"
+    },
+    {
+      "title": "線對稱打洞模擬器",
+      "category": "aicode",
+      "pack": "assets/aicode/fold-punch.json",
+      "file": "aicode-fold-punch.md",
+      "cover": "assets/works/aicode-punch.webp",
+      "desc": "摺紙打洞模擬器的做法：直摺、斜摺、偏移斜摺、局部摺，摺紙動畫、展開檢查，再加 12 關挑戰和最佳解答。",
+      "tags": [
+        "線對稱",
+        "數學教材",
+        "關卡挑戰"
+      ],
+      "date": "2026-12-03"
     }
   ]
 }

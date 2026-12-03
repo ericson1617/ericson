@@ -142,19 +142,31 @@ h1 span { color: var(--title-accent); }
 
 /* ===== 分類列 ===== */
 .bar { position: sticky; top: 0; z-index: 5; margin-top: 26px; padding-top: env(safe-area-inset-top, 0px); background: var(--bar-bg); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-block: 1px solid var(--line); }
-.bar .wrap { display: flex; align-items: center; gap: 12px; padding-block: 10px; }
-.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; padding: 2px; }
+.bar .wrap { display: flex; align-items: flex-start; gap: 16px; padding-block: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px 10px; flex: 1; min-width: 0; padding: 2px; }
 .chips::-webkit-scrollbar { display: none; }
 .chip { flex: none; border: 2px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: border-color .15s, background .15s; }
 .chip:hover { border-color: var(--accent); }
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .chip i { font-style: normal; opacity: .6; margin-left: 4px; font-variant-numeric: tabular-nums; }
-.search { position: relative; flex: 0 1 240px; min-width: 120px; }
-.search svg { position: absolute; left: 12px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--muted); }
+.search { position: relative; flex: 0 0 240px; }
+@media (min-width: 561px) {   /* 電腦／平板：搜尋先收成放大鏡，點了才展開，讓分類有空間 */
+  .search { flex-basis: 42px; transition: flex-basis .25s ease; }
+  .search:focus-within, .search:has(input:not(:placeholder-shown)) { flex-basis: 240px; }
+  .search:not(:focus-within):not(:has(input:not(:placeholder-shown))) input { cursor: pointer; padding-right: 0; }
+  .search:not(:focus-within):not(:has(input:not(:placeholder-shown))) input::placeholder { color: transparent; }
+  .search:hover svg { color: var(--accent); }
+}
+.search svg { position: absolute; left: 11px; pointer-events: none; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--muted); }
 .search input { width: 100%; border: 2px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 7px 14px 7px 36px; font: inherit; font-size: 14px; }
 .search input::placeholder { color: var(--muted); }
 .search input:focus { outline: none; border-color: var(--accent); }
-@media (max-width: 560px) { .bar .wrap { flex-wrap: wrap; } .search { flex-basis: 100%; } }
+@media (max-width: 560px) {
+  .bar .wrap { flex-direction: column; align-items: stretch; gap: 10px; padding-block: 10px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 28px), transparent); }
+  .search { flex-basis: auto; }
+}
 
 /* ===== 作品區 ===== */
 main { padding-block: 10px 40px; }
