@@ -20,9 +20,9 @@
     },
     {
       "id": "ai",
-      "name": "AI 影片製作",
+      "name": "AI 作品",
       "icon": "🤖",
-      "desc": "用 AI 做的短影片，看阿光動起來！"
+      "desc": "用 AI 做的影片和海報，把點子變成畫面！"
     },
     {
       "id": "aicode",
@@ -150,6 +150,20 @@
         "數學"
       ],
       "date": "2026-12-02"
+    },
+    {
+      "title": "北政偵探任務：古校徽失竊案",
+      "category": "ai",
+      "image": "assets/ai/detective-poster.webp",
+      "file": "detective-poster",
+      "cover": "assets/works/ai-detective-poster.webp",
+      "desc": "幫學校圖書館書展做的活動海報：軟木板線索牆、紅線串起四大任務，中英雙語的偵探風設計，用 AI 一起完成。",
+      "tags": [
+        "AI 海報",
+        "書展",
+        "圖書館"
+      ],
+      "date": "2026-12-03"
     },
     {
       "title": "會變天空的個人網站",
