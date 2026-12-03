@@ -220,6 +220,34 @@
         "考試"
       ],
       "date": "2026-12-03"
+    },
+    {
+      "title": "公文擬稿模型",
+      "category": "aicode",
+      "pack": "assets/aicode/official-doc.json",
+      "file": "aicode-official-doc.md",
+      "cover": "assets/works/aicode-official.webp",
+      "desc": "學校行政用的公文擬稿助理說明書：擬辦、簽、函、書函、開會通知單、公告的格式、用語與自我檢查，貼給 AI 就能幫你寫可以直接貼進公文系統的文字。",
+      "tags": [
+        "公文",
+        "學校行政",
+        "提示詞"
+      ],
+      "date": "2026-12-03"
+    },
+    {
+      "title": "軟 Q 畫風指南",
+      "category": "aicode",
+      "pack": "assets/aicode/soft-q-style.json",
+      "file": "aicode-soft-q-style.md",
+      "cover": "assets/works/aicode-softq.webp",
+      "desc": "把角色轉繪成日系 2D 軟 Q 的畫風記憶：比例、線條、上色、臉部校對、動作修正與透明 PNG 檢查，交給繪圖 AI 就能維持同一種畫風。",
+      "tags": [
+        "AI 繪圖",
+        "Q版",
+        "透明 PNG"
+      ],
+      "date": "2026-12-03"
     }
   ]
 }
