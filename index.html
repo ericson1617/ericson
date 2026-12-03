@@ -436,7 +436,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   const LIKE_NS = 'ericson1617-ericson';
   const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>';
   // 作品名稱轉成固定的英數 key（計數服務只收英數）
-  const likeKey = (w) => { let h = 5381; for (const ch of w.title) h = ((h * 33) ^ ch.codePointAt(0)) >>> 0; return 'like-' + h.toString(36); };
+  const likeKey = (w) => { let h = 5381; for (const ch of (w.likeId || w.title)) h = ((h * 33) ^ ch.codePointAt(0)) >>> 0; return 'like-' + h.toString(36); };
   const likes = {};
   let liked = new Set();
   try { liked = new Set(JSON.parse(localStorage.getItem('ericson-liked') || '[]')); } catch (e) { /* 沒有儲存空間也能按 */ }
@@ -497,7 +497,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     const url = w.url || unlocked[w.title] || '';
     const linked = !!url, locked = !linked && !!w.locked;
     const open = linked ? `<a class="card${w.featured ? ' featured' : ''}" href="${esc(url)}" target="_blank" rel="noopener"`
-      : `<div class="card nolink${locked ? ' locked' : ''}${w.featured ? ' featured' : ''}" tabindex="0"${locked ? ` role="button" aria-label="${esc(w.title)}（輸入密碼解鎖）" data-lock="${esc(w.title)}"` : ''}`;
+      : `<div class="card nolink${locked ? ' locked' : ''}${w.featured ? ' featured' : ''}" tabindex="0"${locked ? ` role="button" aria-label="${esc(w.title)}（輸入密碼解鎖）" data-lock="L:${esc(w.title)}"` : ''}`;
     const go = linked
       ? '<span class="go">前往看看<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>'
       : `<span class="go lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>${locked ? '輸入密碼解鎖' : esc(w.note || '校內使用')}</span>`;
@@ -526,7 +526,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
 
   function packCardHTML(w, i, badges) {
     const got = !!packs[w.title];
-    return `<div class="card locked pack${w.featured ? ' featured' : ''}" tabindex="0" role="button" aria-label="${esc(w.title)}（${got ? '下載 AI 程式碼' : '輸入密碼取得 AI 程式碼'}）" data-lock="${esc(w.title)}" style="--d:${(i * 0.07).toFixed(2)}s" data-title="${esc(w.title)}">
+    return `<div class="card locked pack${w.featured ? ' featured' : ''}" tabindex="0" role="button" aria-label="${esc(w.title)}（${got ? '下載 AI 程式碼' : '輸入密碼取得 AI 程式碼'}）" data-lock="P:${esc(w.title)}" style="--d:${(i * 0.07).toFixed(2)}s" data-title="${esc(w.title)}">
       <div class="cover"><img src="${esc(w.cover)}" alt="${esc(w.title)} 的 AI 程式碼包" loading="lazy" width="800" height="500">${likeBtn(w)}</div>
       <div class="body">
         <h3>${esc(w.title)}${badges ? `<span class="badges">${badges}</span>` : ''}</h3>
@@ -611,7 +611,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   }
   let target = null;
   function openLock(title) {
-    target = works.find((w) => w.title === title); if (!target) return;
+    target = works.find((w) => (w.pack ? 'P:' : 'L:') + w.title === title); if (!target) return;  // 學校作品和程式碼包可以同名
     $('pw-title').textContent = target.title; $('pw-input').value = ''; $('pw-msg').textContent = ''; $('pw-msg').className = 'pw-msg';
     $('pw-icon').textContent = target.pack ? '📦' : '🔒';
     $('pw-desc').textContent = target.pack ? '這是 AI 程式碼包，輸入密碼後可以下載 .md 檔，貼給 AI 就能做出類似的作品。' : '這是校內使用的作品，請輸入密碼解鎖。';

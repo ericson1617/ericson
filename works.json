@@ -91,7 +91,7 @@
       "date": "2026-10-04"
     },
     {
-      "title": "北政國中考試時鐘",
+      "title": "考試時鐘",
       "category": "school",
       "url": "",
       "cover": "assets/works/beizheng-clock.webp",
@@ -106,10 +106,11 @@
         "salt": "k2h/JuVH4johchmSSGF+Kw==",
         "iv": "DNDq3qZzqSIwBPsq",
         "data": "Jp/OQlu0WPdc6+eufqc29T3Vl0H/dEfmpBMxnNOn6lCZp3QMxBavWA9wt7QL1iFCba2D8HSLBSXeHOdx3g=="
-      }
+      },
+      "likeId": "北政國中考試時鐘"
     },
     {
-      "title": "北政國中巡堂缺失登記",
+      "title": "巡堂登記表",
       "category": "school",
       "url": "",
       "cover": "assets/works/patrol.webp",
@@ -123,7 +124,8 @@
         "salt": "vDA8+yAwizF5ku8cUQQe4g==",
         "iv": "QpZ+oSZ6zPQKD70r",
         "data": "y0VHFFt0YhCdr6y2S0XckxE+Um8okBWLPS7e1xWx+ik7EY3Ximt0b+za2Dru7+oIDY7PePkbKvo3CYKmGHJ1cQz+kieh175yfyYocWuX1lynVC6/oofE4Fe/aHzWhTqYTCgfJbu2AtI+y3Xj0wMbd9xSofFNY2tKI8TRMVmffa4="
-      }
+      },
+      "likeId": "北政國中巡堂缺失登記"
     },
     {
       "title": "課堂同儕互評公佈欄",
@@ -144,7 +146,7 @@
       }
     },
     {
-      "title": "班級網站（705 示範）",
+      "title": "班級網站",
       "category": "school",
       "url": "",
       "cover": "assets/works/class-site.webp",
@@ -159,7 +161,8 @@
         "salt": "veTlpmbYwmmZjWrFLHB4yg==",
         "iv": "sYMgeJML8bns2J8p",
         "data": "Q2OL0a3XxrlxxJf3/y8AAGCB/XJ/jj7TtcxwvpfUNFn8U1ZTMCfv68J5PoYT1oI7BSBR+Oo8ZZOPuIiCVRCGhsFDJd2Xcw=="
-      }
+      },
+      "likeId": "班級網站（705 示範）"
     },
     {
       "title": "軟Q的阿光 YouTube 頻道",
