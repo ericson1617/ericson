@@ -74,16 +74,18 @@ body[data-theme="rain"] {
   --cover-bg: #C9D3DD; --shadow: rgba(30, 45, 60, .16);
 }
 body[data-theme="sunset"] {
-  --sky-top: #2C2459; --sky-bottom: #FFB04A;
-  --surface: rgba(74, 30, 62, .64); --surface-2: rgba(255, 255, 255, .1);
-  --ink: #FFF1E6; --soft: #F7D2C2; --muted: #DDAAA2; --line: rgba(255, 190, 160, .26);
-  --accent: #FFB04A; --accent-ink: #3A1424; --glow: rgba(255, 140, 70, .4);
-  --cyan: #FFA98A; --tag-bg: rgba(255, 169, 138, .14);
-  --bar-bg: rgba(62, 24, 58, .76); --foot-bg: rgba(44, 18, 44, .64);
-  --about-bg: linear-gradient(135deg, rgba(90, 34, 74, .82), rgba(190, 80, 70, .5));
-  --icon-bg: linear-gradient(145deg, rgba(255, 169, 138, .3), rgba(255, 176, 74, .22));
-  --cover-bg: #4A1E3E; --shadow: rgba(40, 10, 30, .3);
+  --sky-top: #56739F; --sky-bottom: #EFA97F;
+  --surface: rgba(48, 62, 98, .62); --surface-2: rgba(255, 255, 255, .1);
+  --ink: #FFF5EC; --soft: #E9DDD6; --muted: #C3C6D6; --line: rgba(255, 220, 200, .24);
+  --accent: #FFB27E; --accent-ink: #2B2440; --glow: rgba(255, 178, 126, .38);
+  --cyan: #FFCBA8; --tag-bg: rgba(255, 203, 168, .15);
+  --bar-bg: rgba(58, 74, 114, .74); --foot-bg: rgba(40, 50, 82, .66);
+  --about-bg: linear-gradient(135deg, rgba(62, 80, 124, .82), rgba(226, 150, 118, .45));
+  --icon-bg: linear-gradient(145deg, rgba(255, 203, 168, .28), rgba(150, 175, 215, .24));
+  --cover-bg: #3C4C72; --shadow: rgba(22, 28, 50, .3);
 }
+body[data-theme="sunset"] .shelf-head h2, body[data-theme="sunset"] .shelf-head p, body[data-theme="sunset"] .empty { text-shadow: 0 1px 2px rgba(28, 36, 66, .55), 0 0 16px rgba(28, 36, 66, .45); }
+body[data-theme="sunset"] .shelf-head p { color: #F1E6E0; }
 body[data-theme="night"] {
   --sky-top: #0B1026; --sky-bottom: #04050C;
   --surface: rgba(20, 26, 50, .78); --surface-2: rgba(255, 255, 255, .05);
@@ -815,13 +817,14 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     dawn:   { stops: ['#2B1B4F', '#7A3F86', '#E9876F', '#FFD39A'], stars: .35, starTop: .45, sun: { x: .5, y: .9, r: 80, c: '#FFE2A0', g: 'rgba(255,190,120,.55)' }, clouds: { n: 4, c: 'rgba(255,190,200,.45)', top: .35, bottom: .7 } },
     clear:  { stops: ['#5AAEF2', '#A4D6FA', '#E6F5FF'], sun: { x: .93, y: .3, my: .2, r: 50, c: '#FFF6C8', g: 'rgba(255,240,170,.6)', rays: true }, clouds: { n: 6, c: 'rgba(255,255,255,.92)', top: .08, bottom: .75 } },
     rain:   { stops: ['#8193A7', '#A9B7C5', '#CDD6DF'], clouds: { n: 9, c: 'rgba(104,118,136,.7)', top: -.05, bottom: .35, big: 1.5 }, rain: true },
-    sunset: { stops: ['#2C2459', '#8C3B6E', '#E8644A', '#FFB04A'], stars: .3, starTop: .3, sun: { x: .5, y: .95, r: 110, c: '#FFC46B', g: 'rgba(255,120,60,.55)' }, clouds: { n: 4, c: 'rgba(120,50,100,.45)', top: .3, bottom: .7 } },
+    // 傍晚：照使用者拍的下班夕陽（藍灰天空→地平線粉橘、細絲雲、魚鱗雲、城市與球場燈剪影）
+    sunset: { stops: ['#56739F', '#7290BA', '#9DB3CE', '#C4CCD4', '#E2CBB6', '#EFA97F'], dusk: true },
     night:  { stops: ['#0B1026', '#070A1A', '#04050C'], stars: .45, moon: { x: .82, y: .17, r: 38 } },
   };
   // 懸浮、飄落的數學符號（顏色跟著時段）
   const MATH = ['π', '∑', '√', '∞', '∫', 'Δ', 'θ', 'x²', '÷', '×', '+', '−', '=', '%', 'sin', 'cos', 'eˣ', 'y=ax+b', 'a²+b²=c²', '∠', '≠', '≈', '∴', 'f(x)', '½', '¾', '3.14', 'n!', 'log', '△', '○', 'λ', 'α', 'β'];
-  const MATH_COLOR = { stars: '200,215,255', dawn: '255,235,220', clear: '30,80,150', rain: '40,60,85', sunset: '255,225,200', night: '200,210,240' };
-  const THEME_COLOR = { stars: '#141B5D', dawn: '#2B1B4F', clear: '#5AAEF2', rain: '#8193A7', sunset: '#2C2459', night: '#0B1026' };
+  const MATH_COLOR = { stars: '200,215,255', dawn: '255,235,220', clear: '30,80,150', rain: '40,60,85', sunset: '255,242,230', night: '200,210,240' };
+  const THEME_COLOR = { stars: '#141B5D', dawn: '#2B1B4F', clear: '#5AAEF2', rain: '#8193A7', sunset: '#56739F', night: '#0B1026' };
   const tw = () => new Date(Date.now() + 8 * 36e5); // 台灣時間（用 UTC 欄位讀）
   function weather(slot) {
     const key = tw().toISOString().slice(0, 10) + '-' + slot;
@@ -860,6 +863,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
       x: Math.random() * W * 1.3 - W * .15, y: H * (C.top + Math.random() * (C.bottom - C.top)),
       w: (120 + Math.random() * 160) * (C.big || 1) * Math.min(1.3, Math.max(.6, W / 1200)), v: (.08 + Math.random() * .18) * (i % 2 ? 1 : .7) })) : [];
     drops = S.rain ? Array.from({ length: Math.round(W * H / 5500) }, () => ({ x: Math.random() * W, y: Math.random() * H, l: 10 + Math.random() * 14, v: 7 + Math.random() * 6 })) : [];
+    if (S.dusk) buildDusk();
     meteors = [];
     const n = Math.round(Math.max(14, Math.min(40, W * H / 36000)));
     maths = Array.from({ length: n }, () => newMath(Math.random() * H));
@@ -894,8 +898,130 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     ctx.ellipse(c.x + w * .3, c.y - h * .12, w * .2, h * .45, 0, 0, 6.283);
     ctx.fill();
   }
+
+  // ===== 傍晚天空：雲層與城市剪影先畫在離屏畫布，之後每格只要貼上 =====
+  let duskBg = null, duskSky = null, duskCity = null, duskTW = 0, duskOff = 0;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function cloudTint(y) { // 越靠近地平線越偏粉橘
+    const k = Math.min(1, Math.max(0, (y / H - .35) / .5));
+    return [255, Math.round(244 - 52 * k), Math.round(232 - 96 * k)];
+  }
+  function puff(g, x, y, rx, ry, rot, a, col) {
+    g.save(); g.translate(x, y); g.rotate(rot); g.scale(1, ry / rx);
+    const gr = g.createRadialGradient(0, 0, 0, 0, 0, rx);
+    gr.addColorStop(0, `rgba(${col},${a})`); gr.addColorStop(.6, `rgba(${col},${a * .45})`); gr.addColorStop(1, `rgba(${col},0)`);
+    g.fillStyle = gr; g.beginPath(); g.arc(0, 0, rx, 0, 6.283); g.fill(); g.restore();
+  }
+  function buildDusk() {
+    const r = Math.min(devicePixelRatio || 1, 2), sc = Math.min(1.25, Math.max(.6, W / 1200));
+    duskTW = Math.round(W * 1.6);
+    // 天空漸層＋地平線暖光先烤成一張圖，每格不用重算
+    duskBg = document.createElement('canvas'); duskBg.width = W; duskBg.height = H;
+    const bgc = duskBg.getContext('2d'); bgc.fillStyle = grad; bgc.fillRect(0, 0, W, H);
+    for (const [gx, gy, gr, gc] of [[W * .08, H * 1.02, Math.max(W, H) * .55, 'rgba(255,150,96,.32)'], [W * .6, H * 1.05, Math.max(W, H) * .5, 'rgba(255,190,140,.18)']]) {
+      const rg = bgc.createRadialGradient(gx, gy, 0, gx, gy, gr); rg.addColorStop(0, gc); rg.addColorStop(1, 'rgba(0,0,0,0)'); bgc.fillStyle = rg; bgc.fillRect(0, 0, W, H);
+    }
+    duskSky = document.createElement('canvas'); duskSky.width = duskTW; duskSky.height = H; // 雲很柔，1 倍解析度就夠，也比較省電
+    const g = duskSky.getContext('2d');
+    const tiled = (fn) => { for (const dx of [-duskTW, 0, duskTW]) { g.save(); g.translate(dx, 0); fn(); g.restore(); } };
+    // 細絲雲（卷雲）：左下往右上斜的亮絲
+    const nStreak = Math.max(9, Math.round(15 * duskTW * H / (1900 * 900) / Math.max(sc, .8)));
+    for (let i = 0; i < nStreak; i++) {
+      const cx = rnd(0, duskTW), cy = H * rnd(.03, .6), L = rnd(160, 420) * sc, ang = rnd(-.42, -.1), bend = rnd(-.3, .3);
+      const n = Math.round(L / 5), tint = cloudTint(cy), col = tint.join(','), warm = `255,${tint[1] - 30},${tint[2] - 55}`;
+      const lumps = Array.from({ length: 3 }, () => [rnd(-.4, .4), rnd(.6, 1.4)]); // 雲絲粗細不均
+      tiled(() => {
+        for (let j = 0; j < n; j++) {
+          const t = j / n - .5, along = t * L, curve = bend * L * (t * t - .25);
+          const thick = lumps.reduce((m, [p, k]) => m + k * Math.exp(-((t - p) ** 2) / .02), .35);
+          const x = cx + Math.cos(ang) * along - Math.sin(ang) * curve + rnd(-8, 8) * sc;
+          const y = cy + Math.sin(ang) * along + Math.cos(ang) * curve + rnd(-6, 6) * sc * thick;
+          const fade = Math.max(0, 1 - Math.abs(t) * 1.7);
+          puff(g, x, y + 3 * sc, rnd(16, 40) * sc * thick, rnd(5, 11) * sc * thick, ang + rnd(-.3, .3), .07 * fade, warm); // 下緣粉橘
+          puff(g, x, y, rnd(10, 30) * sc * thick, rnd(3, 8) * sc * thick, ang + rnd(-.3, .3), (.13 + rnd(0, .1)) * fade, col);
+          if (Math.random() < .3) puff(g, x + rnd(-6, 6), y - 2 * sc, rnd(5, 12) * sc, rnd(2, 4) * sc, ang, .3 * fade, '255,250,242'); // 亮邊
+        }
+      });
+    }
+    // 魚鱗雲（高積雲）：一片片小顆粒，近地平線一片、左上一片
+    const patch = (x0, x1, y0, y1, density) => {
+      const n = Math.round((x1 - x0) * (y1 - y0) / (34 / density) / (sc * sc));
+      for (let i = 0; i < n; i++) {
+        const x = rnd(x0, x1), y = rnd(y0, y1);
+        const ex = Math.min(x - x0, x1 - x) / (x1 - x0) * 2, ey = Math.min(y - y0, y1 - y) / (y1 - y0) * 2; // 邊緣變稀
+        if (Math.random() > Math.min(1, ex * 1.6) * Math.min(1, ey * 1.6)) continue;
+        const col = cloudTint(y).join(',');
+        const sz = rnd(2.2, 5) * sc * (.6 + .8 * (1 - (y / H)));
+        tiled(() => puff(g, x, y, sz, sz * rnd(.45, .7), rnd(-.2, .2), rnd(.16, .42), col));
+      }
+    };
+    patch(duskTW * .55, duskTW * 1.0, H * .7, H * .84, 1.1);
+    patch(duskTW * .1, duskTW * .42, H * .76, H * .88, .7);
+    patch(0, duskTW * .22, H * .22, H * .4, .9);
+    patch(duskTW * .7, duskTW * .95, H * .6, H * .68, .5);
+    // 地平線上的橘色長雲帶
+    tiled(() => { for (let i = 0; i < 60; i++) { const x = rnd(0, duskTW), y = H * rnd(.86, .93); puff(g, x, y, rnd(40, 110) * sc, rnd(3, 6) * sc, rnd(-.05, .05), rnd(.12, .26), '255,170,110'); } });
+
+    // 城市剪影：大樓、球場燈、左邊一棵樹
+    duskCity = document.createElement('canvas'); duskCity.width = W * r; duskCity.height = H * r;
+    const c = duskCity.getContext('2d'); c.setTransform(r, 0, 0, r, 0, 0);
+    const base = H, maxH = Math.min(130, H * .14) * Math.max(.7, sc), ink = '#262C3E', lights = [];
+    c.fillStyle = ink; c.fillRect(0, base - maxH * .16, W, maxH * .16); // 遠處屋頂一整排
+    for (let x = rnd(-10, 10); x < W; ) {
+      const w = rnd(16, 58) * sc, tall = Math.random() < .14, h = maxH * (tall ? rnd(.62, 1) : rnd(.18, .48));
+      c.fillStyle = Math.random() < .5 ? ink : '#2E3548';
+      c.fillRect(x, base - h, w, h);
+      if (tall) {
+        c.fillRect(x + w * .2, base - h - 6 * sc, w * .6, 6 * sc); // 頂樓水塔
+        for (let k = 0; k < 4; k++) if (Math.random() < .35) lights.push([x + rnd(3, w - 6), base - h + rnd(8, h * .7)]);
+      }
+      if (Math.random() < .12) { c.fillRect(x + w * .5, base - h - 14 * sc, 1.5, 14 * sc); }
+      x += w + (Math.random() < .25 ? rnd(4, 26) * sc : 0);
+    }
+    // 窗戶小燈
+    c.fillStyle = 'rgba(255,214,150,.85)'; for (const [lx, ly] of lights) c.fillRect(lx, ly, 2.4 * sc, 3 * sc);
+    // 球場燈塔
+    const tower = (x, hh, cols) => {
+      const top = base - hh; c.fillStyle = ink; c.fillRect(x - 1.5 * sc, top, 3 * sc, hh);
+      const lw = cols * 7 * sc, lh = 2 * 7 * sc;
+      c.fillRect(x - lw / 2, top - lh, lw, lh * .25); c.fillRect(x - lw / 2, top - lh * .45, lw, lh * .2);
+      for (let rr = 0; rr < 2; rr++) for (let k = 0; k < cols; k++) {
+        const lx = x - lw / 2 + (k + .5) * 7 * sc, ly = top - lh + (rr + .5) * lh * .5;
+        const gl = c.createRadialGradient(lx, ly, 0, lx, ly, 7 * sc); gl.addColorStop(0, 'rgba(255,250,225,.9)'); gl.addColorStop(1, 'rgba(255,250,225,0)');
+        c.fillStyle = gl; c.fillRect(lx - 7 * sc, ly - 7 * sc, 14 * sc, 14 * sc);
+        c.fillStyle = '#FFF9E6'; c.fillRect(lx - 1.6 * sc, ly - 1.4 * sc, 3.2 * sc, 2.8 * sc);
+      }
+    };
+    tower(W * .72, maxH * 1.35, 7); if (W > 700) tower(W * .93, maxH * .85, 5);
+    // 左邊的大樹：一團團細碎的葉子（手機太窄就不畫，免得像墨點）
+    if (W < 600) return;
+    const tw0 = Math.min(W * .17, 210), th = Math.min(H * .58, 560), lsc = Math.max(.7, sc);
+    c.fillStyle = '#1C2131';
+    c.beginPath(); c.moveTo(tw0 * .2, base); c.quadraticCurveTo(tw0 * .3, base - th * .2, tw0 * .3, base - th * .4); c.lineTo(tw0 * .34, base - th * .4); c.quadraticCurveTo(tw0 * .34, base - th * .2, tw0 * .3, base); c.fill(); // 樹幹
+    const clumps = Array.from({ length: 20 }, (_, i) => {
+      const t = (i + Math.random()) / 16, prof = Math.sin(Math.PI * Math.min(1, .15 + t * .95));
+      return { x: rnd(-.25, .95) * tw0 * prof, y: base - th * (.12 + t * .88), r: rnd(.2, .34) * tw0 * (.7 + prof * .5) };
+    });
+    for (const k of clumps) {
+      for (let i = 0; i < 420; i++) {
+        const a = Math.random() * 6.283, d = Math.sqrt(Math.random()) * k.r, x = k.x + Math.cos(a) * d, y = k.y + Math.sin(a) * d * .85;
+        c.beginPath(); c.ellipse(x, y, rnd(1.4, 3.6) * lsc, rnd(1, 2.4) * lsc, rnd(0, 3.14), 0, 6.283); c.fill();
+      }
+      for (let i = 0; i < 26; i++) { // 外圍探出來的小枝葉
+        const a = Math.random() * 6.283, d = k.r * rnd(1, 1.35);
+        c.beginPath(); c.arc(k.x + Math.cos(a) * d, k.y + Math.sin(a) * d * .85, rnd(.9, 2.2) * lsc, 0, 6.283); c.fill();
+      }
+    }
+  }
+  function drawDuskSky() {
+    ctx.drawImage(duskBg, 0, 0, W, H);
+    if (!reduce) duskOff = (duskOff + .06) % duskTW;
+    const o = -duskOff;
+    ctx.drawImage(duskSky, o, 0, duskTW, H); ctx.drawImage(duskSky, o + duskTW, 0, duskTW, H);
+  }
   function paint(t) {
-    ctx.globalAlpha = 1; ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = 1;
+    if (S.dusk) drawDuskSky(); else { ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H); }
     if (S.nebula) {
       glow(W * .15, H * .25, Math.max(W, H) * .45, 'rgba(90,70,200,.18)');
       glow(W * .85, H * .75, Math.max(W, H) * .5, 'rgba(40,120,220,.14)');
@@ -934,6 +1060,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
       ctx.font = `700 ${m.size}px "Zen Maru Gothic", "Times New Roman", serif`; ctx.fillText(m.t, 0, 0); ctx.restore();
     }
     ctx.globalAlpha = 1;
+    if (S.dusk) ctx.drawImage(duskCity, 0, 0, W, H);
     if (drops.length) {
       ctx.strokeStyle = 'rgba(225,235,245,.55)'; ctx.lineWidth = 1.2; ctx.lineCap = 'round'; ctx.beginPath();
       for (const d of drops) {
