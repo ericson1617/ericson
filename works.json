@@ -416,6 +416,36 @@
         "頻道回饋"
       ],
       "date": "2026-12-04"
+    },
+    {
+      "title": "星空秘密基地・淡金星座桌布",
+      "category": "ai",
+      "image": "assets/ai/wallpaper-secret-base-gold.webp",
+      "file": "wallpaper-secret-base-gold",
+      "download": "assets/ai/wallpaper-secret-base-gold.jpg",
+      "cover": "assets/works/ai-wallpaper-secret-base-gold.webp",
+      "desc": "綠髮小夥伴坐在漂浮小島上，流星從夜空中淡金色的星座描線延伸過來，右下角落款「軟Q的阿光 · 2026」。4K 寬版桌布。",
+      "tags": [
+        "AI 繪圖",
+        "桌布",
+        "4K"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "title": "星空秘密基地・完整星光描線版",
+      "category": "ai",
+      "image": "assets/ai/wallpaper-secret-base-line.webp",
+      "file": "wallpaper-secret-base-line",
+      "download": "assets/ai/wallpaper-secret-base-line.jpg",
+      "cover": "assets/works/ai-wallpaper-secret-base-line.webp",
+      "desc": "同一個星空秘密基地，星座換成更完整、更亮的金色描線，流星劃出一道弧線落在小島上方。4K 寬版桌布。",
+      "tags": [
+        "AI 繪圖",
+        "桌布",
+        "4K"
+      ],
+      "date": "2026-12-04"
     }
   ]
 }
