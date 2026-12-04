@@ -48,9 +48,14 @@
 }
 </script>
 <link rel="icon" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<!-- 字型只留網站用到的字（scripts/subset-font.py 產生），3 個檔取代 Google Fonts 的兩百多個分片 -->
+<link rel="preload" href="assets/fonts/zmg-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/zmg-900.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Zen Maru Gothic"; font-weight: 500; font-display: swap; src: url(assets/fonts/zmg-500.woff2) format("woff2"); }
+@font-face { font-family: "Zen Maru Gothic"; font-weight: 700; font-display: swap; src: url(assets/fonts/zmg-700.woff2) format("woff2"); }
+@font-face { font-family: "Zen Maru Gothic"; font-weight: 900; font-display: swap; src: url(assets/fonts/zmg-900.woff2) format("woff2"); }
+</style>
 <style>
 :root {
   /* 預設＝星空；其他時段在下面用 body[data-theme] 覆蓋 */
