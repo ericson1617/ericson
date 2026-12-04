@@ -344,6 +344,51 @@
         "訪客留言"
       ],
       "date": "2026-12-04"
+    },
+    {
+      "title": "桌面圖｜仰望星點的藍色 e",
+      "category": "ai",
+      "image": "assets/ai/wallpaper-blue-e.webp",
+      "file": "wallpaper-blue-e",
+      "cover": "assets/works/ai-wallpaper-blue-e.webp",
+      "desc": "阿光坐在一個大大的藍色 e 上，抬頭看著遠方的星點，身邊繞著積分符號和 x² 的光環。e 是數學裡最浪漫的常數，剛好也是 Ericson 的開頭。直式構圖，上方留白多，當手機桌布放時間和圖示剛好。",
+      "tags": [
+        "AI 繪圖",
+        "桌布",
+        "數學常數 e"
+      ],
+      "date": "2026-12-04",
+      "download": "assets/ai/wallpaper-blue-e.jpg"
+    },
+    {
+      "title": "桌面圖｜π 上的幾何小老師",
+      "category": "ai",
+      "image": "assets/ai/wallpaper-pi-geometry.webp",
+      "file": "wallpaper-pi-geometry",
+      "cover": "assets/works/ai-wallpaper-pi-geometry.webp",
+      "desc": "阿光坐在藍色的 π 上，拿著平板畫幾何，螢幕上浮出一個發光的圓內接三角形。把「邊畫邊想」的數學課堂感覺，做成一張可以天天看到的桌布。",
+      "tags": [
+        "AI 繪圖",
+        "桌布",
+        "幾何"
+      ],
+      "date": "2026-12-04",
+      "download": "assets/ai/wallpaper-pi-geometry.jpg"
+    },
+    {
+      "title": "桌面圖｜暖光書寫的數學平板",
+      "category": "ai",
+      "image": "assets/ai/wallpaper-pi-warm.webp",
+      "file": "wallpaper-pi-warm",
+      "cover": "assets/works/ai-wallpaper-pi-warm.webp",
+      "desc": "π 上的幾何小老師的另一個版本：畫面更柔和，平板透出暖暖的光，左下角的晨光也更明顯，適合喜歡溫暖色調的人。",
+      "tags": [
+        "AI 繪圖",
+        "桌布",
+        "平板"
+      ],
+      "date": "2026-12-04",
+      "download": "assets/ai/wallpaper-pi-warm.jpg"
     }
   ]
 }

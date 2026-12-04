@@ -836,7 +836,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     $('vd-close').setAttribute('aria-label', img ? '關閉圖片' : '關閉影片');
     if (img) {
       $('vd-img').src = w.image; $('vd-img').alt = w.title;
-      $('vd-dl').href = w.image; $('vd-dl').setAttribute('download', (w.file || 'image') + '.webp');
+      const dl = w.download || w.image; $('vd-dl').href = dl; $('vd-dl').setAttribute('download', (w.file || 'image') + dl.slice(dl.lastIndexOf('.')));
       vd.showModal(); return;
     }
     vdv.poster = w.poster || ''; vdv.src = w.video;
