@@ -475,6 +475,104 @@
         "線稿"
       ],
       "date": "2026-12-04"
+    },
+    {
+      "title": "彩蛋夜空動態背景",
+      "category": "aicode",
+      "pack": "assets/aicode/sky-secret.json",
+      "file": "aicode-sky-secret.md",
+      "cover": "assets/works/aicode-sky-secret.webp",
+      "desc": "紫色星空秘密基地：帶環行星、金色四角星、三層往左飄的紫雲，金色流星沿弧線飛向你的漂浮小島（放一張去背圖就能用）。",
+      "tags": [
+        "動態背景",
+        "canvas",
+        "網站特效"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "title": "月夜動態背景",
+      "category": "aicode",
+      "pack": "assets/aicode/sky-night.json",
+      "file": "aicode-sky-night.md",
+      "cover": "assets/works/aicode-sky-night.webp",
+      "desc": "晚上的城市：有月海紋路的月亮、閃爍的星星、被月光照亮的淡雲，城市燈火和亮著的球場燈塔。",
+      "tags": [
+        "動態背景",
+        "canvas",
+        "網站特效"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "title": "日落動態背景",
+      "category": "aicode",
+      "pack": "assets/aicode/sky-sunset.json",
+      "file": "aicode-sky-sunset.md",
+      "cover": "assets/works/aicode-sky-sunset.webp",
+      "desc": "下班時間的夕陽：灰藍到橘色的漸層、斜斜的細絲雲和魚鱗雲、地平線橘色雲帶，城市窗燈和球場燈塔一盞盞亮起。",
+      "tags": [
+        "動態背景",
+        "canvas",
+        "網站特效"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "title": "雨天動態背景",
+      "category": "aicode",
+      "pack": "assets/aicode/sky-rain.json",
+      "file": "aicode-sky-rain.md",
+      "cover": "assets/works/aicode-sky-rain.webp",
+      "desc": "灰色雲層蓋住天空、兩層斜斜的雨絲一直落下，城市下半部起霧；可以和晴天背景搭配，看真實天氣自動切換。",
+      "tags": [
+        "動態背景",
+        "canvas",
+        "網站特效"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "title": "晴天動態背景",
+      "category": "aicode",
+      "pack": "assets/aicode/sky-clear.json",
+      "file": "aicode-sky-clear.md",
+      "cover": "assets/works/aicode-sky-clear.webp",
+      "desc": "藍天、小太陽和一朵朵往右飄的立體積雲，淡藍城市和受光的綠色大樹；附上看真實天氣自動換晴天／雨天的做法。",
+      "tags": [
+        "動態背景",
+        "canvas",
+        "網站特效"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "title": "清晨日出動態背景",
+      "category": "aicode",
+      "pack": "assets/aicode/sky-dawn.json",
+      "file": "aicode-sky-dawn.md",
+      "cover": "assets/works/aicode-sky-dawn.webp",
+      "desc": "天快亮的城市：深藍到粉橘的漸層、地平線朝陽光暈、漸漸淡去的殘星，還有被染成粉金色、慢慢飄的長條層雲。",
+      "tags": [
+        "動態背景",
+        "canvas",
+        "網站特效"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "title": "星空動態背景",
+      "category": "aicode",
+      "pack": "assets/aicode/sky-stars.json",
+      "file": "aicode-sky-stars.md",
+      "cover": "assets/works/aicode-sky-stars.webp",
+      "desc": "深夜的城市星空：斜斜的銀河、一閃一閃的星星、偶爾劃過的流星、城市剪影和大樹，還有飄落的數學符號。純 canvas 畫，不用圖片。",
+      "tags": [
+        "動態背景",
+        "canvas",
+        "網站特效"
+      ],
+      "date": "2026-12-04"
     }
   ]
 }
