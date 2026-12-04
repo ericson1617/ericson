@@ -448,16 +448,31 @@
       "date": "2026-12-04"
     },
     {
-      "title": "鉛筆軌跡畫風",
+      "title": "原圖轉鉛筆描線",
       "category": "aicode",
       "pack": "assets/aicode/pencil-trace.json",
       "file": "aicode-pencil-trace.md",
       "cover": "assets/works/aicode-pencil.webp",
-      "desc": "把任何圖片轉成「看得到下筆過程」的鉛筆素描：起稿輔助線、試探的輪廓、順著形體的排線和橡皮擦痕都留在紙上，還能出過程三格版。交給繪圖 AI 就能用。",
+      "desc": "上傳圖片說「轉成鉛筆軌跡」，AI 就沿著原圖描出白底黑線稿：和原圖同尺寸、可以 1:1 疊合，還能接著做成桌布上的星光描線。",
       "tags": [
         "AI 繪圖",
-        "鉛筆素描",
-        "提示詞"
+        "線稿",
+        "描圖"
+      ],
+      "date": "2026-12-04",
+      "likeId": "鉛筆軌跡畫風"
+    },
+    {
+      "title": "鉛筆繪圖",
+      "category": "ai",
+      "image": "assets/ai/pencil-drawing.png",
+      "file": "pencil-drawing",
+      "download": "assets/ai/pencil-drawing.png",
+      "cover": "assets/works/ai-pencil-drawing.webp",
+      "desc": "角色與神鳥的鉛筆描線：沿著原圖抽出的白底黑線稿，長槍、羽翼和披風的線條都照原圖的位置，可以拿來著色或做成星光描線。",
+      "tags": [
+        "AI 繪圖",
+        "線稿"
       ],
       "date": "2026-12-04"
     }
