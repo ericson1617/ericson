@@ -125,6 +125,17 @@ body[data-theme="sunset"] {
 body[data-theme="sunset"] .shelf-head h2, body[data-theme="sunset"] .shelf-head p, body[data-theme="sunset"] .empty,
 body[data-theme="dawn"] .shelf-head h2, body[data-theme="dawn"] .shelf-head p, body[data-theme="dawn"] .empty { text-shadow: 0 1px 2px rgba(28, 36, 66, .55), 0 0 16px rgba(28, 36, 66, .45); }
 body[data-theme="sunset"] .shelf-head p { color: #F1E6E0; }
+body[data-theme="secret"] {
+  --sky-top: #15187A; --sky-bottom: #2C2190;
+  --surface: rgba(36, 30, 118, .74); --surface-2: rgba(255, 255, 255, .07);
+  --ink: #F2EFFF; --soft: #D2CBF4; --muted: #ABA3DA; --line: rgba(196, 178, 255, .22);
+  --accent: #FFD45A; --accent-ink: #241A5E; --glow: rgba(255, 212, 90, .34);
+  --cyan: #B9A8FF; --tag-bg: rgba(185, 168, 255, .12);
+  --bar-bg: rgba(22, 20, 84, .8); --foot-bg: rgba(18, 14, 64, .7);
+  --about-bg: linear-gradient(135deg, rgba(46, 36, 136, .88), rgba(28, 24, 100, .72));
+  --icon-bg: linear-gradient(145deg, rgba(185, 168, 255, .2), rgba(255, 212, 90, .16));
+  --cover-bg: #1A1660; --shadow: rgba(0, 0, 0, .4); --reader-base: #1e1a62;
+}
 body[data-theme="night"] {
   --sky-top: #0B1026; --sky-bottom: #04050C;
   --surface: rgba(20, 26, 50, .78); --surface-2: rgba(255, 255, 255, .05);
@@ -1136,7 +1147,9 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     };
     let drawTip = false;
     setTimeout(() => {
-      if (!DailyDraw.hasDrawn() && DailyDraw.ready()) drawTip = chat('嗨！記得<b>每日一抽</b>喔～', 3200);
+      // 23 點彩蛋夜空：每次開網頁先恭喜發現彩蛋
+      if (document.body.dataset.theme === 'secret') drawTip = chat('你發現了 <b>23 點的彩蛋夜空</b> 🌠', 4200);
+      else if (!DailyDraw.hasDrawn() && DailyDraw.ready()) drawTip = chat('嗨！記得<b>每日一抽</b>喔～', 3200);
       if (firstVisit) setTimeout(contactTip, drawTip ? 4600 : 0);
     }, 2500);
     // 第一次來的人滑到「關於我」時，阿光揮手說這裡可以聯絡
@@ -1154,7 +1167,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   })();
 
   // ===== 動態背景：依台灣時間換天空，UI 顏色跟著 body[data-theme] 變 =====
-  // 00–05 星空｜05–08 清晨日出｜08–17 看北政國中實際天氣：下雨→細雨、其他→晴朗｜17–19 日落｜19–24 黑夜
+  // 00–05 星空｜05–08 清晨日出｜08–17 看北政國中實際天氣：下雨→細雨、其他→晴朗｜17–19 日落｜19–23 黑夜｜23–24 彩蛋夜空（浮島＋流星）
   // 每個時段都是「同一座城市」：天空漸層＋該時段的雲和光＋城市與大樹剪影（傍晚是照使用者拍的下班夕陽）
   const SKIES = {
     stars:  { stops: ['#04061A', '#090E2B', '#10173D', '#1B2250'], glows: [[.5, 1.08, .75, 'rgba(80,100,190,.22)']],
@@ -1173,11 +1186,14 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     night:  { stops: ['#060A20', '#0C1331', '#141D45', '#232C57', '#3A3A5C'], glows: [[.5, 1.06, .7, 'rgba(255,170,110,.16)']],
               stars: .5, starTop: .62, moon: { x: .8, y: .17, mx: .78, my: .1 }, clouds: 'wisp', tint: [[196, 204, 232], [176, 180, 210]],
               city: { ink: '#090D1F', far: '#161B36', win: .32, winBld: .75, lit: true, tree: '#05081A' } },
+    // 23:00–24:00 彩蛋：頻道 2026 桌布回饋的星空秘密基地（漂浮小島＋金色流星＋會飄的紫色雲）
+    secret: { stops: ['#12166A', '#151878', '#1A1A84', '#22208E', '#2E2398', '#3C28A2'], glows: [[.88, 1.02, .62, 'rgba(126,72,226,.30)'], [.2, 1.06, .5, 'rgba(92,62,206,.2)']],
+              stars: .3, sparkle: true, meteors: true, clouds: null, egg: true, planets: true, city: null },
   };
   // 懸浮、飄落的數學符號（顏色跟著時段）
   const MATH = ['π', '∑', '√', '∞', '∫', 'Δ', 'θ', 'x²', '÷', '×', '+', '−', '=', '%', 'sin', 'cos', 'eˣ', 'y=ax+b', 'a²+b²=c²', '∠', '≠', '≈', '∴', 'f(x)', '½', '¾', '3.14', 'n!', 'log', '△', '○', 'λ', 'α', 'β'];
-  const MATH_COLOR = { stars: '200,215,255', dawn: '255,235,220', clear: '30,80,150', rain: '40,60,85', sunset: '255,242,230', night: '200,210,240' };
-  const THEME_COLOR = { stars: '#04061A', dawn: '#1B2350', clear: '#3F8FE0', rain: '#7A8796', sunset: '#56739F', night: '#060A20' };
+  const MATH_COLOR = { stars: '200,215,255', dawn: '255,235,220', clear: '30,80,150', rain: '40,60,85', sunset: '255,242,230', night: '200,210,240', secret: '255,226,160' };
+  const THEME_COLOR = { stars: '#04061A', dawn: '#1B2350', clear: '#3F8FE0', rain: '#7A8796', sunset: '#56739F', night: '#060A20', secret: '#12166A' };
   const tw = () => new Date(Date.now() + 8 * 36e5); // 台灣時間（用 UTC 欄位讀）
   // 白天晴天或下雨：看北政國中（臺北市文山區）現在的實際天氣（Open-Meteo 免費天氣資料，不用金鑰）
   // 結果記 30 分鐘；抓不到時沿用 6 小時內的上一次結果，再不行就當晴天
@@ -1205,11 +1221,12 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     if (h < 8) return 'dawn';
     if (h < 17) return weather();
     if (h < 19) return 'sunset';
+    if (h === 23) return 'secret';
     return 'night';
   }
 
   const cv = $('sky'), ctx = cv.getContext('2d');
-  let maths = [], W = 0, H = 0, theme = '', S = null, stars = [], meteors = [], nextMeteor = 0, drops = [];
+  let maths = [], W = 0, H = 0, theme = '', S = null, stars = [], meteors = [], nextMeteor = 0, drops = [], sparks = [];
   let bgLayer = null, cloudLayer = null, cityLayer = null, tileW = 0, cloudOff = 0, cloudV = 0;
   const rnd = (a, b) => a + Math.random() * (b - a);
   // 固定種子的亂數：城市和大樹每個時段、每次打開都長一樣（同一個地方，只是天色不同）
@@ -1242,6 +1259,9 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
       for (let i = 0; i < 70; i++) { const x = (rr() - .5) * Math.max(W, H) * 1.4, y = (rr() - .5) * 120 * k; puff(g, x, y, (60 + rr() * 120) * k, (20 + rr() * 40) * k, 0, .035 + rr() * .035, rr() < .5 ? '150,160,230' : '200,180,230'); }
       for (let i = 0; i < 1400; i++) { const x = (rr() - .5) * Math.max(W, H) * 1.4, y = (rr() + rr() + rr() - 1.5) * 90 * k; g.fillStyle = `rgba(230,235,255,${.15 + rr() * .45})`; g.fillRect(x, y, .8 + rr() * .6, .8 + rr() * .6); }
       g.restore();
+    }
+    if (S.planets) { // 彩蛋：右上兩顆帶環的紫色小行星
+      for (const [px, py, pr] of narrow ? [[.84, .1, 22], [.58, .14, 11]] : [[.9, .12, 34], [.69, .13, 15]]) planet(g, W * px, H * py, pr * k);
     }
     if (S.sun) { // 晴天的太陽：小小一顆很亮，外面一圈柔光
       const x = W * (narrow ? S.sun.mx : S.sun.x), y = H * (narrow ? S.sun.my : S.sun.y);
@@ -1353,6 +1373,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
 
   // ---- 城市剪影：遠近兩排大樓、窗戶燈、球場燈塔、左邊一棵大樹 ----
   function buildCity() {
+    cityLayer = null; if (!S.city) return;
     const C = S.city, r = Math.min(devicePixelRatio || 1, 2), sc = Math.min(1.25, Math.max(.6, W / 1200));
     const [c, g] = layer(W, H, r), R = seeded(20261203), rr = (a, b) => a + R() * (b - a);
     const base = H, maxH = Math.min(130, H * .14) * Math.max(.7, sc);
@@ -1413,13 +1434,128 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     cityLayer = c;
   }
 
+  // ===== 彩蛋夜空（23:00–24:00）=====
+  // 四角星星
+  function spark(g, x, y, r) {
+    g.beginPath(); g.moveTo(x, y - r);
+    g.quadraticCurveTo(x + r * .14, y - r * .14, x + r, y); g.quadraticCurveTo(x + r * .14, y + r * .14, x, y + r);
+    g.quadraticCurveTo(x - r * .14, y + r * .14, x - r, y); g.quadraticCurveTo(x - r * .14, y - r * .14, x, y - r); g.fill();
+  }
+  // 帶環的扁平紫色行星（和桌布同一種畫風）
+  function planet(g, x, y, r) {
+    g.save(); g.translate(x, y); g.rotate(-.28);
+    g.lineWidth = Math.max(1.5, r * .09); g.strokeStyle = 'rgba(150,120,235,.85)';
+    g.beginPath(); g.ellipse(0, 0, r * 1.75, r * .42, 0, Math.PI, 6.283); g.stroke();
+    const pg = g.createLinearGradient(-r, -r, r, r); pg.addColorStop(0, '#7656E0'); pg.addColorStop(1, '#4A2FB4');
+    g.fillStyle = pg; g.beginPath(); g.arc(0, 0, r, 0, 6.283); g.fill();
+    g.save(); g.clip(); g.fillStyle = 'rgba(40,22,140,.35)';
+    g.beginPath(); g.ellipse(-r * .2, r * .25, r * 1.1, r * .16, .2, 0, 6.283); g.fill();
+    g.beginPath(); g.ellipse(r * .3, -r * .35, r * .8, r * .1, .15, 0, 6.283); g.fill(); g.restore();
+    g.beginPath(); g.ellipse(0, 0, r * 1.75, r * .42, 0, 0, Math.PI); g.stroke();
+    g.restore();
+  }
+  // 扁平的紫色雲：上面幾團圓、底部平平的，三層各自往左飄（遠的慢、近的快）
+  function flatCloud(g, x, yb, w, h, col, R) {
+    g.save(); g.beginPath(); g.rect(x - w, yb - h * 3, w * 3, h * 3); g.clip();
+    g.beginPath(); g.ellipse(x + w * .5, yb, w * .5, h * .32, 0, 0, 6.283);
+    const n = 3 + Math.floor(R() * 2);
+    for (let i = 0; i < n; i++) {
+      const u = n === 1 ? .5 : i / (n - 1), cx = x + w * (.2 + .6 * u) + (R() - .5) * w * .06;
+      const rr = h * (.32 + .34 * Math.sin(Math.PI * (.15 + .7 * u)) + R() * .12), cy = yb - rr * .5;
+      g.moveTo(cx + rr, cy); g.arc(cx, cy, rr, 0, 6.283);
+    }
+    g.fillStyle = col; g.fill(); g.restore();
+  }
+  const EGG = { img: null, bands: [], comet: null, nextComet: 0, dust: [] };
+  function buildEgg() {
+    EGG.bands = []; if (!S.egg) return;
+    if (!EGG.img) { EGG.img = new Image(); EGG.img.decoding = 'async'; EGG.img.src = 'assets/egg-island.webp'; EGG.img.onload = () => { if (reduce) paint(0); }; }
+    const sc = Math.min(1.3, Math.max(.6, W / 1200)), R = seeded(1000);
+    const defs = [ // [上緣, 下緣, 寬, 高, 顏色, 速度, 在小島前面?]
+      [.68, .8, [150, 300], [36, 62], 'rgba(104,80,214,.30)', .1, false],
+      [.8, .93, [230, 440], [54, 92], 'rgba(110,78,220,.36)', .22, false],
+      [.97, 1.05, [300, 560], [64, 110], 'rgba(122,84,228,.44)', .4, true],
+    ];
+    for (const [y0, y1, [w0, w1], [h0, h1], col, v, front] of defs) {
+      const tw = Math.round(W * 1.5), [c, g] = layer(tw, H);
+      const n = Math.max(3, Math.round(tw / ((w0 + w1) / 2 * sc) * .75));
+      for (let i = 0; i < n; i++) {
+        const w = (w0 + R() * (w1 - w0)) * sc, h = (h0 + R() * (h1 - h0)) * sc, x = (i + R() * .6) / n * tw, yb = H * (y0 + R() * (y1 - y0));
+        const seed = R();
+        for (const dx of [-tw, 0, tw]) { let s2 = seed * 1e9 | 0; flatCloud(g, x + dx, yb, w, h, col, seeded(s2)); }
+      }
+      EGG.bands.push({ c, tw, off: R() * tw, v, front });
+    }
+    EGG.comet = null; EGG.dust = []; EGG.nextComet = performance.now() + 1200;
+  }
+  function islandBox(t) {
+    const narrow = W < 760, iw = narrow ? Math.min(W * .8, 420) : Math.min(Math.max(W * .4, 320), 820, H * .7 * 1100 / 846), ih = iw * 846 / 1100;
+    const x = narrow ? W - iw - W * .02 : W - iw - W * .035, y = H * (narrow ? .97 : .95) - ih + (reduce ? 0 : Math.sin(t / 1700) * 6 * iw / 600);
+    return { x, y, iw, ih };
+  }
+  const bez = (a, b, c, u) => (1 - u) * (1 - u) * a + 2 * (1 - u) * u * b + u * u * c;
+  function eggBack(t) {
+    for (const b of EGG.bands) if (!b.front) drawBand(b);
+    // 金色流星：從左上劃一道弧線，飛向小島上方，尾巴慢慢淡掉
+    if (!reduce && !EGG.comet && t > EGG.nextComet) {
+      const box = islandBox(t), narrow = W < 760;
+      const p0 = [W * (narrow ? -.05 : .04 + Math.random() * .16), H * (.05 + Math.random() * .1)];
+      const p2 = [narrow ? W * .62 : Math.min(box.x + box.iw * .2, W * .68), Math.max(H * .22, box.y - box.ih * .05) + Math.random() * H * .04];
+      EGG.comet = { t0: t, dur: 2600 + Math.random() * 900, p0, p1: [p0[0] + (p2[0] - p0[0]) * .62, p0[1] - H * .015], p2 };
+    }
+    const cm = EGG.comet;
+    if (cm || reduce) {
+      const c = cm || (() => { const box = islandBox(0); return { p0: [W * .1, H * .1], p1: [W * .45, H * .09], p2: [Math.min(box.x + box.iw * .2, W * .68), box.y], done: 1 }; })();
+      const raw = reduce ? 1 : (t - c.t0) / c.dur, u = Math.min(1, 1 - Math.pow(1 - Math.min(1, raw), 2.2));
+      const fade = reduce ? 1 : raw < 1 ? 1 : Math.max(0, 1 - (raw - 1) * c.dur / 1600);
+      const tail = .62, from = Math.max(0, u - tail), steps = 46;
+      ctx.lineCap = 'round';
+      let px = bez(c.p0[0], c.p1[0], c.p2[0], from), py = bez(c.p0[1], c.p1[1], c.p2[1], from);
+      for (let i = 1; i <= steps; i++) {
+        const v = from + (u - from) * i / steps, x = bez(c.p0[0], c.p1[0], c.p2[0], v), y = bez(c.p0[1], c.p1[1], c.p2[1], v), q = i / steps;
+        ctx.globalAlpha = fade * q * q * .95; ctx.strokeStyle = '#FFC24A'; ctx.lineWidth = .6 + q * 2.4;
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke(); px = x; py = y;
+      }
+      const hx = px, hy = py, r = Math.max(10, Math.min(18, W / 90));
+      if (!reduce && raw < 1 && Math.random() < .5) EGG.dust.push({ x: hx, y: hy, vx: (Math.random() - .5) * .6, vy: Math.random() * .5 + .1, r: 1 + Math.random() * 2.2, a: 1 });
+      ctx.globalAlpha = fade * .55; radialDot(hx, hy, r * 3.2, '255,214,110');
+      ctx.globalAlpha = fade; ctx.fillStyle = '#FFD45A'; spark(ctx, hx, hy, r);
+      ctx.fillStyle = '#FFF6D6'; spark(ctx, hx, hy, r * .42);
+      ctx.globalAlpha = fade * .9; ctx.fillStyle = '#FFD45A';
+      spark(ctx, hx + r * 1.8, hy - r * 1.3, r * .32); spark(ctx, hx - r * 1.5, hy + r * 1.6, r * .26);
+      if (cm && fade <= 0) { EGG.comet = null; EGG.nextComet = t + 6000 + Math.random() * 6000; }
+    }
+    EGG.dust = EGG.dust.filter((d) => d.a > 0);
+    ctx.fillStyle = '#FFD45A';
+    for (const d of EGG.dust) { d.x += d.vx; d.y += d.vy; d.a -= .012; ctx.globalAlpha = Math.max(0, d.a) * .8; spark(ctx, d.x, d.y, d.r); }
+    ctx.globalAlpha = 1;
+  }
+  function radialDot(x, y, r, rgb) { const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${rgb},1)`); g.addColorStop(1, `rgba(${rgb},0)`); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); }
+  function drawBand(b) {
+    if (!reduce) b.off = (b.off + b.v) % b.tw;
+    ctx.drawImage(b.c, -b.off, 0, b.tw, H); ctx.drawImage(b.c, b.tw - b.off, 0, b.tw, H);
+  }
+  function eggFront(t) {
+    const im = EGG.img;
+    if (im && im.complete && im.naturalWidth) {
+      const { x, y, iw, ih } = islandBox(t);
+      ctx.globalAlpha = 1; ctx.drawImage(im, x, y, iw, ih);
+      // 燈籠的光一明一暗
+      ctx.globalAlpha = reduce ? .3 : .26 + .1 * Math.sin(t / 650) + .04 * Math.sin(t / 173);
+      radialDot(x + iw * .233, y + ih * .35, iw * .13, '255,196,100');
+      ctx.globalAlpha = 1;
+    }
+    for (const b of EGG.bands) if (b.front) drawBand(b);
+  }
   function setup() {
     S = SKIES[theme];
-    buildBg(); buildClouds(); buildCity(); cloudOff = 0;
+    buildBg(); buildClouds(); buildCity(); buildEgg(); cloudOff = 0;
     const top = S.starTop || 1;
     stars = S.stars ? Array.from({ length: Math.round(W * H / 4200 * S.stars) }, () => ({
       x: Math.random() * W, y: Math.random() * H * top, s: Math.random() < .08 ? rnd(1.1, 1.6) : rnd(.3, 1), p: Math.random() * 6.28, k: Math.random() * .8 + .4,
       c: Math.random() < .1 ? '#CFDBFF' : Math.random() < .06 ? '#FFE3B8' : '#FFFFFF' })) : [];
+    const R = seeded(2026);
+    sparks = S.sparkle ? Array.from({ length: Math.round(Math.max(10, Math.min(26, W * H / 60000))) }, () => ({ x: R() * W, y: R() * H * .78, r: 2.2 + R() * 4.5, p: R() * 6.28, k: .5 + R() * .9 })) : [];
     drops = S.rain ? Array.from({ length: Math.round(W * H / 4200) }, () => ({ x: Math.random() * W, y: Math.random() * H, l: rnd(12, 24), v: rnd(9, 14), a: rnd(.18, .42) })) : [];
     meteors = [];
     const n = Math.round(Math.max(14, Math.min(40, W * H / 36000)));
@@ -1449,6 +1585,10 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
       ctx.globalAlpha = (reduce ? .75 : .3 + .6 * Math.abs(Math.sin(t / 1000 * s.k + s.p))) * (S.starTop ? 1 - s.y / (H * S.starTop) : 1);
       ctx.fillStyle = s.c; ctx.beginPath(); ctx.arc(s.x, s.y, s.s, 0, 6.283); ctx.fill();
     }
+    for (const s of sparks) { // 彩蛋：金色四角小星星，一閃一閃
+      ctx.globalAlpha = reduce ? .85 : .35 + .65 * Math.abs(Math.sin(t / 1000 * s.k + s.p));
+      ctx.fillStyle = '#FFD24A'; spark(ctx, s.x, s.y, s.r * (reduce ? 1 : .8 + .25 * Math.sin(t / 900 * s.k + s.p)));
+    }
     ctx.globalAlpha = 1;
     if (S.meteors && !reduce) { // 偶爾一顆細細的流星
       if (t > nextMeteor) {
@@ -1467,6 +1607,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
       }
       ctx.globalAlpha = 1;
     }
+    if (S.egg) eggBack(t);
     if (cloudLayer) {
       if (!reduce) cloudOff = (cloudOff + cloudV) % tileW;
       ctx.drawImage(cloudLayer, -cloudOff, 0, tileW, H); ctx.drawImage(cloudLayer, tileW - cloudOff, 0, tileW, H);
@@ -1480,7 +1621,8 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
       ctx.font = `700 ${m.size}px "Zen Maru Gothic", "Times New Roman", serif`; ctx.fillText(m.t, 0, 0); ctx.restore();
     }
     ctx.globalAlpha = 1;
-    ctx.drawImage(cityLayer, 0, 0, W, H);
+    if (S.egg) eggFront(t);
+    if (cityLayer) ctx.drawImage(cityLayer, 0, 0, W, H);
     if (drops.length) { // 細細斜斜的雨絲
       ctx.lineWidth = 1; ctx.lineCap = 'round';
       for (const a of [.22, .38]) {
