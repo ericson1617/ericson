@@ -1154,7 +1154,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   })();
 
   // ===== 動態背景：依台灣時間換天空，UI 顏色跟著 body[data-theme] 變 =====
-  // 00–05 星空｜05–08 清晨日出｜08–12、12–17 晴朗70%／細雨30%（各判定一次）｜17–19 日落｜19–24 黑夜
+  // 00–05 星空｜05–08 清晨日出｜08–17 看北政國中實際天氣：下雨→細雨、其他→晴朗｜17–19 日落｜19–24 黑夜
   // 每個時段都是「同一座城市」：天空漸層＋該時段的雲和光＋城市與大樹剪影（傍晚是照使用者拍的下班夕陽）
   const SKIES = {
     stars:  { stops: ['#04061A', '#090E2B', '#10173D', '#1B2250'], glows: [[.5, 1.08, .75, 'rgba(80,100,190,.22)']],
@@ -1179,24 +1179,31 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   const MATH_COLOR = { stars: '200,215,255', dawn: '255,235,220', clear: '30,80,150', rain: '40,60,85', sunset: '255,242,230', night: '200,210,240' };
   const THEME_COLOR = { stars: '#04061A', dawn: '#1B2350', clear: '#3F8FE0', rain: '#7A8796', sunset: '#56739F', night: '#060A20' };
   const tw = () => new Date(Date.now() + 8 * 36e5); // 台灣時間（用 UTC 欄位讀）
-  function weather(slot) {
-    const key = tw().toISOString().slice(0, 10) + '-' + slot;
-    let map = {};
-    try { map = JSON.parse(localStorage.getItem('ericson-weather') || '{}'); } catch (e) {}
-    if (!map[key]) {
-      map = { [key]: Math.random() < .3 ? 'rain' : 'clear' };
-      try { localStorage.setItem('ericson-weather', JSON.stringify(map)); } catch (e) {}
-    }
-    return map[key];
+  // 白天晴天或下雨：看北政國中（臺北市文山區）現在的實際天氣（Open-Meteo 免費天氣資料，不用金鑰）
+  // 結果記 30 分鐘；抓不到時沿用 6 小時內的上一次結果，再不行就當晴天
+  const WX_URL = 'https://api.open-meteo.com/v1/forecast?latitude=24.9876&longitude=121.5853&current=precipitation,rain,showers,weather_code&timezone=Asia%2FTaipei';
+  let wx = null, wxBusy = false;
+  try { wx = JSON.parse(localStorage.getItem('ericson-wx') || 'null'); } catch (e) {}
+  const wxAge = () => (wx && wx.t ? Date.now() - wx.t : Infinity);
+  function fetchWeather() {
+    if (wxBusy || wxAge() < 30 * 60e3) return;
+    wxBusy = true;
+    fetch(WX_URL).then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => {
+      const c = d.current || {}, code = +c.weather_code;
+      const wet = (c.precipitation || 0) >= .1 || (c.rain || 0) > 0 || (c.showers || 0) > 0 || (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95;
+      wx = { v: wet ? 'rain' : 'clear', t: Date.now() };
+      try { localStorage.setItem('ericson-wx', JSON.stringify(wx)); } catch (e) {}
+      applyTheme();
+    }).catch(() => {}).finally(() => { wxBusy = false; });
   }
+  function weather() { fetchWeather(); return wx && wxAge() < 6 * 36e5 ? wx.v : 'clear'; }
   function themeNow() {
     const forced = new URLSearchParams(location.search).get('theme');
     if (SKIES[forced]) return forced;
     const h = tw().getUTCHours();
     if (h < 5) return 'stars';
     if (h < 8) return 'dawn';
-    if (h < 12) return weather('am');
-    if (h < 17) return weather('pm');
+    if (h < 17) return weather();
     if (h < 19) return 'sunset';
     return 'night';
   }
