@@ -401,6 +401,21 @@
         "頻道回饋"
       ],
       "date": "2026-12-04"
+    },
+    {
+      "title": "頻道 2026 桌布回饋（無字版）",
+      "category": "ai",
+      "image": "assets/ai/wallpaper-channel-2026-clean.webp",
+      "file": "wallpaper-channel-2026-clean",
+      "download": "assets/ai/wallpaper-channel-2026-clean.jpg",
+      "cover": "assets/works/ai-wallpaper-channel-2026-clean.webp",
+      "desc": "同一張桌布的乾淨版本：拿掉星塵「1000」，只留下流星、夜空和漂浮小島，左邊大片留白，放桌面圖示更清爽。",
+      "tags": [
+        "AI 繪圖",
+        "桌布",
+        "頻道回饋"
+      ],
+      "date": "2026-12-04"
     }
   ]
 }
