@@ -752,7 +752,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     for (const c of cats) {
       if (current !== 'all' && current !== c.id) continue;
       const list = works.filter((w) => w.category === c.id && match(w))
-        .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.date || '').localeCompare(a.date || ''));
+        .sort((a, b) => (b.date || '').localeCompare(a.date || '') || b._i - a._i); // 越新的越前面；同一天後加的在前
       if (!list.length) continue;
       total += list.length;
       const row = current === 'all' && !q; // 「全部」：每個分類一橫排，可以左右滑
@@ -992,7 +992,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     .catch(() => ({}))
     .then((d) => {
       cats = d.categories || [];
-      works = (d.works || []).filter((w) => !w.hidden && cats.some((c) => c.id === w.category));
+      works = (d.works || []).map((w, i) => ({ ...w, _i: i })).filter((w) => !w.hidden && cats.some((c) => c.id === w.category));
       const h = location.hash.slice(1);
       if (cats.some((c) => c.id === h)) current = h;
       renderChips(); render();
