@@ -446,6 +446,20 @@
         "4K"
       ],
       "date": "2026-12-04"
+    },
+    {
+      "title": "鉛筆軌跡畫風",
+      "category": "aicode",
+      "pack": "assets/aicode/pencil-trace.json",
+      "file": "aicode-pencil-trace.md",
+      "cover": "assets/works/aicode-pencil.webp",
+      "desc": "把任何圖片轉成「看得到下筆過程」的鉛筆素描：起稿輔助線、試探的輪廓、順著形體的排線和橡皮擦痕都留在紙上，還能出過程三格版。交給繪圖 AI 就能用。",
+      "tags": [
+        "AI 繪圖",
+        "鉛筆素描",
+        "提示詞"
+      ],
+      "date": "2026-12-04"
     }
   ]
 }
