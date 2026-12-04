@@ -282,7 +282,8 @@ main { padding-block: 10px 40px; }
   .card.featured p { font-size: 15px; }
 }
 
-.soon { display: grid; place-items: center; gap: 6px; text-align: center; min-height: 160px; padding: 24px; border-radius: var(--r); border: 2px dashed var(--line); color: var(--muted); font-weight: 700; }
+.soon[hidden] { display: none; }
+.soon { margin-top: 40px; display: grid; place-items: center; gap: 6px; text-align: center; min-height: 160px; padding: 24px; border-radius: var(--r); border: 2px dashed var(--line); color: var(--muted); font-weight: 700; }
 .soon b { color: var(--ink); font-size: 17px; }
 .soon .spark { font-size: 28px; animation: twinkle 2.4s ease-in-out infinite; }
 @keyframes twinkle { 50% { transform: scale(1.2) rotate(15deg); opacity: .6; } }
@@ -504,6 +505,8 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
       <button class="notes-more" id="notes-more" type="button" hidden></button>
     </section>
 
+    <div class="soon" id="soon" hidden><span class="spark" aria-hidden="true">✨</span><b>下一個作品製作中…</b>正在想新點子，敬請期待！</div>
+
     <section class="about" id="about" aria-labelledby="about-title">
       <img src="assets/avatar.jpg" alt="" width="110" height="110" loading="lazy">
       <div>
@@ -721,12 +724,10 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
           ${row && list.length > 2 ? `<button class="see-all" type="button" data-c="${esc(c.id)}">看全部<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>` : ''}</div>
         ${row ? `<div class="rail">${arrow('prev')}<div class="grid track">${list.map(cardHTML).join('')}</div>${arrow('next')}</div>` : `<div class="grid">${list.map(cardHTML).join('')}</div>`}</section>`;
     }
-    if (total && !q && current === 'all') {
-      html += `<section class="shelf"><div class="soon"><span class="spark" aria-hidden="true">✨</span><b>下一個作品製作中…</b>正在想新點子，敬請期待！</div></section>`;
-    }
     $('shelves').innerHTML = html;
     watchLikes(); setupRails();
     $('empty').hidden = total > 0;
+    $('soon').hidden = !(total && !q && current === 'all');
   }
 
 
