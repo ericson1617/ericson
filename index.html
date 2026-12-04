@@ -1083,12 +1083,35 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     addEventListener('resize', () => { x = Math.min(x, maxX()); place(); if (!bubble.hidden) placeBubble(); });
     if (reduce) { place(); }
     else { rest(performance.now()); requestAnimationFrame(tick); }
-    // 今天還沒抽的話，開場打個招呼（邊說話）
+    // 開場：今天還沒抽的話先提醒每日一抽；第一次來的人再告訴他聯絡方式在最下面
+    const TIP = 'ericson-contact-tip';
+    let firstVisit = false;
+    try { firstVisit = !localStorage.getItem(TIP); } catch (e) { /* 沒有儲存空間就當作看過了 */ }
+    const chat = (html, ms) => {
+      if (hold || DailyDraw.isOpen()) return false;
+      hold = true; setAnim('talk'); say(html); holdTimer = setTimeout(release, ms); return true;
+    };
+    const contactTip = () => {
+      if (!chat('想找我？聯絡方式在<b>最下面</b>喔 👇', 4800)) return setTimeout(contactTip, 3000);
+      try { localStorage.setItem(TIP, '1'); } catch (e) { /* ignore */ }
+    };
+    let drawTip = false;
     setTimeout(() => {
-      if (hold || DailyDraw.hasDrawn() || !DailyDraw.ready() || DailyDraw.isOpen()) return;
-      hold = true; setAnim('talk'); say('嗨！記得<b>每日一抽</b>喔～');
-      holdTimer = setTimeout(release, 3200);
+      if (!DailyDraw.hasDrawn() && DailyDraw.ready()) drawTip = chat('嗨！記得<b>每日一抽</b>喔～', 3200);
+      if (firstVisit) setTimeout(contactTip, drawTip ? 4600 : 0);
     }, 2500);
+    // 第一次來的人滑到「關於我」時，阿光揮手說這裡可以聯絡
+    const about = $('about');
+    if (firstVisit && about && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => {
+        // 網頁剛打開、作品還沒排好時「關於我」可能就在畫面裡，要等訪客真的往下滑才算
+        if (!es[0].isIntersecting || scrollY < 400 || hold || DailyDraw.isOpen()) return;
+        io.disconnect();
+        hold = true; setAnim('wave'); say('就是這裡！這邊都能<b>聯絡我</b> ✉️');
+        holdTimer = setTimeout(release, 4200);
+      }, { threshold: .6 });
+      io.observe(about);
+    }
   })();
 
   // ===== 動態背景：依台灣時間換天空，UI 顏色跟著 body[data-theme] 變 =====
