@@ -386,6 +386,21 @@
       ],
       "date": "2026-12-04",
       "download": "assets/ai/wallpaper-pi-warm.jpg"
+    },
+    {
+      "title": "頻道 2026 桌布回饋",
+      "category": "ai",
+      "image": "assets/ai/wallpaper-channel-2026.webp",
+      "file": "wallpaper-channel-2026",
+      "download": "assets/ai/wallpaper-channel-2026.jpg",
+      "cover": "assets/works/ai-wallpaper-channel-2026.webp",
+      "desc": "送給頻道觀眾的 2026 桌布：星塵拼出的「1000」拖著流星劃過夜空，頭頂小白貓的綠髮小夥伴抱著搖桿，坐在掛著燈籠的漂浮小島上。寬版構圖，適合電腦桌布。",
+      "tags": [
+        "AI 繪圖",
+        "桌布",
+        "頻道回饋"
+      ],
+      "date": "2026-12-04"
     }
   ]
 }
