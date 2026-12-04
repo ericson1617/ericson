@@ -157,7 +157,8 @@ body, .card, .bar, footer, .about, .chip, .search input { transition: background
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; background: var(--sky-bottom); scroll-behavior: smooth; }
 body { margin: 0; background: transparent; color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.65; overflow-x: hidden; }
-#sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+/* 用「網址列收起時」的大視窗高度（lvh），手機捲動時網址列伸縮不會改到畫布大小 */
+#sky { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 button { font-family: inherit; }
@@ -1580,7 +1581,10 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   }
   function resize() {
     const r = Math.min(devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+    // 手機捲動時網址列伸縮會觸發 resize：寬度和畫布高度都沒變就不重畫，背景才不會亂跳
+    const w = innerWidth, h = Math.round(cv.getBoundingClientRect().height) || innerHeight;
+    if (w === W && h === H && cv.width === Math.round(w * r)) return;
+    W = w; H = h; cv.width = Math.round(W * r); cv.height = Math.round(H * r); ctx.setTransform(r, 0, 0, r, 0, 0);
     if (theme) { setup(); if (reduce) paint(0); }
   }
   function paint(t) {
