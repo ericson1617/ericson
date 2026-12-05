@@ -687,6 +687,20 @@
       ],
       "date": "2026-12-05",
       "nodl": true
+    },
+    {
+      "title": "頻道大頭貼",
+      "category": "ai",
+      "image": "assets/ai/avatar-channel.webp",
+      "file": "avatar-channel",
+      "cover": "assets/works/ai-avatar-channel.webp",
+      "desc": "綠頭髮的男孩披著藍袍、圍著黃圍巾坐在雲上，頭頂趴著一隻小白貓，背後是月亮和雪花夜空，是我 YouTube 頻道的大頭貼。",
+      "tags": [
+        "AI 繪圖",
+        "頻道大頭貼"
+      ],
+      "date": "2026-12-05",
+      "nodl": true
     }
   ]
 }
