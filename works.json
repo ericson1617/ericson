@@ -701,6 +701,20 @@
       ],
       "date": "2026-12-05",
       "nodl": true
+    },
+    {
+      "title": "頻道banner",
+      "category": "ai",
+      "image": "assets/ai/banner-channel.webp",
+      "file": "banner-channel",
+      "cover": "assets/works/ai-banner-channel.webp",
+      "desc": "深藍星空底上寫著大大的「軟Q的阿光」，綠頭髮的阿光抱著遊戲手把，兩旁是賽爾號精靈，是我 YouTube 頻道的橫幅。",
+      "tags": [
+        "AI 繪圖",
+        "頻道 banner"
+      ],
+      "date": "2026-12-05",
+      "nodl": true
     }
   ]
 }
