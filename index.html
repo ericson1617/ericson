@@ -55,19 +55,6 @@
 @font-face { font-family: "Zen Maru Gothic"; font-weight: 500; font-display: swap; src: url(assets/fonts/zmg-500.woff2) format("woff2"); }
 @font-face { font-family: "Zen Maru Gothic"; font-weight: 700; font-display: swap; src: url(assets/fonts/zmg-700.woff2) format("woff2"); }
 @font-face { font-family: "Zen Maru Gothic"; font-weight: 900; font-display: swap; src: url(assets/fonts/zmg-900.woff2) format("woff2"); }
-/* 每日一題 */
-.quiz { max-width: 1180px; margin: 0 auto 28px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--ink); }
-.quiz-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.quiz h2 { margin: 0; font-size: 19px; font-weight: 900; }
-#quiz-date { color: var(--muted); font-size: 13px; }
-.quiz-q { margin: 10px 0 12px; font-size: 16px; font-weight: 700; line-height: 1.7; }
-.quiz-row { display: flex; gap: 8px; flex-wrap: wrap; }
-.quiz-btn { padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); font-weight: 800; cursor: pointer; }
-.quiz-btn.main { background: var(--accent); border-color: var(--accent); color: #1b2370; }
-.quiz-btn:hover { transform: translateY(-1px); }
-.quiz-hint, .quiz-ans { margin: 12px 0 0; padding: 10px 14px; border-radius: 14px; background: var(--surface-2); line-height: 1.7; }
-.quiz-ans b { color: var(--accent); }
-@media (max-width: 600px) { .quiz { margin: 0 12px 22px; padding: 16px; } }
 </style>
 <style>
 :root {
@@ -567,14 +554,6 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     <div id="shelves"></div>
     <div class="empty" id="empty" hidden><b>找不到作品</b>換個關鍵字或分類試試看。</div>
 
-    <!-- 每日一題：依台灣日期每天換一題數學小謎題，按一下看答案 -->
-    <section class="quiz" id="quiz" aria-labelledby="quiz-title">
-      <div class="quiz-head"><h2 id="quiz-title">🧩 每日一題</h2><span id="quiz-date"></span></div>
-      <p class="quiz-q" id="quiz-q"></p>
-      <div class="quiz-row"><button class="quiz-btn" id="quiz-hint-btn" type="button">💡 提示</button><button class="quiz-btn main" id="quiz-ans-btn" type="button">看答案</button></div>
-      <p class="quiz-hint" id="quiz-hint" hidden></p>
-      <p class="quiz-ans" id="quiz-ans" hidden></p>
-    </section>
     <section class="notes" id="notes" aria-labelledby="notes-title" hidden>
       <div class="shelf-head"><span class="shelf-icon" aria-hidden="true">📝</span>
         <div><h2 id="notes-title">日常小心得<small id="notes-n"></small></h2><p>生活、教學、做作品時的小發現，想到就寫下來。</p></div></div>
@@ -1670,49 +1649,6 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   resize(); applyTheme(); addEventListener('resize', resize);
   setInterval(applyTheme, 60000); // 跨時段時自動換天空
 
-  // ===== 每日一題：同一天大家看到同一題（台灣日期決定），題目照順序輪 =====
-  (() => {
-    const Q = [
-      ['一隻青蛙在 10 公尺深的井底，白天往上爬 3 公尺、晚上滑下 2 公尺。牠第幾天能爬出井口？', '想想最後一天白天爬完就出去了，不會再滑下來。', '<b>第 8 天</b>。前 7 天每天淨爬 1 公尺到 7 公尺，第 8 天白天爬 3 公尺就到 10 公尺出井。'],
-      ['1 + 2 + 3 + … + 100 等於多少？', '把第一個和最後一個配對：1+100、2+99……', '<b>5050</b>。共 50 對，每對都是 101，50 × 101 = 5050（高斯的故事）。'],
-      ['一個正方形剪掉一個角，還剩幾個角？', '剪法不只一種喔！', '<b>3、4 或 5 個</b>。剪過兩個頂點剩 3 個；剪過一個頂點剩 4 個；兩邊各剪一刀不過頂點剩 5 個。'],
-      ['用 4 個 4 和 + − × ÷ 括號，湊出 1。', '兩個 4 相除會變什麼？', '例如 <b>(4 ÷ 4) × (4 ÷ 4) = 1</b>，或 (4 + 4) ÷ (4 + 4) = 1。'],
-      ['時鐘 3 點 15 分時，時針和分針夾角幾度？', '時針不會停在 3，它也在慢慢走。', '<b>7.5 度</b>。分針在 90°，時針在 90° + 15 × 0.5° = 97.5°，相差 7.5°。'],
-      ['0.999… （9 無限循環）和 1 哪個比較大？', '設 x = 0.999…，算算 10x − x。', '<b>一樣大</b>。10x − x = 9.999… − 0.999… = 9，所以 9x = 9，x = 1。'],
-      ['三角形三個內角的度數是連續整數，最大的角是幾度？', '三個角加起來是 180°。', '<b>61 度</b>。設 n−1、n、n+1，總和 3n = 180，n = 60。'],
-      ['一本書的頁碼從 1 開始，共用了 192 個數字，這本書有幾頁？', '1～9 頁用 9 個數字，10～99 頁每頁用 2 個。', '<b>100 頁</b>。9 + 90×2 = 189，剩 3 個數字剛好是第 100 頁。'],
-      ['媽媽比小明大 26 歲，4 年後媽媽的年齡是小明的 3 倍。小明現在幾歲？', '年齡差永遠不變。', '<b>9 歲</b>。4 年後小明 x、媽媽 3x，3x − x = 26，x = 13，現在 13 − 4 = 9。'],
-      ['2 的 10 次方是多少？大約是 10 的幾次方？', '1024 這個數字常在電腦裡看到。', '<b>1024</b>，大約 10³（所以 1 KB 約等於 1000 bytes）。'],
-      ['一個數加上它自己的一半等於 45，這個數是多少？', '一個數的 1.5 倍等於 45。', '<b>30</b>。30 + 15 = 45。'],
-      ['邊長 1 的正方形，對角線長多少？', '畢氏定理：a² + b² = c²。', '<b>√2 ≈ 1.414</b>。1² + 1² = 2。'],
-      ['班上 30 人，至少要幾人才能保證有 2 人同月生日？', '鴿籠原理：12 個月是 12 個籠子。', '<b>13 人</b>。12 人可能每月各一人，第 13 人一定和某人同月。'],
-      ['5 個人互相握手，每兩人握一次，總共握幾次？', '每人握 4 次，但每次握手被算了兩次。', '<b>10 次</b>。5 × 4 ÷ 2 = 10。'],
-      ['一張紙對摺 5 次再攤開，摺痕把紙分成幾格？', '每對摺一次，格數變成兩倍。', '<b>32 格</b>。2⁵ = 32。'],
-      ['正六邊形的一個內角是幾度？', '多邊形內角和 = (n − 2) × 180°。', '<b>120 度</b>。(6 − 2) × 180 ÷ 6 = 120。'],
-      ['連續三個奇數的和是 51，最小的是多少？', '中間那個是平均數。', '<b>15</b>。中間是 51 ÷ 3 = 17，所以是 15、17、19。'],
-      ['一顆骰子對面兩數相加都是 7。1 的對面是 6，2 的對面是幾？', '7 − 2 = ?', '<b>5</b>。三組對面：1–6、2–5、3–4。'],
-      ['從 1 寫到 100，數字「9」一共寫了幾次？', '分個位和十位來數。', '<b>20 次</b>。個位 10 次（9, 19…99），十位 10 次（90～99）。'],
-      ['一個長方形周長 20，面積最大是多少？', '周長固定時，越接近正方形面積越大。', '<b>25</b>。邊長 5 × 5 的正方形。'],
-      ['a² + b² = c²，最小的一組正整數解是？', '畢氏三元數裡最有名的那組。', '<b>3、4、5</b>。9 + 16 = 25。'],
-      ['3 隻貓 3 分鐘抓 3 隻老鼠，100 隻貓 100 分鐘抓幾隻老鼠？', '先算 1 隻貓 3 分鐘抓幾隻。', '<b>3333 隻</b>（多一點點）。每隻貓 3 分鐘抓 1 隻，100 分鐘約 33.3 隻，× 100 ≈ 3333。'],
-      ['一個數除以 2、3、4、5、6 都餘 1，而且能被 7 整除，最小是多少？', '先找 2～6 的最小公倍數 60，再看 60k + 1。', '<b>301</b>。60 × 5 + 1 = 301 = 7 × 43。'],
-      ['圓的周長是直徑的幾倍？', '這個數有個希臘字母的名字。', '<b>π 倍，約 3.14159…</b>，而且小數永遠不會循環。'],
-      ['一條繩子剪 3 刀，最多能變成幾段？（繩子不能摺）', '每剪一刀多一段。', '<b>4 段</b>。如果可以先把繩子繞起來剪，就能更多喔！'],
-      ['6 × 7 × 0 × 8 × 9 = ?', '注意中間那個數。', '<b>0</b>。任何數乘以 0 都是 0。'],
-      ['一個立方體有幾個面、幾條邊、幾個頂點？', '尤拉公式：頂點 − 邊 + 面 = 2。', '<b>6 面、12 邊、8 頂點</b>。8 − 12 + 6 = 2。'],
-      ['甲走路要 30 分鐘到學校，乙要 20 分鐘。兩人從家和學校同時相向出發，幾分鐘後相遇？', '每分鐘甲走全程 1/30，乙走 1/20。', '<b>12 分鐘</b>。1 ÷ (1/30 + 1/20) = 12。'],
-      ['1、1、2、3、5、8、13，下一個數是多少？', '每個數和前面兩個數有什麼關係？', '<b>21</b>。費氏數列：前兩項相加，8 + 13 = 21。'],
-      ['把 12 拆成兩個正整數相乘，有哪些拆法？', '從 1 開始一個一個試。', '<b>1×12、2×6、3×4</b>，所以 12 有 6 個因數：1、2、3、4、6、12。'],
-    ];
-    const box = $('quiz'); if (!box) return;
-    const d = tw(), day = Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 864e5);
-    const [q, h, a] = Q[day % Q.length];
-    $('quiz-date').textContent = `${d.getUTCMonth() + 1}月${d.getUTCDate()}日`;
-    $('quiz-q').textContent = q; $('quiz-hint').textContent = '💡 ' + h; $('quiz-ans').innerHTML = '✅ ' + a;
-    const tog = (btn, el, on, off) => btn.addEventListener('click', () => { el.hidden = !el.hidden; btn.textContent = el.hidden ? on : off; });
-    tog($('quiz-hint-btn'), $('quiz-hint'), '💡 提示', '收起提示'); tog($('quiz-ans-btn'), $('quiz-ans'), '看答案', '收起答案');
-  })();
-
   // ===== 小日曆時鐘（台灣時間）=====
   const WEEK = '日一二三四五六', pad = (n) => String(n).padStart(2, '0');
   let lastMin = '';
@@ -1726,7 +1662,6 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   tickClock(); setInterval(() => { tickClock(); }, 1000);
   if (!reduce) requestAnimationFrame(loop);
 })();
-
 </script>
 </body>
 </html>
