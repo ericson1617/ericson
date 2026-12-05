@@ -332,20 +332,6 @@
       "date": "2026-12-03"
     },
     {
-      "title": "網站許願池",
-      "category": "aicode",
-      "pack": "assets/aicode/wish-pool.json",
-      "file": "aicode-wish-pool.md",
-      "cover": "assets/works/aicode-wish.webp",
-      "desc": "網站許願池：一顆按鈕打開線上表單，讓訪客許願、回報問題或打聲招呼。",
-      "tags": [
-        "許願池",
-        "Jotform",
-        "訪客留言"
-      ],
-      "date": "2026-12-04"
-    },
-    {
       "title": "桌布圖1",
       "category": "ai",
       "image": "assets/ai/wallpaper-blue-e.webp",
