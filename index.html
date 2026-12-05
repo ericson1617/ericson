@@ -1243,8 +1243,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
               stars: 1.1, milky: true, meteors: true, clouds: null,
               city: { ink: '#03040E', far: '#0A0E26', win: .05, winBld: .3, lit: false, tree: '#02030A' } },
     dawn:   { stops: ['#1B2350', '#38407A', '#7E5C8E', '#D58A8A', '#FFC79C'], glows: [[.55, 1.05, .65, 'rgba(255,196,140,.5)'], [.55, 1.0, .22, 'rgba(255,232,190,.5)']],
-              stars: .35, starTop: .32, clouds: 'stratus', tint: [[236, 200, 226], [255, 186, 140]],
-              city: { ink: '#1D1B34', far: '#3A3456', win: .25, winBld: .25, lit: false, tree: '#141328' } },
+              photo: 'assets/sky-dawn.webp', clouds: null, city: null }, // 清晨＝使用者 2026-12-06 拍的清晨天空照片
     clear:  { stops: ['#3F8FE0', '#62A9EA', '#93C6F0', '#C2DFF6', '#E2F0FA'], sun: { x: .84, y: .14, mx: .8, my: .09 }, clouds: 'cumulus',
               city: { ink: '#8EA3BA', far: '#B4C6D8', win: 0, winBld: 0, lit: false, tree: '#46624F', leaf: '#5F7E63' } },
     rain:   { stops: ['#7A8796', '#8E99A6', '#A5AEB8', '#BAC2CA', '#C9CFD5'], clouds: 'overcast', rain: true,
@@ -1316,10 +1315,21 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   const tintAt = (y) => { const k = Math.min(1, Math.max(0, (y / H - .3) / .55)); return mix(S.tint[0], S.tint[1], k).join(','); };
 
   // ---- 天空底圖：漸層、地平線光暈、太陽、月亮、銀河（不會動，先烤好）----
+  const PHOTOS = {};
   function buildBg() {
     const [c, g] = layer(W, H);
     const gr = g.createLinearGradient(0, 0, 0, H); S.stops.forEach((col, i) => gr.addColorStop(i / (S.stops.length - 1), col));
     g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    if (S.photo) { // 照片背景：鋪滿畫面（偏右下對齊，留住右邊的大樓），載入後重畫
+      const im = PHOTOS[S.photo] || (PHOTOS[S.photo] = Object.assign(new Image(), { decoding: 'async', src: S.photo }));
+      if (!im.complete) im.onload = () => { if (S && S.photo === im.getAttribute('src')) { buildBg(); if (reduce) paint(0); } };
+      else if (im.naturalWidth) {
+        const sc = Math.max(W / im.naturalWidth, H / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+        g.drawImage(im, (W - dw) * .7, H - dh, dw, dh);
+        g.fillStyle = 'rgba(20,26,60,.12)'; g.fillRect(0, 0, W, H);
+        bgLayer = c; return;
+      }
+    }
     for (const [x, y, r, col] of S.glows || []) radial(g, W * x, H * y, Math.max(W, H) * r, col);
     const narrow = W < 760, k = Math.max(.65, Math.min(1, W / 1100));
     if (S.milky) { // 斜斜一條淡淡的銀河
