@@ -573,6 +573,20 @@
         "網站特效"
       ],
       "date": "2026-12-04"
+    },
+    {
+      "title": "每日一題",
+      "category": "aicode",
+      "pack": "assets/aicode/daily-quiz.json",
+      "file": "aicode-daily-quiz.md",
+      "cover": "assets/works/aicode-quiz.webp",
+      "desc": "首頁那張「🧩 每日一題」：依台灣日期每天換一題數學小謎題，有提示和看答案按鈕，不用伺服器，題目換成任何科目都行。",
+      "tags": [
+        "每日一題",
+        "數學謎題",
+        "網站小工具"
+      ],
+      "date": "2026-12-05"
     }
   ]
 }
