@@ -217,25 +217,12 @@ h1 span { color: var(--title-accent); }
 @media (max-width: 600px) { .about .actions { gap: 8px; } .btn.fb, .btn.ig, .btn.line { padding: 7px 12px 7px 10px; font-size: 13px; gap: 5px; } }
 .info { position: relative; z-index: 1; display: grid; gap: 10px; padding: 12px 20px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.18); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-variant-numeric: tabular-nums; }
 .clock { display: flex; align-items: center; justify-content: center; gap: 12px; }
-.cl-time { font-size: 30px; font-weight: 900; line-height: 1; letter-spacing: .02em; color: var(--title-accent); }
+.cl-time { font-size: 44px; font-weight: 900; line-height: 1; letter-spacing: .02em; color: var(--title-accent); }
 .cl-time i { font-style: normal; animation: cl-blink 1s steps(1) infinite; }
 @keyframes cl-blink { 50% { opacity: .25; } }
-.cl-side { display: grid; gap: 2px; text-align: left; font-size: 12.5px; line-height: 1.35; }
+.cl-side { display: grid; gap: 2px; text-align: left; font-size: 16px; line-height: 1.35; }
 .cl-date { font-weight: 800; color: var(--ink); white-space: nowrap; }
 .cl-week { color: var(--muted); white-space: nowrap; }
-.wish-btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer;
-  font: inherit; font-size: 14px; font-weight: 800; color: var(--ink); background: transparent;
-  transition: transform .15s, background .15s, border-color .15s; -webkit-tap-highlight-color: transparent; }
-.wish-btn:hover { transform: translateY(-1px); background: var(--surface-2); border-color: var(--accent); }
-.wish-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-.wish-btn .star { display: inline-block; animation: twinkle-star 2.4s ease-in-out infinite; }
-.wish-btn small { font-weight: 600; color: var(--muted); font-size: 12px; }
-@keyframes twinkle-star { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.25) rotate(18deg); } }
-@media (prefers-reduced-motion: reduce) { .wish-btn .star { animation: none; } }
-.vd.wish { width: min(560px, calc(100% - 24px)); }
-.wish-sub { margin: -4px 8px 0; color: var(--muted); font-size: 13px; }
-.wish-sub a { color: var(--accent); font-weight: 700; }
-.vd.wish iframe { display: block; width: 100%; height: min(620px, calc(100dvh - 150px)); border: 0; border-radius: var(--r); background: #fff; }
 @media (max-width: 760px) {
   .card-me { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   .avatar { width: 120px; }
@@ -558,7 +545,6 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
           <span class="cl-time" id="cl-time">--<i>:</i>--</span>
           <span class="cl-side"><span class="cl-date" id="cl-date"></span><span class="cl-week" id="cl-week"></span></span>
         </div>
-        <button class="wish-btn" id="wish-open" type="button" aria-haspopup="dialog"><span class="star" aria-hidden="true">🌟</span>許願池<small>想看什麼作品？</small></button>
       </div>
     </div>
   </div>
@@ -576,14 +562,14 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
 
 <main>
   <div class="wrap">
-    <div id="shelves"></div>
-    <div class="empty" id="empty" hidden><b>找不到作品</b>換個關鍵字或分類試試看。</div>
-
     <!-- 訪客便利貼：訪客貼一句打氣，老師在 Google 試算表勾選「公開」後才會出現 -->
     <section class="wall" id="wall" aria-labelledby="wall-title" hidden>
       <div class="wall-head"><h2 id="wall-title">📌 訪客便利貼</h2><button class="wall-add" id="wall-add" type="button">＋ 貼一張</button></div>
       <div class="wall-board" id="wall-board"><p class="wall-empty">還沒有便利貼，來當第一個吧！</p></div>
     </section>
+    <div id="shelves"></div>
+    <div class="empty" id="empty" hidden><b>找不到作品</b>換個關鍵字或分類試試看。</div>
+
     <section class="notes" id="notes" aria-labelledby="notes-title" hidden>
       <div class="shelf-head"><span class="shelf-icon" aria-hidden="true">📝</span>
         <div><h2 id="notes-title">日常小心得<small id="notes-n"></small></h2><p>生活、教學、做作品時的小發現，想到就寫下來。</p></div></div>
@@ -646,11 +632,6 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
 <dialog class="reader" id="reader" aria-labelledby="reader-title">
   <button class="reader-x" id="reader-close" type="button" aria-label="關閉文章">✕</button>
   <article id="reader-body" tabindex="-1"></article>
-</dialog>
-<dialog class="vd wish" id="wish" aria-labelledby="wish-title">
-  <div class="vd-head"><h3 id="wish-title">🌟 許願池</h3><button class="vd-x" id="wish-close" type="button" aria-label="關閉許願池">✕</button></div>
-  <p class="wish-sub">想看什麼新作品、哪裡怪怪的，或只是打聲招呼都可以！表單沒出現？<a href="https://form.jotform.com/263364039034050" target="_blank" rel="noopener">點這裡在新分頁許願</a></p>
-  <iframe id="wish-frame" title="許願池表單" data-src="https://form.jotform.com/263364039034050"></iframe>
 </dialog>
 
 <dialog class="vd" id="vd" aria-labelledby="vd-title">
@@ -874,15 +855,6 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     b.addEventListener('click', () => { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); b.blur(); });
   })();
 
-  // ===== 許願池（Jotform 表單，第一次打開才載入）=====
-  (() => {
-    const d = $('wish'), f = $('wish-frame');
-    const open = () => { if (!f.src) f.src = f.dataset.src; d.showModal(); };
-    $('wish-open').addEventListener('click', open);
-    $('wish-close').addEventListener('click', () => d.close());
-    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
-    if (location.hash === '#wish') open();
-  })();
 
   // ===== 影片播放 =====
   const vd = $('vd'), vdv = $('vd-video');
