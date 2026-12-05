@@ -292,9 +292,12 @@ main { padding-block: 10px 40px; }
 .track::-webkit-scrollbar { display: none; }
 .track > .card { flex: 0 0 calc((100% - 40px) / 3); scroll-snap-align: start; transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s, opacity .45s, filter .45s; }
 .track > .card.out { opacity: .4; filter: saturate(.7); }
+.note-grid.track { display: flex; gap: 20px; align-items: start; }
+.note-grid.track > .note { flex: 0 0 calc((100% - 40px) / 3); scroll-snap-align: start; }
+@media (min-width: 900px) { .track > .card.poster { flex-basis: calc((100% - 60px) / 4); } }
 @media (min-width: 900px) { .track > .card.featured { flex-basis: calc((100% - 40px) / 3 * 2 + 20px); } }
-@media (max-width: 899px) { .track > .card, .track > .card.featured { flex-basis: calc((100% - 20px) / 2); } }
-@media (max-width: 600px) { .track { gap: 14px; } .track > .card, .track > .card.featured { flex-basis: 84%; } }
+@media (max-width: 899px) { .track > .card, .track > .card.featured, .note-grid.track > .note { flex-basis: calc((100% - 20px) / 2); } .track > .card.poster { flex-basis: calc((100% - 40px) / 3); } }
+@media (max-width: 600px) { .track { gap: 14px; } .track > .card, .track > .card.featured, .note-grid.track > .note { flex-basis: 84%; } .track > .card.poster { flex-basis: 58%; } }
 .rail-btn { position: absolute; z-index: 4; top: 50%; display: grid; place-items: center; width: 46px; height: 46px; margin-top: -23px; padding: 0; border-radius: 50%; cursor: pointer;
   color: #fff; border: 1px solid rgba(255, 255, 255, .35); background: rgba(10, 16, 40, .28); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   box-shadow: 0 6px 20px rgba(0, 0, 0, .18); transition: opacity .25s, transform .2s, background .2s; -webkit-tap-highlight-color: transparent; }
@@ -590,7 +593,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     <section class="notes" id="notes" aria-labelledby="notes-title" hidden>
       <div class="shelf-head"><span class="shelf-icon" aria-hidden="true">📝</span>
         <div><h2 id="notes-title">日常小心得<small id="notes-n"></small></h2><p>生活、教學、做作品時的小發現，想到就寫下來。</p></div></div>
-      <div class="note-grid" id="note-grid"></div>
+      <div class="rail" id="notes-rail"><button class="rail-btn prev" type="button" aria-label="往左看上一組" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="note-grid" id="note-grid"></div><button class="rail-btn next" type="button" aria-label="往右看下一組" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
       <button class="notes-more" id="notes-more" type="button" hidden></button>
     </section>
 
@@ -821,7 +824,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
         ${row ? `<div class="rail">${arrow('prev')}<div class="grid track">${list.map(cardHTML).join('')}</div>${arrow('next')}</div>` : `<div class="grid">${list.map(cardHTML).join('')}</div>`}</section>`;
     }
     $('shelves').innerHTML = html;
-    watchLikes(); setupRails();
+    watchLikes(); setupRails(); if (window.paintNotes) window.paintNotes();
     $('empty').hidden = total > 0 || current === 'notes';
     $('soon').hidden = !(total && !q && current === 'all');
     // 便利貼只在「全部」出現；心得在「全部」和「日常心得」出現，選其他分類就收起來
@@ -833,7 +836,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   let railIO = null;
   function setupRails() {
     if (railIO) railIO.disconnect(); railIO = null;
-    document.querySelectorAll('.rail').forEach((rail) => {
+    document.querySelectorAll('#shelves .rail').forEach((rail) => {
       const track = rail.querySelector('.track'), prev = rail.querySelector('.prev'), next = rail.querySelector('.next');
       const update = () => {
         const max = track.scrollWidth - track.clientWidth - 4;
@@ -1005,9 +1008,18 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
         <div class="note-foot"><div class="tags">${(n.tags || []).slice(0, 2).map((t) => `<span>#${esc(t)}</span>`).join('')}${(n.tags || []).length > 2 ? `<span>+${n.tags.length - 2}</span>` : ''}</div>${likeBtn(likeOf(n))}</div>
       </article>`;
     };
+    const nrail = $('notes-rail'), nprev = nrail.querySelector('.prev'), nnext = nrail.querySelector('.next');
+    const nupd = () => { const row = grid.classList.contains('track'), max = grid.scrollWidth - grid.clientWidth - 4;
+      nprev.hidden = !row || grid.scrollLeft <= 4; nnext.hidden = !row || grid.scrollLeft >= max; };
+    const ngo = (d) => grid.scrollBy({ left: d * (grid.clientWidth + 20), behavior: reduce ? 'auto' : 'smooth' });
+    nprev.addEventListener('click', () => ngo(-1)); nnext.addEventListener('click', () => ngo(1));
+    grid.addEventListener('scroll', nupd, { passive: true }); addEventListener('resize', nupd);
     function paint() {
-      grid.innerHTML = notes.slice(0, shown).map(noteHTML).join('');
-      const left = notes.length - shown;
+      const row = current !== 'notes' && notes.length > 2; // 「全部」：心得也排成一橫排，可以左右滑
+      grid.classList.toggle('track', row);
+      grid.innerHTML = (row ? notes : notes.slice(0, shown)).map(noteHTML).join('');
+      const left = row ? 0 : notes.length - shown;
+      requestAnimationFrame(nupd);
       more.hidden = left <= 0; more.textContent = `看更多心得（還有 ${left} 篇）`;
       watchLikes();
     }
@@ -1029,6 +1041,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     rd.addEventListener('click', (e) => { if (e.target === rd) closeR(); });
     rd.addEventListener('close', () => { if (location.hash.startsWith('#note-')) history.replaceState(null, '', location.pathname + location.search); });
     more.addEventListener('click', () => { shown += 6; paint(); });
+    window.paintNotes = () => { if (notes.length) paint(); };
     fetch('notes.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((d) => {
       notes = (d.notes || []).filter((n) => n && n.date && n.text && !n.hidden).sort((a, b) => b.date.localeCompare(a.date));
       if (!notes.length) return;
