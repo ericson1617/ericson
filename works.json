@@ -210,7 +210,7 @@
       "pack": "assets/aicode/personal-site.json",
       "file": "aicode-personal-site.md",
       "cover": "assets/works/aicode-site.webp",
-      "desc": "就是你現在看到的這個網站：依台灣時間換天空、飄落的數學符號、分類作品卡、密碼解鎖、會跑的小角色，整份規格打包帶走。",
+      "desc": "依時間變換天空的個人作品集網站：飄落的數學符號、分類作品卡、密碼解鎖、會走動的小角色。",
       "tags": [
         "作品集",
         "動態背景",
@@ -225,7 +225,7 @@
       "pack": "assets/aicode/seer-gallery.json",
       "file": "aicode-star-gallery-daily-draw.md",
       "cover": "assets/works/aicode-seer.webp",
-      "desc": "賽爾號Q版圖庫的做法：丟圖片就自動更新的圖片牆、按讚下載、星空流星背景，還有翻牌的每日一抽。",
+      "desc": "星空背景的角色圖庫：放進圖片就自動上架，可以按讚、下載，還有翻牌的每日一抽。",
       "tags": [
         "圖庫",
         "每日一抽",
@@ -239,7 +239,7 @@
       "pack": "assets/aicode/escher-translation.json",
       "file": "aicode-escher-translation.md",
       "cover": "assets/works/aicode-escher.webp",
-      "desc": "平移鑲嵌網頁的完整做法：拖曳控制點或自由畫線改邊、對邊自動配對、防交叉、四步驟演示、同位／錯位密鋪、依實際尺寸列印。",
+      "desc": "艾薛爾平移鑲嵌互動網頁：拖曳改邊、對邊自動配對、步驟演示，鋪滿畫面後可列印。",
       "tags": [
         "鑲嵌",
         "數學教材",
@@ -253,7 +253,7 @@
       "pack": "assets/aicode/fold-punch.json",
       "file": "aicode-fold-punch.md",
       "cover": "assets/works/aicode-punch.webp",
-      "desc": "摺紙打洞模擬器的做法：直摺、斜摺、偏移斜摺、局部摺，摺紙動畫、展開檢查，再加 12 關挑戰和最佳解答。",
+      "desc": "摺紙打洞模擬器：多種摺法、摺紙動畫、展開檢查，附 12 關挑戰。",
       "tags": [
         "線對稱",
         "數學教材",
@@ -267,7 +267,7 @@
       "pack": "assets/aicode/exam-clock.json",
       "file": "aicode-exam-clock.md",
       "cover": "assets/works/aicode-clock.webp",
-      "desc": "無廣告的教室時鐘，考試時自動顯示本節科目與進度條；老師用密碼在後台排考程，資料存在 Google 試算表，免費又不用伺服器。",
+      "desc": "無廣告的教室大螢幕時鐘，考試時自動顯示本節科目與進度條，考程從後台設定。",
       "tags": [
         "教室大屏",
         "Google 試算表",
@@ -281,7 +281,7 @@
       "pack": "assets/aicode/official-doc.json",
       "file": "aicode-official-doc.md",
       "cover": "assets/works/aicode-official.webp",
-      "desc": "學校行政用的公文擬稿助理說明書：擬辦、簽、函、書函、開會通知單、公告的格式、用語與自我檢查，貼給 AI 就能幫你寫可以直接貼進公文系統的文字。",
+      "desc": "學校公文擬稿助理：簽、函、開會通知單、公告的格式與用語，貼給 AI 就能擬出公文。",
       "tags": [
         "公文",
         "學校行政",
@@ -295,7 +295,7 @@
       "pack": "assets/aicode/soft-q-style.json",
       "file": "aicode-soft-q-style.md",
       "cover": "assets/works/aicode-softq.webp",
-      "desc": "把角色轉繪成日系 2D 軟 Q 的畫風記憶：比例、線條、上色、臉部校對、動作修正與透明 PNG 檢查，交給繪圖 AI 就能維持同一種畫風。",
+      "desc": "把角色轉繪成日系 2D 軟 Q 畫風的指南，交給繪圖 AI 就能維持同一種畫風。",
       "tags": [
         "AI 繪圖",
         "Q版",
@@ -309,7 +309,7 @@
       "pack": "assets/aicode/class-feedback.json",
       "file": "aicode-class-feedback.md",
       "cover": "assets/works/aicode-feedback.webp",
-      "desc": "同儕互評公佈欄的完整做法：多項目評分、提問與想法、投影即時更新、老師評語、各組可列印的回饋報告，以及交給 AI 分析學習證據的指令。",
+      "desc": "課堂同儕互評公佈欄：多項評分、提問與想法、投影即時更新、各組回饋報告。",
       "tags": [
         "同儕互評",
         "Google 試算表",
@@ -323,7 +323,7 @@
       "pack": "assets/aicode/class-site.json",
       "file": "aicode-class-site.md",
       "cover": "assets/works/aicode-classsite.webp",
-      "desc": "班級網站的完整做法：筆記本聯絡簿、便利貼公佈欄、課表、投票、相簿，學生號碼牌查缺交，導師後台一次派發給很多人，學生資料只存在導師自己的試算表。",
+      "desc": "班級網站：聯絡簿、便利貼公佈欄、課表、投票、相簿，學生用號碼牌查缺交。",
       "tags": [
         "班級經營",
         "Google 試算表",
@@ -337,7 +337,7 @@
       "pack": "assets/aicode/wish-pool.json",
       "file": "aicode-wish-pool.md",
       "cover": "assets/works/aicode-wish.webp",
-      "desc": "就是首頁時鐘下面那顆「🌟許願池」：透明按鈕＋彈出對話框，嵌入免費線上表單收訪客的願望，不用伺服器，網址加 #wish 就能直接打開。",
+      "desc": "網站許願池：一顆按鈕打開線上表單，讓訪客許願、回報問題或打聲招呼。",
       "tags": [
         "許願池",
         "Jotform",
@@ -453,7 +453,7 @@
       "pack": "assets/aicode/pencil-trace.json",
       "file": "aicode-pencil-trace.md",
       "cover": "assets/works/aicode-pencil.webp",
-      "desc": "上傳圖片說「轉成鉛筆軌跡」，AI 就沿著原圖描出白底黑線稿：和原圖同尺寸、可以 1:1 疊合，還能接著做成桌布上的星光描線。",
+      "desc": "把圖片轉成白底黑線的鉛筆描線稿，和原圖同尺寸，可以 1:1 疊合。",
       "tags": [
         "AI 繪圖",
         "線稿",
@@ -482,7 +482,7 @@
       "pack": "assets/aicode/sky-secret.json",
       "file": "aicode-sky-secret.md",
       "cover": "assets/works/aicode-sky-secret.webp",
-      "desc": "紫色星空秘密基地：帶環行星、金色四角星、三層往左飄的紫雲，金色流星沿弧線飛向你的漂浮小島（放一張去背圖就能用）。",
+      "desc": "紫色星空秘密基地：帶環行星、金色星星、飄動的紫雲，金色流星飛向漂浮小島。",
       "tags": [
         "動態背景",
         "canvas",
@@ -496,7 +496,7 @@
       "pack": "assets/aicode/sky-night.json",
       "file": "aicode-sky-night.md",
       "cover": "assets/works/aicode-sky-night.webp",
-      "desc": "晚上的城市：有月海紋路的月亮、閃爍的星星、被月光照亮的淡雲，城市燈火和亮著的球場燈塔。",
+      "desc": "月夜城市：月亮、閃爍星星、淡淡的雲，城市燈火和亮著的球場燈塔。",
       "tags": [
         "動態背景",
         "canvas",
@@ -510,7 +510,7 @@
       "pack": "assets/aicode/sky-sunset.json",
       "file": "aicode-sky-sunset.md",
       "cover": "assets/works/aicode-sky-sunset.webp",
-      "desc": "下班時間的夕陽：灰藍到橘色的漸層、斜斜的細絲雲和魚鱗雲、地平線橘色雲帶，城市窗燈和球場燈塔一盞盞亮起。",
+      "desc": "日落城市：橘色夕陽、細絲雲和魚鱗雲，窗燈和球場燈塔一盞盞亮起。",
       "tags": [
         "動態背景",
         "canvas",
@@ -524,7 +524,7 @@
       "pack": "assets/aicode/sky-rain.json",
       "file": "aicode-sky-rain.md",
       "cover": "assets/works/aicode-sky-rain.webp",
-      "desc": "灰色雲層蓋住天空、兩層斜斜的雨絲一直落下，城市下半部起霧；可以和晴天背景搭配，看真實天氣自動切換。",
+      "desc": "雨天城市：灰色雲層、斜斜的雨絲一直落下，城市籠罩在霧裡。",
       "tags": [
         "動態背景",
         "canvas",
@@ -538,7 +538,7 @@
       "pack": "assets/aicode/sky-clear.json",
       "file": "aicode-sky-clear.md",
       "cover": "assets/works/aicode-sky-clear.webp",
-      "desc": "藍天、小太陽和一朵朵往右飄的立體積雲，淡藍城市和受光的綠色大樹；附上看真實天氣自動換晴天／雨天的做法。",
+      "desc": "晴天城市：藍天、小太陽、一朵朵往右飄的白雲和綠色大樹。",
       "tags": [
         "動態背景",
         "canvas",
@@ -552,7 +552,7 @@
       "pack": "assets/aicode/sky-dawn.json",
       "file": "aicode-sky-dawn.md",
       "cover": "assets/works/aicode-sky-dawn.webp",
-      "desc": "天快亮的城市：深藍到粉橘的漸層、地平線朝陽光暈、漸漸淡去的殘星，還有被染成粉金色、慢慢飄的長條層雲。",
+      "desc": "清晨日出：深藍到粉橘的天空、朝陽光暈、殘星和被染成粉金色的雲。",
       "tags": [
         "動態背景",
         "canvas",
@@ -566,7 +566,7 @@
       "pack": "assets/aicode/sky-stars.json",
       "file": "aicode-sky-stars.md",
       "cover": "assets/works/aicode-sky-stars.webp",
-      "desc": "深夜的城市星空：斜斜的銀河、一閃一閃的星星、偶爾劃過的流星、城市剪影和大樹，還有飄落的數學符號。純 canvas 畫，不用圖片。",
+      "desc": "深夜星空：斜斜的銀河、閃爍的星星、偶爾劃過的流星和城市剪影。",
       "tags": [
         "動態背景",
         "canvas",
@@ -580,7 +580,7 @@
       "pack": "assets/aicode/mascot-quotes.json",
       "file": "aicode-mascot-quotes.md",
       "cover": "assets/works/aicode-quotes.webp",
-      "desc": "點網站上走動的小角色，它會隨機說一句金句：固定口頭禪加上自動從心得文章抓出來的重點句，寫新心得角色就會說新的話。",
+      "desc": "點網站上走動的小角色，它會隨機說一句金句。",
       "tags": [
         "網站角色",
         "互動",
@@ -594,7 +594,7 @@
       "pack": "assets/aicode/sticky-wall.json",
       "file": "aicode-sticky-wall.md",
       "cover": "assets/works/aicode-wall.webp",
-      "desc": "取代留言板的便利貼牆：訪客選顏色貼一句話，先存進你的 Google 試算表，打勾公開才會上牆，免費、不用伺服器、可防亂留言。",
+      "desc": "訪客便利貼牆：訪客選顏色貼一句話，審核通過才會出現在牆上。",
       "tags": [
         "留言板",
         "Google 試算表",

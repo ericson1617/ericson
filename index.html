@@ -60,9 +60,9 @@
 .wall-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
 .wall h2 { margin: 0; font-size: 20px; font-weight: 900; color: var(--ink); }
 .wall-add { padding: 6px 16px; border: 0; border-radius: 999px; background: var(--accent); color: #1b2370; font: inherit; font-weight: 800; cursor: pointer; }
-.wall-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; padding: 18px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.wall-board { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding: 20px 18px 18px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .wall-empty { grid-column: 1 / -1; margin: 0; text-align: center; color: var(--muted); }
-.sticky { position: relative; min-height: 110px; padding: 18px 14px 12px; color: #3a3320; font-size: 14px; line-height: 1.6; box-shadow: 0 6px 14px rgba(0,0,0,.22); transform: rotate(var(--r)); transition: transform .2s; }
+.sticky { flex: 0 0 170px; scroll-snap-align: start; position: relative; min-height: 110px; box-sizing: border-box; padding: 18px 14px 12px; color: #3a3320; font-size: 14px; line-height: 1.6; box-shadow: 0 6px 14px rgba(0,0,0,.22); transform: rotate(var(--r)); transition: transform .2s; }
 .sticky:hover { transform: rotate(0) scale(1.04); z-index: 1; }
 .sticky::before { content: ""; position: absolute; top: -7px; left: 50%; width: 46px; height: 14px; margin-left: -23px; background: rgba(255,255,255,.55); transform: rotate(-3deg); }
 .sticky p { margin: 0 0 8px; word-break: break-word; }
@@ -79,7 +79,7 @@
 .wall-row { display: flex; justify-content: flex-end; gap: 8px; }
 .wall-row button { padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; }
 .wall-row .main { background: var(--accent); border-color: var(--accent); color: #1b2370; }
-@media (max-width: 600px) { .wall { margin: 0 12px 22px; } .wall-board { grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 14px; } }
+@media (max-width: 600px) { .wall { margin: 0 0 22px; } .wall h2 { font-size: 18px; } .wall-board { gap: 12px; padding: 16px 14px 14px; } .sticky { flex-basis: 140px; min-height: 96px; font-size: 13px; } }
 </style>
 <style>
 :root {
