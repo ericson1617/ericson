@@ -1705,7 +1705,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
 
   // ===== 訪客便利貼：Google 試算表＋Apps Script，訪客送出先存成「未公開」，勾選「公開」才會顯示 =====
   (() => {
-    const API = ''; // ← 貼上 Apps Script 部署後的網址（…/exec）；留空就整區隱藏
+    const API = 'https://script.google.com/macros/s/AKfycbzOkW12ryqnpHG2gI_V-5-YPxMP-dmNlcFGCksM22jAZ3ZH4ZpR8rDI5K5BeckQTbsa/exec'; // ← 貼上 Apps Script 部署後的網址（…/exec）；留空就整區隱藏
     const COLORS = ['#FFF3A8', '#FFD6E0', '#CDEFFF', '#D8F5C8', '#FFE1B8'];
     if (!API) return;
     $('wall').hidden = false;
