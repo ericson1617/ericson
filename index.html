@@ -315,6 +315,9 @@ main { padding-block: 10px 40px; }
 .cover { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--cover-bg); }
 .cover img { width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
 .card:hover .cover img { transform: scale(1.05); }
+/* 推薦動漫：直式海報 */
+.card.poster .cover { aspect-ratio: 3 / 4; }
+.card.poster .cover img { object-position: center top; }
 .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,10,44,0) 60%, rgba(9,10,44,.5)); }
 /* 按讚：封面右下角的半透明愛心膠囊（跟賽爾號圖庫同一套） */
 .like { position: absolute; z-index: 2; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 11px; border-radius: 999px;
@@ -747,13 +750,13 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     if (w.pack) return packCardHTML(w, i, badges);
     const url = w.url || unlocked[w.title] || '';
     const linked = !!url, locked = !linked && !!w.locked;
-    const open = linked ? `<a class="card${w.featured ? ' featured' : ''}" href="${esc(url)}" target="_blank" rel="noopener"`
+    const open = linked ? `<a class="card${w.featured ? ' featured' : ''}${w.category === 'anime' ? ' poster' : ''}" href="${esc(url)}" target="_blank" rel="noopener"`
       : `<div class="card nolink${locked ? ' locked' : ''}${w.featured ? ' featured' : ''}" tabindex="0"${locked ? ` role="button" aria-label="${esc(w.title)}（輸入密碼解鎖）" data-lock="L:${esc(w.title)}"` : ''}`;
     const go = linked
       ? '<span class="go">前往看看<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>'
       : `<span class="go lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>${locked ? '輸入密碼解鎖' : esc(w.note || '校內使用')}</span>`;
     return `${open} style="--d:${(i * 0.07).toFixed(2)}s" data-title="${esc(w.title)}">
-      <div class="cover"><img src="${esc(w.cover)}" alt="${esc(w.title)} 的畫面" loading="lazy" width="800" height="500">${likeBtn(w)}</div>
+      <div class="cover"><img src="${esc(w.cover)}" alt="${esc(w.title)} 的畫面" loading="lazy" referrerpolicy="no-referrer" width="800" height="500">${likeBtn(w)}</div>
       <div class="body">
         <h3>${esc(w.title)}${badges ? `<span class="badges">${badges}</span>` : ''}</h3>
         <p>${esc(w.desc)}</p>

@@ -31,6 +31,12 @@
       "desc": "把我的作品打包成給 AI 看的說明書，輸入密碼就能帶走，貼給 AI 做出類似的東西。"
     },
     {
+      "id": "anime",
+      "name": "推薦動漫",
+      "icon": "📺",
+      "desc": "我自己追過、真心推薦的動漫，點海報看介紹。"
+    },
+    {
       "id": "video",
       "name": "影音頻道",
       "icon": "🎬",
@@ -599,6 +605,58 @@
         "留言板",
         "Google 試算表",
         "審核"
+      ],
+      "date": "2026-12-05"
+    },
+    {
+      "title": "時光代理人",
+      "category": "anime",
+      "cover": "https://cdn.myanimelist.net/images/anime/1135/114867.jpg",
+      "url": "https://zh.moegirl.org.cn/zh-hant/时光代理人",
+      "desc": "第一～三季＋英都篇都推！照相館的兩個人能「進入照片」回到過去，懸疑又燒腦的國產動畫。",
+      "tags": [
+        "懸疑",
+        "穿越",
+        "國產動畫"
+      ],
+      "date": "2026-12-05"
+    },
+    {
+      "title": "有獸焉",
+      "category": "anime",
+      "cover": "https://cdn.myanimelist.net/images/anime/1242/157530.jpg",
+      "url": "https://zh.moegirl.org.cn/zh-hant/有兽焉",
+      "desc": "神獸四不像來到人間，和老朋友們過著毛茸茸又溫暖的日常。",
+      "tags": [
+        "神獸",
+        "溫馨",
+        "國產動畫"
+      ],
+      "date": "2026-12-05"
+    },
+    {
+      "title": "非人哉",
+      "category": "anime",
+      "cover": "https://cdn.myanimelist.net/images/anime/1085/137076.jpg",
+      "url": "https://zh.moegirl.org.cn/zh-hant/非人哉",
+      "desc": "九尾狐在現代城市上班，同事全是神仙妖怪，日常笑點滿滿。",
+      "tags": [
+        "神話",
+        "搞笑",
+        "國產動畫"
+      ],
+      "date": "2026-12-05"
+    },
+    {
+      "title": "萬聖街",
+      "category": "anime",
+      "cover": "https://cdn.myanimelist.net/images/anime/1854/106930.jpg",
+      "url": "https://zh.moegirl.org.cn/zh-hant/万圣街",
+      "desc": "吸血鬼、狼人、死神都是室友，一條街上的妖怪們吵吵鬧鬧過日子。",
+      "tags": [
+        "妖怪",
+        "搞笑",
+        "國產動畫"
       ],
       "date": "2026-12-05"
     }
