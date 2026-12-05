@@ -673,6 +673,20 @@
         "國產動畫"
       ],
       "date": "2026-12-05"
+    },
+    {
+      "title": "大頭貼",
+      "category": "ai",
+      "image": "assets/ai/avatar-01.webp",
+      "file": "avatar-01",
+      "cover": "assets/works/ai-avatar-01.webp",
+      "desc": "戴眼鏡的阿光拿著平板和觸控筆，背後是藍色科技圓環，水彩黃底，是我的 Q 版大頭貼。",
+      "tags": [
+        "AI 繪圖",
+        "大頭貼"
+      ],
+      "date": "2026-12-05",
+      "nodl": true
     }
   ]
 }

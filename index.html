@@ -496,6 +496,7 @@ body[data-theme="sunset"] { --reader-base: #2c2b4b; } body[data-theme="night"] {
 .vd img { display: block; width: 100%; max-height: calc(100dvh - 120px); object-fit: contain; border-radius: var(--r); background: #000; }
 .vd-foot { display: flex; justify-content: flex-end; padding: 0 4px 2px; }
 .vd-foot a { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 900; font-size: 14px; text-decoration: none; }
+.vd.nodl #vd-img { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; pointer-events: none; } /* 不給下載的圖：擋右鍵、拖曳、長按存圖 */
 .vd-foot svg { width: 16px; height: 16px; }
 .play.zoom svg { margin-left: 0; fill: none; stroke: #1B2370; stroke-width: 2.6; stroke-linecap: round; }
 .pw:has(#pw-pack:not([hidden])) { width: min(460px, calc(100% - 32px)); }
@@ -878,11 +879,13 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
 
   // ===== 影片播放 =====
   const vd = $('vd'), vdv = $('vd-video');
+  $('vd-img').addEventListener('contextmenu', (e) => { if (vd.classList.contains('nodl')) e.preventDefault(); });
+  $('vd-img').addEventListener('dragstart', (e) => { if (vd.classList.contains('nodl')) e.preventDefault(); });
   function openVideo(title) {
     const w = works.find((x) => x.title === title && (x.video || x.image)); if (!w) return;
     $('vd-title').textContent = w.title;
     const img = !!w.image;
-    vd.classList.toggle('img-mode', img); vdv.hidden = img; $('vd-img').hidden = !img; $('vd-foot').hidden = !img;
+    vd.classList.toggle('img-mode', img); vdv.hidden = img; $('vd-img').hidden = !img; $('vd-foot').hidden = !img || !!w.nodl; vd.classList.toggle('nodl', !!w.nodl);
     $('vd-close').setAttribute('aria-label', img ? '關閉圖片' : '關閉影片');
     if (img) {
       vd.classList.remove('wide'); $('vd-img').onload = (e) => vd.classList.toggle('wide', e.target.naturalWidth > e.target.naturalHeight * 1.2); $('vd-img').src = w.image; $('vd-img').alt = w.title;
