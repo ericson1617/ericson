@@ -92,6 +92,7 @@
 .sticky-big[open] .sticky-card { animation: sticky-pop .35s cubic-bezier(.2,1.3,.4,1); }
 @keyframes sticky-pop { from { opacity: 0; transform: translate(var(--fx, 0), var(--fy, 40px)) rotate(var(--r0, 4deg)) scale(.45); } }
 @media (prefers-reduced-motion: reduce) { .sticky-big[open] .sticky-card { animation: none; } }
+body:not([data-cat="all"]) #wall, body:not([data-cat="all"]):not([data-cat="notes"]) #notes { display: none !important; }
 </style>
 <style>
 :root {
@@ -676,7 +677,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const NEW_DAYS = 1; // NEW 只在作品日期當天（台灣時間）顯示
-  let cats = [], works = [], current = 'all';
+  let cats = [], works = [], current = 'all', noteN = 0;
 
   const isNew = (w) => w.date && (Date.now() - new Date(w.date + 'T00:00:00+08:00')) / 864e5 < NEW_DAYS;
   const fmtDate = (d) => (d ? d.slice(0, 7).replace('-', '.') : '');
@@ -793,6 +794,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     const n = (id) => works.filter((w) => w.category === id).length;
     $('chips').innerHTML = [`<button class="chip" data-c="all" aria-pressed="${current === 'all'}">全部<i>${works.length}</i></button>`]
       .concat(cats.map((c) => `<button class="chip" data-c="${esc(c.id)}" aria-pressed="${current === c.id}">${c.icon} ${esc(c.name)}<i>${n(c.id)}</i></button>`))
+      .concat(noteN ? [`<button class="chip" data-c="notes" aria-pressed="${current === 'notes'}">📝 日常心得<i>${noteN}</i></button>`] : [])
       .join('');
   }
 
@@ -816,8 +818,10 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     }
     $('shelves').innerHTML = html;
     watchLikes(); setupRails();
-    $('empty').hidden = total > 0;
+    $('empty').hidden = total > 0 || current === 'notes';
     $('soon').hidden = !(total && !q && current === 'all');
+    // 便利貼只在「全部」出現；心得在「全部」和「日常心得」出現，選其他分類就收起來
+    document.body.dataset.cat = q && current === 'all' ? 'search' : current;
   }
 
 
@@ -1023,6 +1027,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
       notes = (d.notes || []).filter((n) => n && n.date && n.text && !n.hidden).sort((a, b) => b.date.localeCompare(a.date));
       if (!notes.length) return;
       $('notes-n').textContent = `${notes.length} 篇`; sec.hidden = false; paint();
+      noteN = notes.length; if (works.length) { renderChips(); render(); }
       const h = decodeURIComponent(location.hash);
       if (h === '#notes') sec.scrollIntoView();
       else if (h.startsWith('#note-')) { sec.scrollIntoView(); openNote(h.slice(6), false); }
@@ -1036,7 +1041,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
       cats = d.categories || [];
       works = (d.works || []).map((w, i) => ({ ...w, _i: i })).filter((w) => !w.hidden && cats.some((c) => c.id === w.category));
       const h = location.hash.slice(1);
-      if (cats.some((c) => c.id === h)) current = h;
+      if (cats.some((c) => c.id === h) || h === 'notes') current = h;
       renderChips(); render();
     });
 
