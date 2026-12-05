@@ -55,6 +55,31 @@
 @font-face { font-family: "Zen Maru Gothic"; font-weight: 500; font-display: swap; src: url(assets/fonts/zmg-500.woff2) format("woff2"); }
 @font-face { font-family: "Zen Maru Gothic"; font-weight: 700; font-display: swap; src: url(assets/fonts/zmg-700.woff2) format("woff2"); }
 @font-face { font-family: "Zen Maru Gothic"; font-weight: 900; font-display: swap; src: url(assets/fonts/zmg-900.woff2) format("woff2"); }
+/* 訪客便利貼 */
+.wall { max-width: 1180px; margin: 0 auto 28px; }
+.wall-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.wall h2 { margin: 0; font-size: 20px; font-weight: 900; color: var(--ink); }
+.wall-add { padding: 6px 16px; border: 0; border-radius: 999px; background: var(--accent); color: #1b2370; font: inherit; font-weight: 800; cursor: pointer; }
+.wall-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; padding: 18px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.wall-empty { grid-column: 1 / -1; margin: 0; text-align: center; color: var(--muted); }
+.sticky { position: relative; min-height: 110px; padding: 18px 14px 12px; color: #3a3320; font-size: 14px; line-height: 1.6; box-shadow: 0 6px 14px rgba(0,0,0,.22); transform: rotate(var(--r)); transition: transform .2s; }
+.sticky:hover { transform: rotate(0) scale(1.04); z-index: 1; }
+.sticky::before { content: ""; position: absolute; top: -7px; left: 50%; width: 46px; height: 14px; margin-left: -23px; background: rgba(255,255,255,.55); transform: rotate(-3deg); }
+.sticky p { margin: 0 0 8px; word-break: break-word; }
+.sticky small { display: block; text-align: right; color: rgba(58,51,32,.7); font-weight: 700; }
+.wall-dlg { width: min(420px, calc(100% - 24px)); padding: 20px; border: 0; border-radius: 20px; color: var(--ink); background: var(--surface); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+.wall-dlg::backdrop { background: rgba(5,8,25,.6); }
+.wall-dlg h3 { margin: 0 0 12px; font-size: 18px; }
+.wall-dlg label { display: block; margin-bottom: 10px; font-size: 13px; color: var(--muted); font-weight: 700; }
+.wall-dlg input, .wall-dlg textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.92); color: #1b2340; font: inherit; resize: vertical; }
+.wall-colors { display: flex; gap: 8px; margin-bottom: 8px; }
+.wall-colors button { width: 28px; height: 28px; border: 2px solid transparent; border-radius: 50%; cursor: pointer; }
+.wall-colors button[aria-checked="true"] { border-color: var(--ink); }
+.wall-msg { min-height: 1.4em; margin: 0 0 8px; font-size: 13px; color: var(--accent); }
+.wall-row { display: flex; justify-content: flex-end; gap: 8px; }
+.wall-row button { padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; }
+.wall-row .main { background: var(--accent); border-color: var(--accent); color: #1b2370; }
+@media (max-width: 600px) { .wall { margin: 0 12px 22px; } .wall-board { grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 14px; } }
 </style>
 <style>
 :root {
@@ -554,6 +579,11 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     <div id="shelves"></div>
     <div class="empty" id="empty" hidden><b>找不到作品</b>換個關鍵字或分類試試看。</div>
 
+    <!-- 訪客便利貼：訪客貼一句打氣，老師在 Google 試算表勾選「公開」後才會出現 -->
+    <section class="wall" id="wall" aria-labelledby="wall-title" hidden>
+      <div class="wall-head"><h2 id="wall-title">📌 訪客便利貼</h2><button class="wall-add" id="wall-add" type="button">＋ 貼一張</button></div>
+      <div class="wall-board" id="wall-board"><p class="wall-empty">還沒有便利貼，來當第一個吧！</p></div>
+    </section>
     <section class="notes" id="notes" aria-labelledby="notes-title" hidden>
       <div class="shelf-head"><span class="shelf-icon" aria-hidden="true">📝</span>
         <div><h2 id="notes-title">日常小心得<small id="notes-n"></small></h2><p>生活、教學、做作品時的小發現，想到就寫下來。</p></div></div>
@@ -603,6 +633,16 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   </div>
 </dialog>
 
+<dialog class="wall-dlg" id="wall-dlg" aria-labelledby="wall-dlg-title">
+  <form id="wall-form" method="dialog">
+    <h3 id="wall-dlg-title">📌 貼一張便利貼</h3>
+    <label>暱稱（選填）<input id="wall-name" maxlength="12" autocomplete="off"></label>
+    <label>想說的話<textarea id="wall-text" maxlength="60" rows="3" required placeholder="一句打氣、一個心得，60 字以內"></textarea></label>
+    <div class="wall-colors" id="wall-colors" role="radiogroup" aria-label="便利貼顏色"></div>
+    <p class="wall-msg" id="wall-msg" aria-live="polite"></p>
+    <div class="wall-row"><button type="button" id="wall-cancel">取消</button><button type="submit" class="main" id="wall-send">貼上去</button></div>
+  </form>
+</dialog>
 <dialog class="reader" id="reader" aria-labelledby="reader-title">
   <button class="reader-x" id="reader-close" type="button" aria-label="關閉文章">✕</button>
   <article id="reader-body" tabindex="-1"></article>
@@ -1131,7 +1171,21 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     }
     btn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !DailyDraw.isOpen()) greet(); });
     btn.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !DailyDraw.isOpen()) setTimeout(() => { if (!btn.matches(':hover')) release(); }, 500); });
-    btn.addEventListener('click', () => {
+    // 今天已經抽過：點阿光改說一句金句（從小心得的 > " = 句子＋固定口頭禪），說話時再點一次才打開今天的卡
+    const QUOTES = ['今天也要<b>軟Q</b>一下 ✨', '數學不難，只是還沒<b>遇到對的解法</b>。', '慢慢來，比較快。', '做不出來的題目，是在幫你<b>長新的腦細胞</b> 🧠', '記得喝水、記得休息、記得笑 😊'];
+    fetch('notes.json').then((r) => r.json()).then((d) => (d.notes || []).forEach((n) => String(n.text || '').split('\n').forEach((l) => {
+      const m = l.match(/^\s*(?:>|"|=)\s+(.{4,40})$/); if (m) QUOTES.push(m[1].replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/[<>](?!\/?b>)/g, ''));
+    }))).catch(() => {});
+    let quoting = 0, lastQ = -1;
+    btn.addEventListener('click', (e) => {
+      if (DailyDraw.hasDrawn() && Date.now() > quoting) {
+        e.stopImmediatePropagation();
+        let i; do { i = Math.floor(Math.random() * QUOTES.length); } while (i === lastQ && QUOTES.length > 1); lastQ = i;
+        hold = true; clearTimeout(holdTimer); setAnim('talk'); say('💬 ' + QUOTES[i]);
+        quoting = Date.now() + 4500; holdTimer = setTimeout(() => { quoting = 0; release(); }, 4500);
+        return;
+      }
+      quoting = 0;
       hold = true; clearTimeout(holdTimer); bubble.hidden = true;
       setAnim('jump', false, () => { setAnim('wave'); DailyDraw.open(); });
       if (reduce) DailyDraw.open();
@@ -1648,6 +1702,37 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   function loop(t) { paint(t); requestAnimationFrame(loop); }
   resize(); applyTheme(); addEventListener('resize', resize);
   setInterval(applyTheme, 60000); // 跨時段時自動換天空
+
+  // ===== 訪客便利貼：Google 試算表＋Apps Script，訪客送出先存成「未公開」，勾選「公開」才會顯示 =====
+  (() => {
+    const API = ''; // ← 貼上 Apps Script 部署後的網址（…/exec）；留空就整區隱藏
+    const COLORS = ['#FFF3A8', '#FFD6E0', '#CDEFFF', '#D8F5C8', '#FFE1B8'];
+    if (!API) return;
+    $('wall').hidden = false;
+    const board = $('wall-board'), dlg = $('wall-dlg'), msg = $('wall-msg');
+    const esc2 = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    const tilt = (i) => ((i * 37) % 7 - 3) * 1.1 + 'deg';
+    fetch(API).then((r) => r.json()).then((d) => {
+      const list = (d.notes || []).slice(0, 24);
+      if (list.length) board.innerHTML = list.map((n, i) => `<div class="sticky" style="background:${COLORS.includes(n.color) ? n.color : COLORS[0]};--r:${tilt(i)}"><p>${esc2(n.text)}</p><small>— ${esc2(n.name || '路過的朋友')}</small></div>`).join('');
+    }).catch(() => {});
+    let color = COLORS[0];
+    $('wall-colors').innerHTML = COLORS.map((c, i) => `<button type="button" role="radio" aria-checked="${i === 0}" aria-label="顏色 ${i + 1}" style="background:${c}" data-c="${c}"></button>`).join('');
+    $('wall-colors').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; color = b.dataset.c; $('wall-colors').querySelectorAll('button').forEach((x) => x.setAttribute('aria-checked', x === b)); });
+    $('wall-add').addEventListener('click', () => { msg.textContent = ''; dlg.showModal(); });
+    $('wall-cancel').addEventListener('click', () => dlg.close());
+    $('wall-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = $('wall-text').value.trim(); if (!text) return;
+      $('wall-send').disabled = true; msg.textContent = '送出中…';
+      // 用 text/plain 送，Apps Script 不用處理跨網域預檢
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: $('wall-name').value.trim(), text, color }) })
+        .then((r) => r.json()).then((d) => {
+          if (!d.ok) throw 0;
+          msg.textContent = '收到了！審核後就會貼上牆 ✨'; $('wall-text').value = ''; setTimeout(() => dlg.close(), 1600);
+        }).catch(() => { msg.textContent = '送出失敗，等一下再試試看'; }).finally(() => { $('wall-send').disabled = false; });
+    });
+  })();
 
   // ===== 小日曆時鐘（台灣時間）=====
   const WEEK = '日一二三四五六', pad = (n) => String(n).padStart(2, '0');

@@ -573,6 +573,34 @@
         "網站特效"
       ],
       "date": "2026-12-04"
+    },
+    {
+      "title": "角色金句泡泡",
+      "category": "aicode",
+      "pack": "assets/aicode/mascot-quotes.json",
+      "file": "aicode-mascot-quotes.md",
+      "cover": "assets/works/aicode-quotes.webp",
+      "desc": "點網站上走動的小角色，它會隨機說一句金句：固定口頭禪加上自動從心得文章抓出來的重點句，寫新心得角色就會說新的話。",
+      "tags": [
+        "網站角色",
+        "互動",
+        "金句"
+      ],
+      "date": "2026-12-05"
+    },
+    {
+      "title": "訪客便利貼牆",
+      "category": "aicode",
+      "pack": "assets/aicode/sticky-wall.json",
+      "file": "aicode-sticky-wall.md",
+      "cover": "assets/works/aicode-wall.webp",
+      "desc": "取代留言板的便利貼牆：訪客選顏色貼一句話，先存進你的 Google 試算表，打勾公開才會上牆，免費、不用伺服器、可防亂留言。",
+      "tags": [
+        "留言板",
+        "Google 試算表",
+        "審核"
+      ],
+      "date": "2026-12-05"
     }
   ]
 }
