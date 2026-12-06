@@ -456,6 +456,13 @@ body[data-theme="sunset"] { --reader-base: #2c2b4b; } body[data-theme="night"] {
 .about::before { content: "✦"; position: absolute; right: 24px; top: 10px; font-size: 80px; color: var(--accent); opacity: .14; }
 .about img { width: 110px; height: 110px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--accent); }
 .about h2 { margin: 0 0 6px; font-size: 22px; font-weight: 900; }
+.roles { margin: 6px 0 0; font-size: clamp(14px, 1.6vw, 17px); font-weight: 700; color: var(--soft); letter-spacing: .04em; } .roles i { font-style: normal; opacity: .45; margin: 0 .3em; }
+.me-tiles { list-style: none; margin: 4px 0 14px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 640px; }
+.me-tiles li { padding: 10px 14px; border-radius: 14px; background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); text-align: left; }
+.me-tiles b { display: block; font-size: 15px; font-weight: 900; } .me-tiles span { font-size: 13.5px; color: var(--soft); line-height: 1.55; }
+.motto { margin: 0 0 16px; padding: 4px 0 4px 14px; border-left: 3px solid var(--accent); font-weight: 800; font-size: 15.5px; line-height: 1.75; text-align: left; }
+.btn.more-me { font-family: inherit; font-weight: 800; background: var(--surface-2); color: var(--ink); box-shadow: 0 0 0 1.5px var(--accent) inset; } .btn.more-me:hover { box-shadow: 0 0 0 1.5px var(--accent) inset, 0 8px 22px var(--glow); }
+@media (max-width: 600px) { .me-tiles { grid-template-columns: 1fr; } }
 .about p { margin: 0 0 12px; color: var(--soft); max-width: 62ch; }
 @media (max-width: 600px) { .about { grid-template-columns: 1fr; justify-items: center; text-align: center; } .about .actions { justify-content: center; } }
 
@@ -559,6 +566,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
       <div class="me">
         <span class="kicker">PERSONAL WEBSITE</span>
         <h1>徐丙忠 <span>Ericson</span></h1>
+        <p class="roles">數學人<i>｜</i>國中老師<i>｜</i>數位創作者</p>
       </div>
       <div class="info">
         <div class="clock" id="clock" aria-label="台灣時間">
@@ -603,8 +611,16 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
       <img src="assets/avatar.jpg" alt="" width="110" height="110" loading="lazy">
       <div>
         <h2 id="about-title">嗨，我是 Ericson 👋</h2>
-        <p>一個腦袋裝滿點子、手指停不下來的人。看到好玩的東西就忍不住想自己做一個，可能是網站、小工具，也可能是一支影片。這裡是我的祕密基地，作品會像天上的星星一樣越來越多，記得常回來逛逛！</p>
+        <p>喜歡數學、熱愛教育，也停不下想做東西的手。白天在國中教數學，其他時間在研究數學、寫網站、玩 AI，偶爾打打遊戲拍成影片。看到好玩的點子就忍不住想自己做一個，這裡就是我放作品和生活感動的祕密基地。</p>
+        <ul class="me-tiles">
+          <li><b>📐 數學</b><span>數學系碩士班，喜歡藏在數字背後的結構</span></li>
+          <li><b>🏫 教育</b><span>國中數學老師，也管學校的資訊設備</span></li>
+          <li><b>💻 科技</b><span>AI、互動網站、數位教材，把點子做出來</span></li>
+          <li><b>🎮 創作</b><span>YouTube 遊戲頻道，2026 年破千訂閱</span></li>
+        </ul>
+        <blockquote class="motto">以數學理解世界，以教育傳遞知識，<br>以科技實踐想像，以創作記錄人生。</blockquote>
         <div class="actions">
+          <button class="btn more-me" id="about-more" type="button">📖 更認識我</button>
           <a class="btn mail" href="mailto:h27220100@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.8 6.5 12 13l8.2-6.5"/></svg>聯絡方式 h27220100@gmail.com</a>
           <a class="btn fb" href="https://www.facebook.com/Ericson2020" target="_blank" rel="noopener" aria-label="Facebook（新分頁）"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
           <a class="btn ig" href="https://www.instagram.com/ericson1617/" target="_blank" rel="noopener" aria-label="Instagram（新分頁）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>Instagram</a>
@@ -650,6 +666,24 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     <div class="wall-row"><button type="button" id="wall-cancel">取消</button><button type="submit" class="main" id="wall-send">貼上去</button></div>
   </form>
 </dialog>
+<template id="about-full">
+  <header class="art-head"><span class="note-mood" aria-hidden="true">👋</span>
+    <div><h2 id="reader-title">關於我｜About Me</h2><p class="art-meta">數學・教育・科技・創作</p></div></header>
+  <div class="art-body">
+    <p>嗨！我是 Ericson，大家也叫我阿光。喜歡數學、熱愛教育、對科技充滿好奇，也很喜歡把腦袋裡的想法變成真的作品。</p>
+    <p>我一直覺得，學習不只是把知識裝進腦袋，更是一路探索、思考、動手做的過程。不管是在數學裡、在教室裡，還是在日常生活中，我都希望自己能一直保有那份好奇心。</p>
+    <hr class="art-hr">
+    <p class="art-key"><strong>📐 數學</strong><br>目前在數學系碩士班。對我來說，數學最迷人的地方不只是解出一道題，而是看懂題目背後的結構，還有那些看起來毫不相干的概念，突然連在一起的瞬間。</p>
+    <p class="art-key"><strong>🏫 教育</strong><br>在國中教數學，也兼管學校的資訊與設備，之前也當過大學數學課的助教。我喜歡想辦法把抽象的數學，變成學生看得到、摸得到、可以自己動手試的東西。比起只是傳遞知識，我更想當陪學生一起探索的人。</p>
+    <p class="art-key"><strong>💻 科技</strong><br>AI、網頁、數位工具都是我的玩具。從數學互動教室、學校小工具，到有點遊戲感的網站，我很享受把一個天馬行空的點子，一步一步變成大家真的用得到的作品。</p>
+    <p class="art-key"><strong>🎮 創作</strong><br>我也是遊戲愛好者，經營一個 YouTube 遊戲頻道，2026 年突破了 1,000 位訂閱。從單純分享喜歡的遊戲走到現在，我發現創作的價值不在多完美，而在能不能透過作品和別人產生連結。</p>
+    <hr class="art-hr">
+    <p>這個網站是我的個人數位基地，放著我的作品、點子和生活裡的小感動。希望很多年以後再回來看，還能感受到當時的熱情和好奇。</p>
+    <blockquote class="art-quote"><p>網站會持續成長，我也是。</p></blockquote>
+    <p class="art-center">歡迎來到阿光的世界！</p>
+  </div>
+</template>
+
 <dialog class="reader" id="reader" aria-labelledby="reader-title">
   <button class="reader-x" id="reader-close" type="button" aria-label="關閉文章">✕</button>
   <article id="reader-body" tabindex="-1"></article>
@@ -672,7 +706,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
 
 <footer>
   <div class="wrap">
-    <span class="maker">徐丙忠 Ericson 製作</span>
+    <span class="maker">徐丙忠 Ericson 製作・網站會持續成長，我也是 🌱</span>
     <span class="views" id="foot-views" hidden>這個網站已經有 <b id="foot-views-n">0</b> 次瀏覽 ✨</span>
   </div>
 </footer>
@@ -1039,6 +1073,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     const closeR = () => rd.close();
     $('reader-close').addEventListener('click', closeR);
     rd.addEventListener('click', (e) => { if (e.target === rd) closeR(); });
+    $('about-more').addEventListener('click', () => { rb.innerHTML = $('about-full').innerHTML; rd.showModal(); rb.focus({ preventScroll: true }); rd.scrollTop = 0; });
     rd.addEventListener('close', () => { if (location.hash.startsWith('#note-')) history.replaceState(null, '', location.pathname + location.search); });
     more.addEventListener('click', () => { shown += 6; paint(); });
     window.paintNotes = () => { if (notes.length) paint(); };
@@ -1181,7 +1216,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     btn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !DailyDraw.isOpen()) greet(); });
     btn.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !DailyDraw.isOpen()) setTimeout(() => { if (!btn.matches(':hover')) release(); }, 500); });
     // 今天已經抽過：點阿光改說一句金句（從小心得的 > " = 句子＋固定口頭禪），說話時再點一次才打開今天的卡
-    const QUOTES = ['今天也要<b>軟Q</b>一下 ✨', '數學不難，只是還沒<b>遇到對的解法</b>。', '慢慢來，比較快。', '做不出來的題目，是在幫你<b>長新的腦細胞</b> 🧠', '記得喝水、記得休息、記得笑 😊'];
+    const QUOTES = ['今天也要<b>軟Q</b>一下 ✨', '數學不難，只是還沒<b>遇到對的解法</b>。', '慢慢來，比較快。', '做不出來的題目，是在幫你<b>長新的腦細胞</b> 🧠', '記得喝水、記得休息、記得笑 😊', '以數學理解世界，以教育傳遞知識 📐', '以科技實踐想像，以創作記錄人生 ✨', '網站會持續成長，<b>我也是</b> 🌱'];
     fetch('notes.json').then((r) => r.json()).then((d) => (d.notes || []).forEach((n) => String(n.text || '').split('\n').forEach((l) => {
       const m = l.match(/^\s*(?:>|"|=)\s+(.{4,40})$/); if (m) QUOTES.push(m[1].replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/[<>](?!\/?b>)/g, ''));
     }))).catch(() => {});
