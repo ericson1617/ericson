@@ -757,6 +757,20 @@
       ],
       "date": "2026-12-06",
       "download": "assets/ai/phone-wallpaper-1.jpg"
+    },
+    {
+      "title": "阿光的平板桌布1",
+      "category": "ai",
+      "image": "assets/ai/tablet-wallpaper-1.webp",
+      "file": "tablet-wallpaper-1",
+      "cover": "assets/works/ai-tablet-wallpaper-1.webp",
+      "desc": "阿光站在小星球上，雙手插口袋望著晚霞，粉紫色的雲和亮起燈的小房子，橫式構圖很適合當平板桌布。",
+      "tags": [
+        "AI 繪圖",
+        "桌布"
+      ],
+      "date": "2026-12-07",
+      "download": "assets/ai/tablet-wallpaper-1.jpg"
     }
   ]
 }
