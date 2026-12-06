@@ -715,6 +715,48 @@
       ],
       "date": "2026-12-05",
       "nodl": true
+    },
+    {
+      "title": "阿光的手機桌布3",
+      "category": "ai",
+      "image": "assets/ai/phone-wallpaper-3.webp",
+      "file": "phone-wallpaper-3",
+      "cover": "assets/works/ai-phone-wallpaper-3.webp",
+      "desc": "黃昏的屋頂上，粉橘色的雲和漸層天空，阿光在晚霞裡微笑。",
+      "tags": [
+        "AI 繪圖",
+        "桌布"
+      ],
+      "date": "2026-12-06",
+      "download": "assets/ai/phone-wallpaper-3.jpg"
+    },
+    {
+      "title": "阿光的手機桌布2",
+      "category": "ai",
+      "image": "assets/ai/phone-wallpaper-2.webp",
+      "file": "phone-wallpaper-2",
+      "cover": "assets/works/ai-phone-wallpaper-2.webp",
+      "desc": "同一片極光夜空，阿光坐在屋簷邊、雙腳垂下來，安靜地看著天空。",
+      "tags": [
+        "AI 繪圖",
+        "桌布"
+      ],
+      "date": "2026-12-06",
+      "download": "assets/ai/phone-wallpaper-2.jpg"
+    },
+    {
+      "title": "阿光的手機桌布1",
+      "category": "ai",
+      "image": "assets/ai/phone-wallpaper-1.webp",
+      "file": "phone-wallpaper-1",
+      "cover": "assets/works/ai-phone-wallpaper-1.webp",
+      "desc": "阿光坐在積雪的屋頂上，抬頭看著夜空裡的極光和星星，畫面留白多，很適合當手機桌布。",
+      "tags": [
+        "AI 繪圖",
+        "桌布"
+      ],
+      "date": "2026-12-06",
+      "download": "assets/ai/phone-wallpaper-1.jpg"
     }
   ]
 }
