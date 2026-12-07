@@ -805,6 +805,20 @@
       ],
       "date": "2026-12-07",
       "download": "assets/ai/sticker-beans.jpg"
+    },
+    {
+      "title": "阿光的遊戲封面",
+      "category": "ai",
+      "image": "assets/ai/game-cover-cave.webp",
+      "file": "game-cover-cave",
+      "cover": "assets/works/ai-game-cover-cave.webp",
+      "desc": "發光的瀑布、水晶和藤蔓，阿光站在洞窟裡的石台上托著下巴思考，像冒險遊戲開場的一幕。",
+      "tags": [
+        "AI 繪圖",
+        "遊戲封面"
+      ],
+      "date": "2026-12-07",
+      "download": "assets/ai/game-cover-cave.jpg"
     }
   ]
 }
