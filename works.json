@@ -791,6 +791,20 @@
       ],
       "date": "2026-12-07",
       "download": "assets/ai/tablet-wallpaper-1.jpg"
+    },
+    {
+      "title": "阿光的豆豆人風貼圖",
+      "category": "ai",
+      "image": "assets/ai/sticker-beans.webp",
+      "file": "sticker-beans",
+      "cover": "assets/works/ai-sticker-beans.webp",
+      "desc": "九個圓滾滾的阿光：揮手、比 YA、走路、跳起來、坐著、按讚、思考、捧星星、歡呼，一整組豆豆人風格的貼圖。",
+      "tags": [
+        "AI 繪圖",
+        "貼圖"
+      ],
+      "date": "2026-12-07",
+      "download": "assets/ai/sticker-beans.jpg"
     }
   ]
 }
