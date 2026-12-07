@@ -636,7 +636,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     <div class="pw-msg" id="pw-msg" aria-live="polite"></div>
   </form>
   <div id="pw-ok" hidden>
-    <p class="pw-yay">🎉 解鎖成功！這台裝置之後都不用再輸入了。</p>
+    <p class="pw-yay" id="pw-yay">🎉 解鎖成功！這台裝置之後都不用再輸入了。</p>
     <a class="btn go-btn" id="pw-go" target="_blank" rel="noopener">前往 <span id="pw-go-name"></span> ↗</a>
   </div>
   <div id="pw-pack" hidden>
@@ -938,11 +938,13 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   try { unlocked = JSON.parse(localStorage.getItem('ericson-unlocked') || '{}'); } catch (e) {}
   try { packs = JSON.parse(localStorage.getItem('ericson-aicode') || '{}'); } catch (e) {}
   const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-  async function decrypt(lock, pw) {
+  async function decryptRaw(lock, pw) {
     const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
     const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(lock.salt), iterations: 150000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-    return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(lock.iv) }, key, b64(lock.data)));
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(lock.iv) }, key, b64(lock.data));
   }
+  const decrypt = async (lock, pw) => new TextDecoder().decode(await decryptRaw(lock, pw));
+  let fileUrl = '';
   let target = null;
   function openLock(title) {
     target = works.find((w) => (w.pack ? 'P:' : 'L:') + w.title === title); if (!target) return;  // 學校作品和程式碼包可以同名
@@ -986,13 +988,25 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
       if (ok) { try { localStorage.setItem('ericson-aicode', JSON.stringify(packs)); } catch (err) {} render(); showPack(target); return; }
     } else {
       for (const w of works.filter((x) => x.locked)) {   // 同一組密碼可以一次解開全部
-        try { unlocked[w.title] = await decrypt(w.locked, pw); if (w === target) ok = true; } catch (err) {}
+        try { const v = await decrypt(w.locked, pw); if (!w.lockfile) unlocked[w.title] = v; if (w === target) ok = true; } catch (err) {}
       }
     }
     if (!ok) { $('pw-msg').textContent = '密碼不對喔，再試一次！'; $('pw-msg').className = 'pw-msg bad'; $('pw-input').select(); return; }
     try { localStorage.setItem('ericson-unlocked', JSON.stringify(unlocked)); } catch (err) {}
     render();
-    $('pw-go').href = unlocked[target.title]; $('pw-go-name').textContent = target.title;
+    if (target.lockfile) {   // 加密的檔案（例如學生海報 PDF）：每次輸入密碼後在瀏覽器解密下載
+      try {
+        const lock = await (await fetch(target.lockfile, { cache: 'no-cache' })).json();
+        if (fileUrl) URL.revokeObjectURL(fileUrl);
+        fileUrl = URL.createObjectURL(new Blob([await decryptRaw(lock, pw)], { type: 'application/pdf' }));
+      } catch (err) { $('pw-msg').textContent = '檔案載入失敗，請再試一次'; $('pw-msg').className = 'pw-msg bad'; return; }
+      $('pw-go').href = fileUrl; $('pw-go').download = target.file || target.title + '.pdf'; $('pw-go').removeAttribute('target');
+      $('pw-go').firstChild.textContent = '下載 '; $('pw-yay').textContent = '🎉 解鎖成功！';
+    } else {
+      $('pw-go').href = unlocked[target.title]; $('pw-go').removeAttribute('download'); $('pw-go').target = '_blank';
+      $('pw-go').firstChild.textContent = '前往 '; $('pw-yay').textContent = '🎉 解鎖成功！這台裝置之後都不用再輸入了。';
+    }
+    $('pw-go-name').textContent = target.title;
     $('pw-form').hidden = true; $('pw-ok').hidden = false; $('pw-go').focus();
   });
   $('pw-close').addEventListener('click', () => $('pw').close());

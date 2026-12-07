@@ -173,7 +173,7 @@
     {
       "title": "學生海報",
       "category": "school",
-      "url": "assets/school/student-poster.pdf",
+      "url": "",
       "cover": "assets/works/student-poster.webp",
       "desc": "校園樹木碳量調查：學生分組找一棵大樹，量樹高、樹幹周長，用數學算出它存了多少碳，再畫成小組海報。",
       "tags": [
@@ -181,7 +181,14 @@
         "校園樹木",
         "碳量計算"
       ],
-      "date": "2026-12-07"
+      "date": "2026-12-07",
+      "locked": {
+        "salt": "CRHR6epvzphym2/O3HZTPQ==",
+        "iv": "kiNVa28hHrBk8Zf7",
+        "data": "lmy+LyHPtPor8MAuwVmTl+Nlv696WmoB"
+      },
+      "lockfile": "assets/school/student-poster.lock",
+      "file": "學生海報.pdf"
     },
     {
       "title": "軟Q的阿光 YouTube 頻道",
