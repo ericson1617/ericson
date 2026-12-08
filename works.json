@@ -191,6 +191,24 @@
       "file": "學生海報.pdf"
     },
     {
+      "title": "筆電借用管理",
+      "category": "school",
+      "url": "",
+      "cover": "assets/works/laptop-loan.webp",
+      "desc": "資訊組管理借用筆電：每台一張卡片，顏色一看就知道可借用、借用中、長期借用或報修中，記下借用人、歸還日與備註，幹事也能輕鬆上手。",
+      "tags": [
+        "設備管理",
+        "Google 試算表",
+        "行政"
+      ],
+      "date": "2026-12-08",
+      "locked": {
+        "salt": "Ug6r9xKbOiZdi2Mqb2yF/A==",
+        "iv": "Q3WAO8k/d7OtIgJ1",
+        "data": "XTHFNop0198Fg0qevqU5ryiw8YQd662tYHNrNhvXv2EZXV6In5nOAYSrL4r/Ap3MIqGMjGxpijAchA=="
+      }
+    },
+    {
       "title": "軟Q的阿光 YouTube 頻道",
       "category": "video",
       "url": "https://www.youtube.com/@ericson1617",
@@ -627,6 +645,21 @@
         "審核"
       ],
       "date": "2026-12-05"
+    },
+    {
+      "title": "筆電借用管理",
+      "category": "aicode",
+      "pack": "assets/aicode/laptop-loan.json",
+      "file": "aicode-laptop-loan.md",
+      "cover": "assets/works/aicode-laptop.webp",
+      "desc": "筆電借用管理網站：四色狀態卡片、借用人與歸還日、逾期提醒、備註與借用紀錄，組長和幹事共用。",
+      "tags": [
+        "設備管理",
+        "Google 試算表",
+        "逾期提醒"
+      ],
+      "date": "2026-12-08",
+      "likeId": "筆電借用管理-程式碼"
     },
     {
       "title": "時光代理人",
