@@ -209,6 +209,24 @@
       }
     },
     {
+      "title": "平板管理",
+      "category": "school",
+      "url": "",
+      "cover": "assets/works/tablet-loan.webp",
+      "desc": "全校平板車一目了然：依平板車分區，每台平板一張卡片，顏色看出可借用、借用中、報修中、未知或報廢，記下借用人與備註。",
+      "tags": [
+        "設備管理",
+        "平板車",
+        "Google 試算表"
+      ],
+      "date": "2026-12-08",
+      "locked": {
+        "salt": "LKQkonIEtKMWkrRpLfl9Bg==",
+        "iv": "rsSi4/D7Axv5ymnp",
+        "data": "zTNKwpSELG3ZkTDYmKGLm6bm3zJ3RAg8lkZzGpGoyJzjTdHP/7n6777nSH/HVvlZqURvG+DqGl251w=="
+      }
+    },
+    {
       "title": "軟Q的阿光 YouTube 頻道",
       "category": "video",
       "url": "https://www.youtube.com/@ericson1617",
@@ -660,6 +678,21 @@
       ],
       "date": "2026-12-08",
       "likeId": "筆電借用管理-程式碼"
+    },
+    {
+      "title": "平板管理",
+      "category": "aicode",
+      "pack": "assets/aicode/tablet-loan.json",
+      "file": "aicode-tablet-loan.md",
+      "cover": "assets/works/aicode-tablet.webp",
+      "desc": "平板車管理網站：從 Excel 匯入整份清單，依車分區的狀態卡片、借用紀錄與報廢區。",
+      "tags": [
+        "設備管理",
+        "平板車",
+        "Excel 匯入"
+      ],
+      "date": "2026-12-08",
+      "likeId": "平板管理-程式碼"
     },
     {
       "title": "時光代理人",
