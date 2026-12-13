@@ -321,6 +321,7 @@ main { padding-block: 10px 40px; }
 /* 推薦動漫：直式海報 */
 .card.poster .cover { aspect-ratio: 3 / 4; }
 .card.poster .cover img { object-position: center top; }
+.card.temp .cover img, .card.temp:hover .cover img { filter: blur(12px); transform: scale(1.12); }
 .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,10,44,0) 60%, rgba(9,10,44,.5)); }
 /* 按讚：封面右下角的半透明愛心膠囊（跟賽爾號圖庫同一套） */
 .like { position: absolute; z-index: 2; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 11px; border-radius: 999px;
@@ -778,6 +779,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
 
   function cardHTML(w, i) {
     const badges = (w.featured ? '<span class="badge">⭐ 精選</span>' : '') + (isNew(w) ? '<span class="badge new">NEW</span>' : '');
+    if (w.category === 'temp') return tempCardHTML(w, i, badges);
     if (w.video || w.image) return videoCardHTML(w, i, badges);
     if (w.pack) return packCardHTML(w, i, badges);
     const url = w.url || unlocked[w.title] || '';
@@ -796,6 +798,17 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
         <div class="foot"><span>${fmtDate(w.date)}</span>${go}</div>
       </div>
     ${linked ? '</a>' : '</div>'}`;
+  }
+
+  // 暫存檔放置區：封面打糊、只顯示標題＋上傳時間，檔案整個加密，輸入密碼後下載
+  function tempCardHTML(w, i, badges) {
+    return `<div class="card nolink locked temp" tabindex="0" role="button" aria-label="${esc(w.title)}（輸入密碼下載）" data-lock="L:${esc(w.title)}" style="--d:${(i * 0.07).toFixed(2)}s" data-title="${esc(w.title)}">
+      <div class="cover"><img src="${esc(w.cover)}" alt="" loading="lazy" width="800" height="500"></div>
+      <div class="body">
+        <h3>${esc(w.title)}${badges ? `<span class="badges">${badges}</span>` : ''}</h3>
+        <div class="foot"><span>上傳於 ${esc(w.uploaded || w.date || '')}</span><span class="go lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>輸入密碼下載</span></div>
+      </div>
+    </div>`;
   }
 
   function videoCardHTML(w, i, badges) {
@@ -950,7 +963,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     target = works.find((w) => (w.pack ? 'P:' : 'L:') + w.title === title); if (!target) return;  // 學校作品和程式碼包可以同名
     $('pw-title').textContent = target.title; $('pw-input').value = ''; $('pw-msg').textContent = ''; $('pw-msg').className = 'pw-msg';
     $('pw-icon').textContent = target.pack ? '📦' : '🔒';
-    $('pw-desc').textContent = target.pack ? '這是 AI 程式碼包，輸入密碼後可以下載 .md 檔，貼給 AI 就能做出類似的作品。' : '這是校內使用的作品，請輸入密碼解鎖。';
+    $('pw-desc').textContent = target.pack ? '這是 AI 程式碼包，輸入密碼後可以下載 .md 檔，貼給 AI 就能做出類似的作品。' : target.category === 'temp' ? '這是暫存檔，輸入密碼後可以下載。' : '這是校內使用的作品，請輸入密碼解鎖。';
     $('pw-form').hidden = false; $('pw-ok').hidden = true; $('pw-pack').hidden = true;
     $('pw').showModal();
     if (target.pack && packs[target.title]) showPack(target); else setTimeout(() => $('pw-input').focus(), 50);
@@ -998,7 +1011,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
       try {
         const lock = await (await fetch(target.lockfile, { cache: 'no-cache' })).json();
         if (fileUrl) URL.revokeObjectURL(fileUrl);
-        fileUrl = URL.createObjectURL(new Blob([await decryptRaw(lock, pw)], { type: 'application/pdf' }));
+        fileUrl = URL.createObjectURL(new Blob([await decryptRaw(lock, pw)], { type: /\.pdf$/i.test(target.file || '') ? 'application/pdf' : 'application/octet-stream' }));
       } catch (err) { $('pw-msg').textContent = '檔案載入失敗，請再試一次'; $('pw-msg').className = 'pw-msg bad'; return; }
       $('pw-go').href = fileUrl; $('pw-go').download = target.file || target.title + '.pdf'; $('pw-go').removeAttribute('target');
       $('pw-go').firstChild.textContent = '下載 '; $('pw-yay').textContent = '🎉 解鎖成功！';

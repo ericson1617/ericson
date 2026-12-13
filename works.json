@@ -41,6 +41,12 @@
       "name": "影音頻道",
       "icon": "🎬",
       "desc": "我拍的影片都在這裡。"
+    },
+    {
+      "id": "temp",
+      "name": "暫存檔放置區",
+      "icon": "🗂️",
+      "desc": "暫時放在這裡的檔案，輸入密碼才能下載。"
     }
   ],
   "works": [
@@ -899,6 +905,21 @@
       ],
       "date": "2026-12-10",
       "download": "assets/ai/game-cover-cyber.jpg"
+    },
+    {
+      "title": "115-1 代數數論期末報告",
+      "category": "temp",
+      "cover": "assets/temp/t20261213a.webp",
+      "date": "2026-12-13",
+      "uploaded": "2026-12-13 17:39",
+      "url": "",
+      "locked": {
+        "salt": "dUr2T4Ow2QI2PNOh/7GuxQ==",
+        "iv": "40BYHtYFaxoZBV+y",
+        "data": "qt1rJc3p7UURmmDUK4ZbxNdRDdGuI0oy"
+      },
+      "lockfile": "assets/temp/t20261213a.lock",
+      "file": "115-1 代數數論期末報告.pdf"
     }
   ]
 }
