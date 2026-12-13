@@ -806,7 +806,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
       <div class="cover"><img src="${esc(w.cover)}" alt="" loading="lazy" width="800" height="500"></div>
       <div class="body">
         <h3>${esc(w.title)}${badges ? `<span class="badges">${badges}</span>` : ''}</h3>
-        <div class="foot"><span>上傳於 ${esc(w.uploaded || w.date || '')}</span><span class="go lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>輸入密碼下載</span></div>
+        <div class="foot"><span>${fmtDate(w.date)}</span><span class="go lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>輸入密碼下載</span></div>
       </div>
     </div>`;
   }
