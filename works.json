@@ -103,6 +103,19 @@
       "date": "2026-10-04"
     },
     {
+      "title": "線對稱打洞模擬器・課堂版",
+      "category": "math",
+      "url": "https://ericson1617.github.io/115-1-_---/classroom.html",
+      "cover": "assets/works/fold-punch-classroom.webp",
+      "desc": "只能打 1 次洞！用顏色深淺看紙疊了幾層，打洞後先預測，再一步一步展開，看洞怎麼跨過摺痕鏡射出去；分成基礎關和挑戰卡關卡。",
+      "tags": [
+        "線對稱",
+        "摺紙打洞",
+        "逐步展開"
+      ],
+      "date": "2026-12-14"
+    },
+    {
       "title": "考試時鐘",
       "category": "school",
       "url": "",
