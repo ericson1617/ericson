@@ -50,7 +50,6 @@
 <link rel="icon" href="assets/favicon.png">
 <!-- 字型只留網站用到的字（scripts/subset-font.py 產生），3 個檔取代 Google Fonts 的兩百多個分片 -->
 <link rel="preload" href="assets/fonts/zmg-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/zmg-900.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: "Zen Maru Gothic"; font-weight: 500; font-display: swap; src: url(assets/fonts/zmg-500.woff2) format("woff2"); }
 @font-face { font-family: "Zen Maru Gothic"; font-weight: 700; font-display: swap; src: url(assets/fonts/zmg-700.woff2) format("woff2"); }
@@ -1353,7 +1352,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
 
   const cv = $('sky'), ctx = cv.getContext('2d');
   let maths = [], W = 0, H = 0, theme = '', S = null, stars = [], meteors = [], nextMeteor = 0, drops = [], sparks = [];
-  let bgLayer = null, cloudLayer = null, cityLayer = null, tileW = 0, cloudOff = 0, cloudV = 0;
+  let cvR = 1, bgLayer = null, cloudLayer = null, cityLayer = null, tileW = 0, cloudOff = 0, cloudV = 0;
   const rnd = (a, b) => a + Math.random() * (b - a);
   // 固定種子的亂數：城市和大樹每個時段、每次打開都長一樣（同一個地方，只是天色不同）
   function seeded(seed) {
@@ -1426,7 +1425,10 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     const sc = Math.min(1.25, Math.max(.6, W / 1200));
     tileW = Math.round(W * 1.6);
     const [c, gMain] = layer(tileW, H); let g = gMain; // 雲很柔，1 倍解析度就夠，也比較省電
-    const tiled = (fn) => { for (const dx of [-tileW, 0, tileW]) { g.save(); g.translate(dx, 0); fn(); g.restore(); } };
+    const tiled = (fn) => { // 左中右各畫一份；三份要用同一串亂數，頭尾才接得起來（不然接縫處雲會斷掉）
+      const seed = (Math.random() * 2 ** 31) | 0, orig = Math.random;
+      try { for (const dx of [-tileW, 0, tileW]) { Math.random = seeded(seed); g.save(); g.translate(dx, 0); fn(); g.restore(); } } finally { Math.random = orig; }
+    };
     const area = tileW * H / (1900 * 900);
     const streak = (cx, cy, L, ang, bend, base, warm, aMul, thickMul) => { // 一條細絲雲
       const n = Math.round(L / 5), lumps = Array.from({ length: 3 }, () => [rnd(-.4, .4), rnd(.6, 1.4)]);
@@ -1496,7 +1498,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
           puff(g, cx, cy + h * .05, w * .5, h * .08, 0, .25, '196,212,230'); // 平平的雲底
         });
       }
-      g = g0; g.filter = 'blur(1.6px)'; g.drawImage(tc, 0, 0); g.filter = 'none';
+      g = g0; g.filter = 'blur(1.6px)'; for (const dx of [-tileW, 0, tileW]) g.drawImage(tc, dx, 0, tileW, H); g.filter = 'none'; // 左右也畫一份再柔化，頭尾接縫才不會變淡
       tiled(() => { for (let i = 0; i < 14; i++) { const y = H * rnd(.7, .85); puff(g, rnd(0, tileW), y, rnd(40, 120) * sc, rnd(4, 9) * sc, 0, rnd(.25, .45), '245,250,255'); } }); // 遠處低低的碎雲
     } else if (S.clouds === 'overcast') { // 雨天：整片灰色雲層蓋住天空上半部，越往下越淡
       cloudV = .12;
@@ -1517,7 +1519,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   // ---- 城市剪影：遠近兩排大樓、窗戶燈、球場燈塔、左邊一棵大樹 ----
   function buildCity() {
     cityLayer = null; if (!S.city) return;
-    const C = S.city, r = Math.min(devicePixelRatio || 1, 2), sc = Math.min(1.25, Math.max(.6, W / 1200));
+    const C = S.city, r = Math.min(devicePixelRatio || 1, 1.5), sc = Math.min(1.25, Math.max(.6, W / 1200));
     const [c, g] = layer(W, H, r), R = seeded(20261203), rr = (a, b) => a + R() * (b - a);
     const base = H, maxH = Math.min(130, H * .14) * Math.max(.7, sc);
     // 遠處一排：比較高、顏色比較淡（空氣遠近感）
@@ -1717,7 +1719,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     setup(); if (reduce) paint(0);
   }
   function resize() {
-    const r = Math.min(devicePixelRatio || 1, 2);
+    const r = cvR = Math.min(devicePixelRatio || 1, 1.5); // 背景很柔，1.5 倍就夠清楚，手機上省很多運算
     // 手機捲動時網址列伸縮會觸發 resize：寬度和畫布高度都沒變就不重畫，背景才不會亂跳
     const w = innerWidth, h = Math.round(cv.getBoundingClientRect().height) || innerHeight;
     if (w === W && h === H && cv.width === Math.round(w * r)) return;
@@ -1756,7 +1758,8 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     if (S.egg) eggBack(t);
     if (cloudLayer) {
       if (!reduce) cloudOff = (cloudOff + cloudV) % tileW;
-      ctx.drawImage(cloudLayer, -cloudOff, 0, tileW, H); ctx.drawImage(cloudLayer, tileW - cloudOff, 0, tileW, H);
+      const o = Math.round(cloudOff * cvR) / cvR; // 對齊實際像素，兩張雲的接縫才不會出現一條細線
+      ctx.drawImage(cloudLayer, -o, 0, tileW, H); ctx.drawImage(cloudLayer, tileW - o, 0, tileW, H);
     }
     const mc = MATH_COLOR[theme];
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
