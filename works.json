@@ -87,10 +87,10 @@
         "四步驟演示",
         "可列印"
       ],
-      "date": "2026-10-18"
+      "date": "2026-10-04"
     },
     {
-      "title": "線對稱打洞模擬器・進階版",
+      "title": "線對稱打洞模擬器・解答版",
       "category": "math",
       "url": "https://ericson1617.github.io/115-1-_---/advanced2.html",
       "cover": "assets/works/fold-punch.webp",
@@ -100,7 +100,8 @@
         "摺紙",
         "關卡挑戰"
       ],
-      "date": "2026-10-04"
+      "date": "2026-10-18",
+      "likeId": "線對稱打洞模擬器・進階版"
     },
     {
       "title": "線對稱打洞模擬器・課堂版",
