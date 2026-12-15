@@ -944,6 +944,36 @@
       },
       "lockfile": "assets/temp/t20261214a.lock",
       "file": "九年級第二次段考_數學解析.pptx"
+    },
+    {
+      "title": "3-1 幾何證明 學生講義",
+      "category": "temp",
+      "cover": "assets/temp/t20261215a.webp",
+      "date": "2026-12-15",
+      "uploaded": "2026-12-15 12:52",
+      "url": "",
+      "locked": {
+        "salt": "P+y2IwxIWrR01/luPBRrcg==",
+        "iv": "3hRO/j/cJcNYSByN",
+        "data": "cCnJTq2qzy6N+/ir+g7BTi3RsBFQjt5l"
+      },
+      "lockfile": "assets/temp/t20261215a.lock",
+      "file": "3-1幾何證明_學生講義_V2.pdf"
+    },
+    {
+      "title": "3-1 幾何證明 上課簡報",
+      "category": "temp",
+      "cover": "assets/temp/t20261215b.webp",
+      "date": "2026-12-15",
+      "uploaded": "2026-12-15 12:52",
+      "url": "",
+      "locked": {
+        "salt": "OXB5Wkp3ugDSODCDLPuh5w==",
+        "iv": "vgZACh/+Dqiq5GP4",
+        "data": "I/2zh86OmhUbi4DvOpCm6rZlNtFPsHxt"
+      },
+      "lockfile": "assets/temp/t20261215b.lock",
+      "file": "3-1幾何證明_上課簡報_V3.pptx"
     }
   ]
 }
