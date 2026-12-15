@@ -1758,7 +1758,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     if (S.egg) eggBack(t);
     if (cloudLayer) {
       if (!reduce) cloudOff = (cloudOff + cloudV) % tileW;
-      const o = Math.round(cloudOff * cvR) / cvR; // 對齊實際像素，兩張雲的接縫才不會出現一條細線
+      const o = cloudOff; // 不要對齊像素，否則每幾格才跳一下，雲會一頓一頓的
       ctx.drawImage(cloudLayer, -o, 0, tileW, H); ctx.drawImage(cloudLayer, tileW - o, 0, tileW, H);
     }
     const mc = MATH_COLOR[theme];
