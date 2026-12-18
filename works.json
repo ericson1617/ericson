@@ -987,6 +987,21 @@
       },
       "lockfile": "assets/temp/t20261215b.lock",
       "file": "3-1幾何證明_上課簡報_V3.pptx"
+    },
+    {
+      "title": "第二次模考複習 上課簡報",
+      "category": "temp",
+      "cover": "assets/temp/t20261218a.webp",
+      "date": "2026-12-18",
+      "uploaded": "2026-12-18 10:14",
+      "url": "",
+      "locked": {
+        "salt": "rju8TLmHxjxyssCBOS9HeA==",
+        "iv": "0kcw1MrCciAxJAaM",
+        "data": "cAFOJek9a9hXnQV0pwwJSw29qTaym4eb"
+      },
+      "lockfile": "assets/temp/t20261218a.lock",
+      "file": "第二次模考複習_上課簡報.pptx"
     }
   ]
 }
