@@ -914,6 +914,48 @@
       "download": "assets/ai/game-cover-cyber.jpg"
     },
     {
+      "title": "明信片3・黃昏山丘",
+      "category": "ai",
+      "image": "assets/ai/postcard-3.webp",
+      "file": "postcard-3",
+      "cover": "assets/works/ai-postcard-3.webp",
+      "desc": "阿光雙手插口袋站在小星球山丘上，粉紫色的晚霞和亮燈的小房子，配上手寫簽名。",
+      "tags": [
+        "AI 繪圖",
+        "明信片"
+      ],
+      "date": "2026-12-18",
+      "download": "assets/ai/postcard-3.jpg"
+    },
+    {
+      "title": "明信片2・屋頂極光",
+      "category": "ai",
+      "image": "assets/ai/postcard-2.webp",
+      "file": "postcard-2",
+      "cover": "assets/works/ai-postcard-2.webp",
+      "desc": "阿光坐在積雪的屋簷邊看極光和滿天星星，左下角是手寫的「軟Q的阿光」。",
+      "tags": [
+        "AI 繪圖",
+        "明信片"
+      ],
+      "date": "2026-12-18",
+      "download": "assets/ai/postcard-2.jpg"
+    },
+    {
+      "title": "明信片1・島嶼夜空",
+      "category": "ai",
+      "image": "assets/ai/postcard-1.webp",
+      "file": "postcard-1",
+      "cover": "assets/works/ai-postcard-1.webp",
+      "desc": "綠髮的阿光抱著遊戲手把坐在漂浮小島上，頭頂趴著小白貓，提燈、大樹和劃過夜空的金色流星。",
+      "tags": [
+        "AI 繪圖",
+        "明信片"
+      ],
+      "date": "2026-12-18",
+      "download": "assets/ai/postcard-1.jpg"
+    },
+    {
       "title": "115-1 代數數論期末報告",
       "category": "temp",
       "cover": "assets/temp/t20261213a.webp",
