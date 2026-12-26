@@ -1976,7 +1976,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
     const SAVE = 'ericson-wall'; let old = null;
     try { old = localStorage.getItem(SAVE); if (old) show(JSON.parse(old)); } catch (e) { old = null; }
     fetch(API).then((r) => r.json()).then((d) => {
-      const list = (d.notes || []).slice(0, 24).map(({ text, name, color }) => ({ text, name, color })), str = JSON.stringify(list);
+      const list = (d.notes || []).filter((n) => !/^\u2605/.test(n.name)).slice(0, 24).map(({ text, name, color }) => ({ text, name, color })), str = JSON.stringify(list);
       if (str !== old) show(list); try { localStorage.setItem(SAVE, str); } catch (e) { /* ignore */ }
     }).catch(() => { if (!old) board.innerHTML = '<p class="wall-empty">便利貼暫時讀不到，晚點再來看看吧！</p>'; });
     // 點便利貼：從原本的位置彈到畫面中間放大，點外面、按 ✕ 或 Esc 收回
