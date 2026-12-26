@@ -30,9 +30,8 @@ window.wishes = ({ now, calm, say, cue, sfx, look, glow, view }) => {
     }
   }
   function place() { // 紙飛機停在哪裡；手機過完年之後，左邊要讓給桌布
-    const { W, H, me, wide, ridge, drop } = view(), party = phase === 'after', x = W * (wide ? .6 : party ? .475 : W < 360 ? .36 : .31), s = clamp(me.h * .23, 34, 66), a = Math.atan2(drop, W), y = ridge(x); home = { x, s, a, y: y - s * .26 };
-    for (const [k, v] of [['cx', x], ['cy', y + s * .16], ['rx', s], ['ry', s * .16]]) shade.setAttribute(k, v); tag.style.left = x + 'px'; tag.style.top = Math.min(y + s * .3 + 8, wide ? H : H - 88) + 'px';
-    tag.textContent = party ? (wide ? '寫下 2027 的心願' : '寫心願') : W < 360 ? '寫一句話' : mine.length ? '再寫一句給 2027' : '寫一句話給 2027 的自己';
+    const { W, me, wide, ridge, drop } = view(), party = phase === 'after', x = W * (wide ? .6 : party ? .475 : W < 360 ? .36 : .31), s = clamp(me.h * .23, 34, 66), a = Math.atan2(drop, W), y = ridge(x); home = { x, s, a, y: y - s * .26 };
+    for (const [k, v] of [['cx', x], ['cy', y + s * .16], ['rx', s], ['ry', s * .16]]) shade.setAttribute(k, v); Object.assign(tag.style, { left: x + 'px', top: home.y + 'px', width: Math.max(80, s * 2.3) + 'px', height: Math.max(56, s * 1.3) + 'px' }); // 按鈕是透明的，蓋在飛機上
   }
   const show = (on) => { svg.style.display = on ? '' : 'none'; };
 
@@ -83,7 +82,8 @@ window.wishes = ({ now, calm, say, cue, sfx, look, glow, view }) => {
   let typing = false; dlg.addEventListener('pointerdown', () => { typing = words.value.trim() && /words|by/.test(document.activeElement.id); });
   dlg.addEventListener('cancel', (e) => { e.preventDefault(); cancel(); }); dlg.addEventListener('click', (e) => { if (e.target === dlg && !typing) cancel(); }); // 正在打字時點旁邊，只收起鍵盤
   dlg.addEventListener('close', () => { if (state === 'open') { document.body.append(svg); park(); } }); // 連按兩次 Esc 時，瀏覽器會直接關掉
-  tag.addEventListener('click', unfold);
+  const wiggle = () => { if (state === 'rest' && !act && !calm) run(1000, (t) => { if (state === 'rest') draw({ ...rest(), y: home.y - Math.sin(t * Math.PI) * 7, roll: Math.sin(t * Math.PI * 4) * .24 * (1 - t) }); }); };
+  tag.addEventListener('click', unfold); tag.addEventListener('pointerenter', wiggle);
 
   // ===== 大家的心願 =====
   const KEY = 'ericson-letter-2027', SEEN = 'ny-wishes', API = 'https://script.google.com/macros/s/AKfycbzOkW12ryqnpHG2gI_V-5-YPxMP-dmNlcFGCksM22jAZ3ZH4ZpR8rDI5K5BeckQTbsa/exec', read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 存不了就算了 */ } };
@@ -122,7 +122,7 @@ window.wishes = ({ now, calm, say, cue, sfx, look, glow, view }) => {
     tick(T, now) {
       const was = phase; phase = now; if (was !== now) { if (now === 'last' || now === 'show') { leave(); if (card.open) card.close(); } if (now === 'after' || was === 'after' || now === 'last' && !was) { place(); if (ready) { seat(); fill(true); } } }
       const here = now === 'wait' && T < -64 || now === 'after'; if (here && state === 'away' && performance.now() > Math.max(again, 1500)) arrive();
-      if (state === 'rest' && !act && Math.floor(T) % 8 === 0 && !calm) run(1000, (t) => { if (state === 'rest') draw({ ...rest(), y: home.y - Math.sin(t * Math.PI) * 5, roll: Math.sin(t * Math.PI * 4) * .2 * (1 - t) }); }); // 偶爾動一下，提醒大家可以點
+      if (Math.floor(T) % 6 === 0) wiggle(); // 偶爾動一下，提醒大家可以點
     },
     frame(t, g) {
       if (act) { const a = act, u = clamp((t - a.t0) / a.ms); a.fn(u); if (u >= 1 && act === a) { act = null; a.ok(); } }

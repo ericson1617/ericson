@@ -61,7 +61,7 @@ main > * { position: fixed; z-index: 2; }
 .pill { padding: 10px 22px; border-radius: 99px; border: 1.5px solid var(--line); background: rgba(20, 22, 80, .62); text-decoration: none; }
 .pill.main { background: var(--gold); border-color: var(--gold); color: #33260A; font-weight: 900; }
 @media (hover: hover) { .pill:hover, .tools button:hover { border-color: var(--gold); } .pill.main:hover { filter: brightness(1.08); } }
-#mail { z-index: 3; } #letter, #mail { left: 50%; transform: translateX(-50%); white-space: nowrap; } #letter { padding: 6px 16px; font-size: 15px; background: rgba(16, 12, 74, .82); } #letter::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 120px; height: 72px; transform: translateX(-50%); } /* 飛機也點得到 */
+#mail { z-index: 3; } #letter, #mail { left: 50%; transform: translateX(-50%); white-space: nowrap; } #letter { transform: translate(-50%, -50%); border-radius: 40px; } /* 透明的，蓋在紙飛機上 */
 #after { left: 50%; transform: translateX(-50%); width: min(92vw, 640px); text-align: center; text-shadow: 0 2px 14px #070A2E; }
 #after h2 { font-size: clamp(22px, 2.7vw, 38px); font-weight: 900; } #after p { font-size: clamp(16px, 1.6vw, 21px); color: var(--soft); margin: 4px 0 18px; }
 #after div { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; text-shadow: none; }
@@ -140,7 +140,7 @@ body[data-phase="last"] #say { display: none; }
   <button id="gift" type="button" hidden><i></i><i></i><img id="gift-img" alt=""><b>跨年限定桌布</b>點開就能下載</button>
   <button id="mail" class="pill" type="button" hidden></button>
   <canvas id="guy" aria-hidden="true"></canvas>
-  <button id="letter" class="pill" type="button" hidden>寫一句話給 2027 的自己</button>
+  <button id="letter" type="button" aria-label="點紙飛機，寫一句話給 2027 的自己" hidden></button>
   <button id="me" type="button" aria-label="跟阿光說說話"><img alt="阿光" src="../assets/2027/sit.webp"></button>
   <p id="say" role="status"></p>
 </main>
@@ -153,7 +153,7 @@ body[data-phase="last"] #say { display: none; }
 <dialog id="dlg-open" aria-labelledby="do-t"><form method="dialog"><h2 id="do-t"></h2><div id="letter-text"></div><div class="row"><button class="pill main">好，我收到了 ❤️</button></div></form></dialog>
 <dialog id="dlg-wall" aria-labelledby="dw-t"><form method="dialog"><h2 id="dw-t">跨年限定桌布，送給陪俺倒數的你</h2><img id="wall-img" alt="阿光的 2027 跨年限定桌布"><div class="row"><a id="dl-pc" class="pill main" download>下載電腦版</a><a id="dl-phone" class="pill main" download>下載手機版</a><button class="pill" style="order: 2">關閉</button></div></form></dialog>
 <script src="aguang.js?v=3"></script>
-<script src="wish.js?v=2"></script>
+<script src="wish.js?v=3"></script>
 <script src="show.js?v=6"></script>
 </body>
 </html>
