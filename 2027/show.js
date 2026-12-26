@@ -17,8 +17,8 @@
   const TALK = {
     far: ['俺先來佔位子，你慢慢來，不急～', '這一年辛苦了，先坐下來休息一下吧。', '你一來，天上就多了一顆光。', '午夜過後，俺有一張限定桌布要送你。', '一個人跨年也沒關係，俺在這裡陪你。', '寫一句話給 2027 的自己吧，俺幫你保管。'],
     eve: ['今天是 2026 的最後一天，謝謝你來陪俺。', '晚餐吃了沒？跨年也要好好吃飯喔 XD', '有想見的人，記得傳個訊息給他。', '一個人跨年也沒關係，俺在這裡陪你。', '午夜過後，俺有一張限定桌布要送你。'],
-    hour: ['倒杯熱的，找個舒服的位子坐好吧～', '等一下有 5 分鐘的煙火，俺準備很久了！', '想聽煙火的聲音，先按右上角的喇叭。'],
-    soon: ['快到了快到了，俺好緊張 🥹', '可以叫家人一起來看喔！', '想聽煙火的聲音，先按右上角的喇叭。'],
+    hour: ['倒杯熱的，找個舒服的位子坐好吧～', '等一下有 5 分鐘的煙火，俺準備很久了！', '想聽音樂和煙火聲，按右上角的「開音樂」。'],
+    soon: ['快到了快到了，俺好緊張 🥹', '可以叫家人一起來看喔！', '想聽音樂和煙火聲，按右上角的「開音樂」。'],
     late: ['這麼晚還沒睡呀？早點休息，明天俺還在。'],
   };
   const HUGS = { 60: '深呼吸，這一年辛苦了。', 50: '謝謝 2026 年的自己，願意嘗試那麼多事。', 40: '沒做完的事，也沒關係。', 30: '所以，別怕。', 20: '準備好了嗎？一起數！' };
@@ -168,27 +168,27 @@
   const GOLD = '255,206,104', PINK = '255,126,168', CYAN = '116,224,255', GREEN = '146,240,172', VIOLET = '192,154,255', WHITE = '255,243,220', RED = '255,108,100', ORANGE = '255,160,80', MIX = [GOLD, PINK, CYAN, GREEN, VIOLET, RED, ORANGE];
   const show = []; {
     const r = seeded(20270101), rr = (a, b) => a + r() * (b - a), one = (a) => a[Math.floor(r() * a.length)];
+    const on = (t, g = .3125) => Math.round(t / g) * g; // 對準音樂的拍子：每分鐘 96 拍，一拍 .625 秒
     const add = (t, o = {}) => show.push({ t, x: rr(.1, .9), y: rr(.13, .4), size: rr(.8, 1.12), col: one(MIX), kind: 'ball', rise: rr(.95, 1.35), sway: rr(-.04, .04), id: show.length + 1, ...o });
-    const row = (t, n, o = {}) => { for (let i = 0; i < n; i++) add(t + i * .06, { x: n === 1 ? .5 : .13 + .74 * i / (n - 1), y: .17 + .13 * ((i * 2 + n) % 3) / 2, size: Math.min(1.3, 2 / Math.sqrt(n + 1)), rise: 1.2, ...o }); };
-    const fill = (a, b, gap) => { for (let t = a; t < b; t += rr(gap * .7, gap * 1.3)) add(t, { size: rr(.42, .66), y: rr(.26, .5), x: r() < .5 ? rr(.05, .3) : rr(.7, .95) }); };
-    const big = (t, o) => add(t, { x: .5, y: .34, sway: 0, rise: 1.3, ...o }), pair = (t, o) => [.25, .75].forEach((x, i) => big(t + i * .35, { x, y: .3, size: .95, ...o, col: (o.cols || MIX)[i] }));
+    const row = (t, n, o = {}) => { for (let i = 0; i < n; i++) add(on(t, .625) + i * .06, { x: n === 1 ? .5 : .13 + .74 * i / (n - 1), y: .17 + .13 * ((i * 2 + n) % 3) / 2, size: Math.min(1.3, 2 / Math.sqrt(n + 1)), rise: 1.2, ...o }); };
+    const big = (t, o) => add(on(t), { x: .5, y: .34, sway: 0, rise: 1.3, ...o }), pair = (t, o) => [.25, .75].forEach((x, i) => big(t + i * .3125, { x, y: .3, size: .95, ...o, col: (o.cols || MIX)[i] }));
     const me = (t, x, y, size) => FACE.forEach(([col, , , dot], k) => big(t, { kind: 'face', k, dot, x, y, size, col, sway: k ? 0 : .02, quiet: k > 0 }));
     for (let t = 1; t < 296; t += rr(.5, 1.1)) add(t, { size: rr(.26, .44), x: rr(.04, .96), y: rr(.42, .56), far: true, rise: .8 }); // 遠方的小煙火，天空才不會空掉
     // 開場
-    big(0, { kind: 'year', y: .3, size: 1.05, col: GOLD }); for (let i = 0; i < 8; i++) add(.25 + i * .09, { x: i < 4 ? .06 + .1 * i : .64 + .1 * (i - 4), y: .2 + .06 * (i % 3), size: .95, rise: 1.3 });
-    for (let t = 1.9; t < 19; t += rr(.24, .46)) add(t, { kind: one(['ball', 'ball', 'ball', 'ring', 'willow']) });
+    big(0, { kind: 'year', y: .3, size: 1.05, col: GOLD }); for (let i = 0; i < 8; i++) add(.3125 + i * .15625, { x: i < 4 ? .06 + .1 * i : .64 + .1 * (i - 4), y: .2 + .06 * (i % 3), size: .95, rise: 1.3 });
+    for (let t = 1.9; t < 19; t += rr(.24, .46)) add(on(t), { kind: one(['ball', 'ball', 'ball', 'ring', 'willow']) });
     [2, 3, 5, 7, 11].forEach((n, i) => { row(21.6 + i * 3.1, n, { col: MIX[i] }); row(37.8 + i * 2.4, n, { col: MIX[(i + 3) % 7], kind: 'ring' }); });
     [1, 1, 2, 3, 5, 8].forEach((n, i) => { row(51.5 + i * 2.5, n, { col: MIX[(i + 2) % 7], kind: i % 2 ? 'ring' : 'ball' }); row(67.5 + i * 2, n, { col: MIX[(i + 4) % 7] }); });
     me(81.8, .5, .33, 1.5); me(88, .24, .3, 1.05); me(88.5, .76, .3, 1.05); me(94.4, .5, .33, 1.35); [.18, .5, .82].forEach((x, i) => me(100 + i * .5, x, .3, .85)); me(105.6, .5, .34, 1.6);
-    big(111.8, { kind: 'star', size: 1.6, col: GOLD }); pair(116, { kind: 'star', size: 1.15, cols: [CYAN, PINK] }); for (let i = 0; i < 7; i++) add(120.4 + i * .28, { kind: 'star', x: .11 + .13 * i, y: .22 + .12 * (i % 2), size: .62, col: MIX[i], sway: 0 });
-    big(125.6, { kind: 'star', size: 1.8, col: WHITE }); big(125.7, { kind: 'star', size: 1, col: GOLD }); pair(130.4, { kind: 'star', size: 1.2, cols: [GREEN, VIOLET] }); for (let i = 0; i < 9; i++) add(134.2 + i * .2, { kind: 'star', x: rr(.08, .92), y: rr(.14, .46), size: rr(.4, .8), col: i % 2 ? WHITE : GOLD, sway: 0 });
+    big(111.8, { kind: 'star', size: 1.6, col: GOLD }); pair(116, { kind: 'star', size: 1.15, cols: [CYAN, PINK] }); for (let i = 0; i < 7; i++) add(120.3125 + i * .3125, { kind: 'star', x: .11 + .13 * i, y: .22 + .12 * (i % 2), size: .62, col: MIX[i], sway: 0 });
+    big(125.6, { kind: 'star', size: 1.8, col: WHITE }); big(125.7, { kind: 'star', size: 1, col: GOLD }); pair(130.4, { kind: 'star', size: 1.2, cols: [GREEN, VIOLET] }); for (let i = 0; i < 9; i++) add(134.375 + i * .15625, { kind: 'star', x: rr(.08, .92), y: rr(.14, .46), size: rr(.4, .8), col: i % 2 ? WHITE : GOLD, sway: 0 });
     big(141.8, { kind: 'heart', size: 1.35, col: RED }); pair(146.4, { kind: 'heart', cols: [PINK, PINK] }); [[151, .18, .7, VIOLET], [151.3, .5, .8, RED], [151.6, .82, .7, VIOLET]].forEach(([t, x, size, col]) => big(t, { kind: 'heart', x, size, col })); big(156, { kind: 'heart', size: 1.5, col: PINK }); big(156.1, { kind: 'heart', size: .9, col: WHITE }); pair(161, { kind: 'heart', cols: [RED, RED] }); big(166, { kind: 'heart', size: 1.6, col: PINK });
     [[171.8, .5, 3, PINK], [176.2, .27, 5, GOLD], [176.6, .73, 5, GOLD], [181, .5, 2, CYAN], [185.2, .22, 7, VIOLET], [185.6, .78, 3, GREEN], [190, .5, 5, RED], [194.4, .3, 4, ORANGE], [194.8, .7, 4, PINK]].forEach(([t, x, k, col]) => big(t, { kind: 'rose', k, x, size: x === .5 ? 1.5 : 1.1, col }));
     [3, 4, 5, 6, 8].forEach((k, i) => { big(201.8 + i * 2.6, { kind: 'poly', k, size: 1.3, col: MIX[i] }); big(218 + i * .3, { kind: 'poly', k, x: .14 + .18 * i, y: .3, size: .8, col: MIX[i] }); }); big(215, { kind: 'ring', size: 1.6, col: WHITE }); big(224.5, { kind: 'ring', size: 1.6, col: GOLD }); big(224.6, { kind: 'ring', size: 1.55, col: PINK });
     [[231.8, .5, 1.45], [236.6, .24, 1], [237.1, .76, 1], [242, .5, 1.25], [247.6, .5, 1.75]].forEach(([t, x, size]) => big(t, { kind: 'sun', x, size, col: x === .5 ? GOLD : ORANGE }));
-    [[255.8, .5, 1.6], [258, .24, 1.3], [259.4, .78, 1.35], [262, .42, 1.5], [264.2, .66, 1.45], [266.4, .16, 1.3], [268, .86, 1.3], [270.4, .5, 1.75], [272.6, .3, 1.3], [273, .72, 1.3]].forEach(([t, x, size]) => add(t, { kind: 'willow', x, y: rr(.16, .26), size, col: GOLD }));
-    for (let t = 275.6; t < 295.5; t += Math.max(.13, .4 - (t - 275) * .014) * rr(.7, 1.3)) add(t, { kind: one(['ball', 'ball', 'ball', 'ring', 'willow', 'star']), size: rr(.8, 1.35) });
-    row(296.4, 9, { kind: 'willow', col: GOLD, size: 1.25 }); big(297, { kind: 'year', y: .29, size: 1.15, col: WHITE });
+    [[255.8, .5, 1.6], [258, .24, 1.3], [259.4, .78, 1.35], [262, .42, 1.5], [264.2, .66, 1.45], [266.4, .16, 1.3], [268, .86, 1.3], [270.4, .5, 1.75], [272.6, .3, 1.3], [273, .72, 1.3]].forEach(([t, x, size]) => add(on(t), { kind: 'willow', x, y: rr(.16, .26), size, col: GOLD }));
+    for (let t = 275.6; t < 295.5; t += Math.max(.13, .4 - (t - 275) * .014) * rr(.7, 1.3)) add(on(t, .15625), { kind: one(['ball', 'ball', 'ball', 'ring', 'willow', 'star']), size: rr(.8, 1.35) });
+    row(296.4, 9, { kind: 'willow', col: GOLD, size: 1.25 }); big(297.5, { kind: 'year', y: .29, size: 1.15, col: WHITE });
   }
   function dirs(s) { // 每一顆火花的方向；圖案就是線上的點
     const r = seeded(s.id * 7919), out = [], push = (x, y) => out.push(x, y), curve = (n, f) => even(Array.from({ length: 720 }, (_, i) => f(i / 720 * TAU)), n).forEach(([x, y]) => push(x, y));
@@ -229,11 +229,12 @@
     for (let i = 0; i < 10; i++) { const v = t / 700 + i * .37, u = v % 1, a = (Math.floor(v) * 7 + i * 13) % 20 / 20 * TAU, d = 70 * k * u; g.globalAlpha = 1 - u; dot(glow(GOLD), x + Math.cos(a) * d, y + Math.sin(a) * d * .7 + 95 * k * u * u, (9 - 4 * u) * k); } // 掉下來的小火星
   }
 
-  // ===== 聲音：用程式合成，預設關 =====
-  let ac, bus, noise, loud = false;
+  // ===== 聲音：預設關。煙火聲用程式合成；音樂是兩首原創曲子，用 Python 編曲，樂器音色是 FluidR3 GM（MIT 授權）=====
+  let ac, out, bus, vol, noise, loud = false;
   function wake() {
     ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); if (bus) return;
-    bus = ac.createDynamicsCompressor(); const v = ac.createGain(); v.gain.value = .85; bus.connect(v); v.connect(ac.destination);
+    out = ac.createDynamicsCompressor(); for (const [k, v] of [['threshold', -4], ['knee', 4], ['ratio', 16], ['attack', .002], ['release', .12]]) out[k].value = v; out.connect(ac.destination); // 最後一關：音樂加煙火也不會爆音
+    bus = ac.createDynamicsCompressor(); vol = ac.createGain(); vol.gain.value = .85; bus.connect(vol); vol.connect(out);
     noise = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   }
   const env = (at0, dur, vol) => { const v = ac.createGain(); v.gain.setValueAtTime(.0001, at0); v.gain.exponentialRampToValueAtTime(vol, at0 + .01); v.gain.exponentialRampToValueAtTime(.0001, at0 + dur); v.connect(bus); return v; };
@@ -241,9 +242,33 @@
   function note(at0, dur, hz, to, vol, type = 'sine') { const o = ac.createOscillator(); o.type = type; o.frequency.setValueAtTime(hz, at0); o.frequency.exponentialRampToValueAtTime(to, at0 + dur); o.connect(env(at0, dur, vol)); o.start(at0); o.stop(at0 + dur); }
   let lastBoom = 0;
   function boom(s) {
-    if (s.quiet || s.far && s.id % 3) return; const t = ac.currentTime + .1 + Math.random() * .12; if (t - lastBoom < .07) return; lastBoom = t; const v = clamp(s.size * .5, .12, .8);
+    if (s.quiet || s.far && s.id % 3) return; const t = ac.currentTime + .02 + Math.random() * (band() ? .03 : .15); if (t - lastBoom < .07) return; lastBoom = t; const v = clamp(s.size * .5, .12, .8);
     puff(t, .9 + s.size * .5, 1500, 90, v); note(t, .5, 105, 36, v); if (s.kind === 'willow' || s.id % 3 === 0) for (let i = 0; i < 9; i++) puff(t + .5 + Math.random() * 1.1, .04, 5200, 3800, .1, 'highpass');
   }
+
+  // 音樂：wait 等待時循環，每一聲滴答對準一秒；show 的第 64 秒就是歸零（從 -64 秒開始放，最前面 4 秒幾乎沒聲音，用來對時間）
+  const SONG = { wait: 144, show: 373 }, HUSH = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==', deck = {};
+  const band = () => loud && deck.show && deck.show.live && !deck.show.a.paused && deck.show.a.readyState > 2; // 最後一分鐘的曲子有沒有真的在放
+  function unlock() { // 手機規定要在按下去的那一刻先播過，之後才能自己換歌；所以先放一小段無聲的，用不到的那首就先不下載
+    for (const k in SONG) { if (!deck[k]) { const a = new Audio(HUSH), v = ac.createGain(); v.gain.value = 0; a.addEventListener('playing', () => setTimeout(music, 150)); ac.createMediaElementSource(a).connect(v); v.connect(out); deck[k] = { a, v, live: false, off: 0, jump: 0, lead: 0 }; } const d = deck[k]; if (!d.live) d.a.play().then(() => { if (!d.live) d.a.pause(); }).catch(() => {}); }
+    music();
+  }
+  function music() { // 每半秒看一次：該放哪一首、有沒有跟時間對齊
+    if (!deck.show) return; const T = since(), t = ac.currentTime; if (loud && ac.state !== 'running') ac.resume(); vol.gain.setTargetAtTime(band() ? .5 : .85, t, .3);
+    for (const k in deck) {
+      const d = deck[k], { a, v } = d, len = SONG[k], wait = k === 'wait', on = loud && (wait ? T < -60 || T >= 308 : T >= -64 && T < 308);
+      if (loud && !d.live && (on || !wait && T > -150 && T < 0)) { d.live = true; a.src = `../assets/2027/bgm-${k}.m4a`; a.loop = wait; a.preload = 'auto'; a.load(); }
+      if (on && a.paused) d.jump = 1; // 剛開始放：先對好時間，再慢慢變大聲
+      if (wait && T > -61.2 && T < -60) v.gain.setTargetAtTime(0, t + Math.max(0, -60.08 - T), .03); else v.gain.setTargetAtTime(on && !d.jump ? .85 : 0, t, on ? .25 : .12);
+      if (!on) { if (++d.off > 2 && d.live && !a.paused) a.pause(); continue; } d.off = 0;
+      const at = wait ? ((T < 0 ? T + 60 : T - 308) % len + len) % len : T + 64; if (!wait && at > len - 1) continue;
+      if (a.paused) { a.currentTime = at + d.lead; a.play().catch(() => {}); continue; }
+      if (a.seeking || a.readyState < 3) continue; let gap = a.currentTime - at; if (wait) gap = ((gap + len / 2) % len + len) % len - len / 2;
+      if (d.jump > 1 && Math.abs(gap) < .8) d.lead = clamp(d.lead - gap, 0, .8); // 跳過去要花一點時間，下次就多跳一點
+      if (Math.abs(gap) > (d.jump && d.jump < 5 ? .08 : .3)) { a.playbackRate = 1; a.currentTime = at + d.lead; d.jump++; } else { d.jump = 0; a.playbackRate = Math.abs(gap) > .03 ? 1 - clamp(gap * .3, -.02, .02) : 1; } // 差一點點就用快慢慢慢追
+    }
+  }
+  setInterval(music, 500);
 
   // ===== 每一秒：換階段、換字、換動作 =====
   const seen = {}, put = (id, html) => { if (seen[id] === html) return; seen[id] = html; const e = $(id); e.innerHTML = html; e.classList.remove('fade'); void e.offsetWidth; e.classList.add('fade'); };
@@ -267,13 +292,13 @@
       $('letter').textContent = letter.get() ? '✉️ 俺收好了，午夜還給你' : '✉️ 寫一句話給 2027 的自己';
     } else if (phase === 'last') {
       plan = 'tense'; for (const d of ['dlg-letter', 'dlg-open', 'dlg-wall']) if ($(d).open) $(d).close();
-      if (n > 10) put('hug', HUGS[Math.ceil(n / 10) * 10]); else { put('formula', LAST[n]); if (loud) note(ac.currentTime, .16, 880, 860, .3, 'triangle'); }
+      if (n > 10) put('hug', HUGS[Math.ceil(n / 10) * 10]); else { put('formula', LAST[n]); if (loud && !band()) note(ac.currentTime, .16, 880, 860, .3, 'triangle'); }
       $('sr').textContent = n <= 10 ? String(n) : '';
     } else if (phase === 'show') {
       const k = ACTS.findLastIndex ? ACTS.findLastIndex((a) => T >= a[0]) : ACTS.filter((a) => T >= a[0]).length - 1, act = ACTS[k];
       put('cap', arrived > 3 && T - arrived < 6 && !replay ? '<b>晚到也沒關係</b><span>煙火還在放，快坐下來一起看～</span>' : `<b>${act[1]}</b><span>${act[2]}</span>`);
       const moves = act[3].split(' '); plan = moves[Math.floor((T - act[0]) / 5) % moves.length]; $('sr').textContent = ''; watched++;
-      if (T < 1.5) { say('新年快樂！！🎉', 9000); if (loud) [523, 659, 784, 1047].forEach((hz, i) => note(ac.currentTime + i * .07, 1.8, hz, hz, .22, 'triangle')); }
+      if (T < 1.5) { say('新年快樂！！🎉', 9000); if (loud && !band()) [523, 659, 784, 1047].forEach((hz, i) => note(ac.currentTime + i * .07, 1.8, hz, hz, .22, 'triangle')); }
       else if (T >= 15 && T < 16.1 && !$('gift').hidden) say('這張桌布送你，只有今天有喔！', 8000);
       else if (T >= 30 && T < 31.1 && letter.get()) say('對了，這是你之前交給俺保管的。', 9000);
     } else {
@@ -308,7 +333,10 @@
   const TRICKS = ['cheer', 'point', 'wave', 'wish', 'tense']; let trick = 0; // 點阿光，他會換一個動作
   $('me').addEventListener('click', () => { const T = since(); if (T < -60 || T >= 0) { if (TRICKS[trick % 5] === posed) trick++; cue([TRICKS[trick++ % 5], 3600]); } if (guy) guy.poke(); if (T < -60) chat(T); else if (T >= 0) say(['新年快樂！！🎉', '今年也一起發光發熱啦～', '有你一起看，真好。'][talkNext++ % 3]); });
   $('share').addEventListener('click', async () => { const url = document.querySelector('link[rel=canonical]').href, o = { title: document.title, text: '跨年夜一起倒數，歸零還有 5 分鐘煙火！', url }; try { if (navigator.share) await navigator.share(o); else { await navigator.clipboard.writeText(url); toast('連結複製好了，貼給朋友吧！'); } } catch (e) { /* 取消分享 */ } });
-  $('sound').addEventListener('click', () => { loud = !loud; $('sound').setAttribute('aria-pressed', loud); if (loud) { wake(); note(ac.currentTime + .05, .3, 660, 990, .2, 'triangle'); } toast(loud ? '聲音打開了' : '聲音關掉了'); });
+  const sound = (on) => { if (on === loud) return; loud = on; $('sound').setAttribute('aria-pressed', on); try { localStorage.setItem('ny-sound', on ? 1 : 0); } catch (e) { /* 記不住就算了 */ } if (on) { wake(); unlock(); } else music(); toast(on ? '音樂打開了 ♪' : '音樂關掉了'); };
+  $('sound').addEventListener('click', () => sound(!loud));
+  try { if (localStorage.getItem('ny-sound') === '1') addEventListener('pointerup', (e) => { if (!e.target.closest('#sound')) sound(true); }, { once: true }); } catch (e) { /* 沒有就算了 */ } // 上次有開音樂的人，重新整理後點一下畫面就會接著放
+  if (navigator.mediaSession && window.MediaMetadata) { const m = navigator.mediaSession; m.metadata = new MediaMetadata({ title: '阿光的 2027 跨年倒數', artist: '軟Q的阿光', artwork: [{ src: '../assets/avatar.jpg' }] }); try { m.setActionHandler('pause', () => sound(false)); m.setActionHandler('play', () => sound(true)); } catch (e) { /* 舊瀏覽器 */ } } // 手機鎖定畫面上的播放鍵
   if (document.documentElement.requestFullscreen) $('full').addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {})); else $('full').hidden = true;
   $('again').addEventListener('click', () => { replay = Date.now() + 10400; $('after').hidden = true; });
   $('letter').addEventListener('click', () => { const v = letter.get(); $('words').value = v ? v.text : ''; $('dlg-letter').showModal(); });

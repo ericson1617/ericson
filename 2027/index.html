@@ -45,7 +45,7 @@ footer { position: fixed; z-index: 5; left: 14px; bottom: max(10px, env(safe-are
 .tools button { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(10, 12, 50, .45); border: 1.5px solid var(--line); }
 .tools svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .tools button[aria-pressed="true"] { background: var(--gold); color: #2A1E00; border-color: var(--gold); }
-#sound .on, #sound[aria-pressed="true"] .off { display: none; } #sound[aria-pressed="true"] .on { display: inline; }
+#sound:not([aria-pressed="true"]) { display: flex; align-items: center; gap: 7px; width: auto; padding: 0 16px 0 13px; border-radius: 99px; font-size: 15px; } #sound[aria-pressed="true"] span { display: none; }
 
 /* 中間的文字 */
 main > * { position: fixed; z-index: 2; }
@@ -97,7 +97,7 @@ body:not([data-phase="wait"]) :is(#units, #letter, #you), body:not([data-phase="
 body:is([data-phase="last"], [data-phase="show"], [data-phase="after"]) #title { opacity: 0; }
 body[data-phase="last"] #say { display: none; }
 @media (max-width: 700px) { #home span { display: none; } #home { padding: 0; } #say { font-size: 15px; } #gift { font-size: 12.5px; } }
-@media (max-height: 480px) { #title { top: 18px; font-size: 19px; } #views { display: none; } }
+@media (max-height: 480px) { #title { top: 20px; left: 18px; right: auto; font-size: 19px; } #views { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -107,7 +107,7 @@ body[data-phase="last"] #say { display: none; }
 <header>
   <div class="tools">
     <button id="share" type="button" aria-label="邀朋友一起倒數"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
-    <button id="sound" type="button" aria-label="煙火的聲音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/><path class="off" d="m17 9 5 6m0-6-5 6"/></svg></button>
+    <button id="sound" type="button" aria-label="背景音樂和煙火聲" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V5.5L20 3v12.5"/><circle cx="6.3" cy="18" r="2.7"/><circle cx="17.3" cy="15.5" r="2.7"/></svg><span>開音樂</span></button>
     <button id="full" type="button" aria-label="全螢幕"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   </div>
 </header>
@@ -134,7 +134,7 @@ body[data-phase="last"] #say { display: none; }
 <dialog id="dlg-letter" aria-labelledby="dl-t"><form method="dialog"><h2 id="dl-t">寫一句話給 2027 的自己</h2><p>讓現在的自己，留下一點溫暖給未來的自己。俺先幫你保管，午夜就還給你。</p><textarea id="words" maxlength="120" placeholder="例如：這一年你真的很努力了" aria-label="給 2027 的自己"></textarea><p style="margin:8px 0 0">只會存在這台裝置，不會傳出去。</p><div class="row"><button class="pill" value="no">先不要</button><button class="pill main" value="yes">收好，午夜還我</button></div></form></dialog>
 <dialog id="dlg-open" aria-labelledby="do-t"><form method="dialog"><h2 id="do-t"></h2><blockquote id="letter-text"></blockquote><div class="row"><button class="pill main">好，我收到了 ❤️</button></div></form></dialog>
 <dialog id="dlg-wall" aria-labelledby="dw-t"><form method="dialog"><h2 id="dw-t">跨年限定桌布，送給陪俺倒數的你</h2><img id="wall-img" alt="阿光的 2027 跨年限定桌布"><div class="row"><a id="dl-pc" class="pill main" download>下載電腦版</a><a id="dl-phone" class="pill main" download>下載手機版</a><button class="pill" style="order: 2">關閉</button></div></form></dialog>
-<script src="aguang.js?v=2"></script>
-<script src="show.js?v=2"></script>
+<script src="aguang.js?v=3"></script>
+<script src="show.js?v=3"></script>
 </body>
 </html>
