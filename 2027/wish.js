@@ -66,7 +66,7 @@ window.wishes = ({ now, calm, say, cue, sfx, look, glow, view }) => {
   }
   async function send() { // 摺起來，投向星空，變成一顆星星
     const w = { text: words.value.trim().replace(/\s+/g, ' '), name: $('by').value.trim(), pub: $('pub').checked, at: now() }; if (!w.text) { words.focus(); words.classList.remove('shake'); void words.offsetWidth; words.classList.add('shake'); return; }
-    if (state !== 'open') return; mine.push(w); mine = mine.slice(-20); save(); words.value = ''; if (w.pub) flush();
+    if (state !== 'open') return; mine.push(w); mine = mine.slice(-20); save(); justSent.add(w); words.value = ''; if (w.pub) flush();
     let i = 0, best = 1e9; const { W, H } = view(); seats.forEach(([x, y], k) => { const d = Math.hypot(x - W / 2, y - H * .62) + (slots[k] && slots[k].at ? 1e4 : 0); if (d < best) { best = d; i = k; } }); // 放在中間最顯眼的位置，原本那顆搬去空位
     const moved = slots[i], free = seats.findIndex((_, k) => !slots[k]); slots[i] = null; if (moved && free >= 0) slots[free] = moved; paint(free);
     const b = await refold(640), [sx, sy] = seats[i] || [b.x, -40], side = sx < b.x ? 1 : -1, P = [[b.x, b.y + 30], [b.x + side * Math.min(W * .3, 280), b.y - H * .1], [sx + side * Math.min(W * .26, 230), sy + H * .16], [sx, sy]];
@@ -87,21 +87,23 @@ window.wishes = ({ now, calm, say, cue, sfx, look, glow, view }) => {
 
   // ===== 大家的心願 =====
   const KEY = 'ericson-letter-2027', SEEN = 'ny-wishes', API = 'https://script.google.com/macros/s/AKfycbzOkW12ryqnpHG2gI_V-5-YPxMP-dmNlcFGCksM22jAZ3ZH4ZpR8rDI5K5BeckQTbsa/exec', read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 存不了就算了 */ } };
+  if (/[?&]clear\b/.test(location.search)) { for (const k of [KEY, SEEN]) try { localStorage.removeItem(k); } catch (e) { /* 沒存過 */ } history.replaceState(null, '', location.pathname + location.search.replace(/([?&])clear\b[^&]*&?/, '$1').replace(/[?&]$/, '')); } // 阿光測試用：網址加 ?clear，清掉這台裝置寫過的
   let mine = read(KEY) || []; if (!Array.isArray(mine)) mine = mine.text ? [mine] : []; // 以前只能存一句
-  let others = read(SEEN) || [], open = null, busy = false; const save = () => keep(KEY, mine), same = (a, b) => a.text === b.text && (a.name || '') === (b.name || '');
+  let others = read(SEEN) || [], busy = false; const justSent = new Set(), save = () => keep(KEY, mine), same = (a, b) => a.text === b.text && (a.name || '') === (b.name || '');
   async function flush() { // 送給阿光看；沒送成功的，過一下再試
     if (busy) return; busy = true;
-    for (const w of mine) if (w.pub && !w.sent) try { const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: '★' + w.name, text: w.text, color: '#FFF3A8' }) }); if (!(await r.json()).ok) throw 0; w.sent = true; save(); } catch (e) { setTimeout(flush, 7e4 + Math.random() * 3e4); break; }
+    for (const w of mine) if (w.pub && !w.sent) try { const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: '★' + w.name, text: w.text.replace(/^(?=[=+\-\d.'(])/, '\u200b'), color: '#FFF3A8' }) }); /* 開頭是 = 或數字時墊一個看不見的字，試算表才不會當成公式或日期 */ if (!(await r.json()).ok) throw 0; w.sent = true; save(); } catch (e) { setTimeout(flush, 7e4 + Math.random() * 3e4); break; }
     busy = false;
   }
-  async function load() { try { const d = await (await fetch(API)).json(); others = (d.notes || []).filter((n) => /^★/.test(n.name)).map((n) => ({ text: n.text, name: n.name.slice(1) })); keep(SEEN, others); } catch (e) { /* 讀不到就先用上次的 */ } }
-  const everyone = () => { const mixed = others.filter((o) => !mine.some((m) => same(m, o))), fresh = mixed.slice(0, 4), rest = mixed.slice(4).map((w) => [Math.random(), w]).sort((a, b) => a[0] - b[0]).map((x) => x[1]); return [...mine.slice(-4).reverse(), ...fresh, ...rest, ...SEEDS]; }; // 自己的、最新的、其他人的、阿光的
+  async function load() { try { const d = await (await fetch(API)).json(); others = (d.notes || []).filter((n) => /^★/.test(n.name)).map((n) => ({ text: n.text.replace(/^\u200b/, ''), name: n.name.slice(1) })); keep(SEEN, others); } catch (e) { /* 讀不到就先用上次的 */ } }
+  const lit = (m) => !m.pub || justSent.has(m) || others.some((o) => same(o, m)); // 自己寫的：只給自己看的、這次剛飛上去的，或阿光勾了「公開」的，才會亮
+  const everyone = () => { const own = mine.filter(lit).slice(-4).reverse(), mixed = others.map((o) => mine.find((m) => same(m, o)) || o).filter((o) => !own.includes(o)), fresh = mixed.slice(0, 4), rest = mixed.slice(4).map((w) => [Math.random(), w]).sort((a, b) => a[0] - b[0]).map((x) => x[1]); return [...own, ...fresh, ...rest, ...SEEDS]; }; // 自己的、最新的、其他人的、阿光的
   const HUES = ['255,220,131', '150,224,255', '168,240,196', '208,186,255', '255,190,150'];
   function seat() { // 幫星星找位置：避開數字、字和阿光，彼此也隔開一點
     const { W, H, tight, no, low } = view(), gap = tight ? 50 : 92, max = tight ? 12 : 22, m = tight ? 14 : 26, edge = tight ? 18 : 28, half = (i, b) => { let f = 1, r = 0; for (; i; i = Math.floor(i / b)) r += (f /= b) * (i % b); return r; }; seats = [];
     for (let i = 1; i < 1200 && seats.length < max; i++) { const x = edge + half(i, 2) * (W - edge * 2), y = edge + half(i, 3) * (low - edge); if (!no.some(([l, t, r, b]) => x > l - m && x < r + m && y > t - m && y < b + m) && !seats.some(([a, b]) => Math.hypot(a - x, b - y) < gap)) seats.push([x, y]); }
   }
-  function fill(all) { const list = everyone(); slots = all ? [] : slots.map((s) => s && (s.at || list.some((w) => same(s, w))) ? s : null); /* 阿光取消「公開」的就拿掉 */ const rest = list.filter((w) => !slots.some((s) => s && same(s, w))); for (let i = 0; i < seats.length; i++) if (!slots[i] && rest.length) slots[i] = rest.shift(); slots.length = Math.min(slots.length, seats.length); paint(); }
+  function fill(all) { const list = everyone(); slots = all ? [] : slots.map((s) => s && (s.at ? lit(s) : list.some((w) => same(s, w))) ? s : null); /* 阿光取消「公開」的就拿掉 */ const rest = list.filter((w) => !slots.some((s) => s && same(s, w))); for (let i = 0; i < seats.length; i++) if (!slots[i] && rest.length) slots[i] = rest.shift(); slots.length = Math.min(slots.length, seats.length); paint(); }
   function paint(pop) {
     const sky = $('sky'); for (let i = 0; i < seats.length; i++) { const w = slots[i];
       let b = sky.children[i]; if (!b) { b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.2 6L12 16.7l-5.5 2.9 1.2-6L3.2 9.4l6.1-.8z"/></svg>'; b.addEventListener('click', () => read1(slots[i], b)); b.style.cssText = `--w:${(i * .13).toFixed(2)}s;--d:${(2.6 + i * .37 % 2).toFixed(2)}s;--r:${i * 37 % 40 - 20}deg;--z:${(innerWidth > 700 ? 25 : 21) + i * 13 % 9}px`; sky.append(b); }
@@ -109,10 +111,9 @@ window.wishes = ({ now, calm, say, cue, sfx, look, glow, view }) => {
     } while (sky.children.length > seats.length) sky.lastChild.remove();
   }
   function read1(w, from) { // 從那顆星星的位置彈出來
-    open = w; w.seen = true; const { W, H } = view(), r = (from || card).getBoundingClientRect(); $('wish-text').textContent = w.text; $('wish-by').textContent = '— ' + (w.name || (w.at ? '你' : '路過的朋友'));
+    w.seen = true; const { W, H } = view(), r = (from || card).getBoundingClientRect(); $('wish-text').textContent = w.text; $('wish-by').textContent = '— ' + (w.name || (w.at ? '你' : '路過的朋友'));
     card.style.setProperty('--fx', from ? r.left + r.width / 2 - W / 2 + 'px' : '0px'); card.style.setProperty('--fy', from ? r.top + r.height / 2 - H / 2 + 'px' : '40px'); if (!card.open) card.showModal(); const f = card.querySelector('form'); f.style.animation = 'none'; void f.offsetWidth; f.style.animation = ''; sfx('star'); paint();
   }
-  $('wish-next').addEventListener('click', () => { const all = [...slots.filter(Boolean), ...everyone().filter((w) => !slots.some((s) => s && same(s, w)))], w = all[(all.findIndex((x) => same(x, open)) + 1) % all.length], i = slots.indexOf(w); read1(w, i >= 0 ? $('sky').children[i] : null); });
   let ready = false; const news = load(), begin = () => { if (!ready) { ready = true; if (phase !== 'show') { seat(); fill(true); } } }; news.then(() => { if (!ready) begin(); else if (phase !== 'show') fill(); }); setTimeout(begin, 2600); // 等一下試算表，再一顆一顆亮起來
   setTimeout(flush, 4000); setInterval(() => { if (phase !== 'show' && document.visibilityState === 'visible') load().then(() => { if (phase !== 'show') fill(); }); }, 3e5 + Math.random() * 6e4);
 

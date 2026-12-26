@@ -102,7 +102,7 @@ dialog .pill { background: #fff; border-color: #CFC7EA; } dialog .pill.main { ba
 #sky button { position: fixed; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, rgba(var(--c), .5), rgba(var(--c), 0) 64%); animation: lit .7s var(--w) cubic-bezier(.3, 1.6, .5, 1) backwards, twinkle var(--d) calc(var(--w) + .7s) ease-in-out infinite; transition: scale .25s, opacity .8s; }
 #sky svg { width: var(--z); height: var(--z); rotate: var(--r); fill: rgb(var(--c)); stroke: rgb(var(--c)); stroke-width: 2.2; stroke-linejoin: round; } #sky .seen { background: none; } #sky .new { animation: lit 1s cubic-bezier(.3, 1.8, .5, 1) backwards, twinkle 2.4s 1s ease-in-out infinite; }
 @keyframes lit { from { opacity: 0; transform: scale(0) rotate(-90deg); } } @keyframes twinkle { 50% { opacity: .62; transform: scale(.88); } } @media (hover: hover) { #sky button:hover { scale: 1.3; } }
-#dlg-wish { width: min(88vw, 400px); padding: 0; background: none; box-shadow: none; overflow: visible; } #dlg-wish form { padding: 30px 26px 22px; border-radius: 4px; background: #FFFAEE; box-shadow: 0 0 60px rgba(255, 226, 150, .4); animation: pop .5s cubic-bezier(.25, 1.25, .4, 1) both; } @keyframes pop { from { opacity: 0; transform: translate(var(--fx), var(--fy)) scale(.06) rotate(-50deg); } to { transform: rotate(-1.2deg); } }
+#dlg-wish { width: min(88vw, 400px); padding: 0; background: none; box-shadow: none; overflow: visible; } #dlg-wish form { padding: 34px 28px 28px; border-radius: 4px; background: #FFFAEE; box-shadow: 0 0 60px rgba(255, 226, 150, .4); animation: pop .5s cubic-bezier(.25, 1.25, .4, 1) both; } @keyframes pop { from { opacity: 0; transform: translate(var(--fx), var(--fy)) scale(.06) rotate(-50deg); } to { transform: rotate(-1.2deg); } }
 #wish-text { margin: 0; font-size: 22px; font-weight: 900; line-height: 1.65; color: #2B2857; text-wrap: balance; overflow-wrap: anywhere; } #wish-by { margin: 10px 0 0; text-align: right; }
 
 /* 什麼時候出現什麼 */
@@ -149,11 +149,11 @@ body[data-phase="last"] #say { display: none; }
 <div id="toast" role="status"></div>
 
 <dialog id="dlg-letter" aria-labelledby="dl-t"><form method="dialog"><h2 id="dl-t" tabindex="-1" autofocus>寫一句話給 2027 的自己</h2><textarea id="words" maxlength="60" rows="3" placeholder="例如：這一年你真的很努力了" aria-label="你想說的話，最多 60 個字"></textarea><label class="by">— <input id="by" maxlength="10" placeholder="你的暱稱，可以不寫" aria-label="你的暱稱，可以不寫" autocomplete="off"></label><label class="pub"><input id="pub" type="checkbox" checked><span><span class="yes">變成星星，讓大家也看得到</span><span class="no">變成星星，只有自己看得到</span></span></label><div class="row"><button id="not-now" class="pill" type="button">先不要</button><button class="pill main">摺成飛機，飛出去</button></div></form></dialog>
-<dialog id="dlg-wish" aria-label="一顆心願"><form method="dialog"><p id="wish-text"></p><p id="wish-by"></p><div class="row"><button class="pill">看好了</button><button id="wish-next" class="pill main" type="button">再看一顆 ✨</button></div></form></dialog>
+<dialog id="dlg-wish" aria-label="一顆心願"><form method="dialog"><p id="wish-text"></p><p id="wish-by"></p><button class="sr">關閉</button></form></dialog>
 <dialog id="dlg-open" aria-labelledby="do-t"><form method="dialog"><h2 id="do-t"></h2><div id="letter-text"></div><div class="row"><button class="pill main">好，我收到了 ❤️</button></div></form></dialog>
 <dialog id="dlg-wall" aria-labelledby="dw-t"><form method="dialog"><h2 id="dw-t">跨年限定桌布，送給陪俺倒數的你</h2><img id="wall-img" alt="阿光的 2027 跨年限定桌布"><div class="row"><a id="dl-pc" class="pill main" download>下載電腦版</a><a id="dl-phone" class="pill main" download>下載手機版</a><button class="pill" style="order: 2">關閉</button></div></form></dialog>
 <script src="aguang.js?v=3"></script>
-<script src="wish.js?v=5"></script>
+<script src="wish.js?v=6"></script>
 <script src="show.js?v=6"></script>
 </body>
 </html>
