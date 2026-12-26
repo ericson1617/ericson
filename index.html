@@ -334,7 +334,7 @@ h1 span { color: var(--title-accent); }
 /* 資料還沒到之前先留好位置，內容出現時畫面才不會往下跳 */
 #shelves:empty { min-height: 130vh; }
 .chips:empty { min-height: 88px; } @media (max-width: 560px) { .chips:empty { min-height: 42px; } }
-.count-slot { min-height: 390px; margin-bottom: 28px; } body:not([data-cat="all"]) .count-slot { display: none; } @media (max-width: 600px) { .count-slot { min-height: 475px; margin-bottom: 22px; } }
+.count-slot { min-height: 300px; margin-bottom: 28px; } body:not([data-cat="all"]) .count-slot { display: none; } @media (max-width: 900px) { .count-slot { min-height: 346px; } } @media (max-width: 600px) { .count-slot { margin-bottom: 22px; } }
 /* iPhone 點到小於 16px 的輸入框會自動放大整個畫面 */
 @media (pointer: coarse) { .search input, .wall-dlg input, .wall-dlg textarea { font-size: 16px; } }
 
@@ -1820,7 +1820,7 @@ footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   let FX = null, holBusy = false;
   function loadHolidays() { // 載入後 onload 會把場景和倒數都補上
     if (holBusy) return; holBusy = true;
-    document.head.append(Object.assign(document.createElement('script'), { src: 'holidays.js?v=1228', onload: async () => {
+    document.head.append(Object.assign(document.createElement('script'), { src: 'holidays.js?v=1229', onload: async () => {
       try { await document.fonts.load('900 20px "Zen Maru Gothic"', '福π'); } catch (e) { /* 沒字型就用系統字 */ } // 燈籠、派上面的字要等字型
       if (ready) { buildFx(); if (reduce) paint(0); } startCount();
     }, onerror: () => { holBusy = false; document.querySelector('.count-slot')?.remove(); } }));

@@ -371,13 +371,11 @@
     if (document.getElementById('count')) return;
     const day = (t) => { const d = new Date(+t + 8 * 36e5); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`; }; // 時間線下面的日期
     const box = el('section', 'count', `
-      <div class="ct-head"><h2 id="ct-title">🎆 阿光的跨年倒數</h2><p id="ct-sub">數學老師的倒數，每一秒都要質因數分解。</p></div>
-      <div class="ct-live"><div class="ct-tiles" role="timer" aria-labelledby="ct-title">${['天', '時', '分', '秒'].map((u) => `<div><b>00</b><span>${u}</span></div>`).join('')}</div>
+      <div class="ct-live"><div class="ct-tiles" role="timer" aria-label="離 2027 還有">${['天', '時', '分', '秒'].map((u) => `<div><b>00</b><span>${u}</span></div>`).join('')}</div>
         <p class="ct-math" id="ct-math"></p></div>
       <a class="ct-go" href="2027/">🎆 進入倒數現場</a>
-      <div class="ct-line" aria-hidden="true"><i></i><u></u><img alt="" width="97" height="200"><span style="left:0">${day(from)}</span><span style="left:50%">${day((from + target) / 2)}</span><span style="left:100%">2027</span></div>
-      <p class="ct-fact">2026 = 2 × 1013，而 <b>2027 是質數</b>，還和 2029 是一對孿生質數。</p>`);
-    box.id = 'count'; box.setAttribute('aria-labelledby', 'ct-title'); slot.append(box);
+      <div class="ct-line" aria-hidden="true"><i></i><u></u><img alt="" width="97" height="200"><span style="left:0">${day(from)}</span><span style="left:50%">${day((from + target) / 2)}</span><span style="left:100%">2027</span></div>`);
+    box.id = 'count'; box.setAttribute('aria-label', '跨年倒數'); slot.append(box);
     const go = box.querySelector('.ct-go');
     go.addEventListener('click', (e) => { // 夜色從按鈕散開，再進到倒數頁；那邊的光點會從同一個位置飛出來
       if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault();
@@ -392,10 +390,9 @@
     const legs = reduce ? 0 : setInterval(() => { if (!document.hidden && last > 0) run.src = frames[f = (f + 1) % 8].src; }, 110);
     const party = () => {
       clearInterval(legs); run.src = 'assets/aguang/jump/2.webp'; run.style.left = bar.style.width = '100%';
-      box.classList.add('done'); box.querySelector('h2').textContent = '🎉 2027 新年快樂！';
-      box.querySelector('#ct-sub').textContent = '2027 是質數，只有 1 和自己能整除。';
+      box.classList.add('done');
       go.textContent = '🎆 看 5 分鐘的煙火';
-      box.querySelector('.ct-live').innerHTML = '<p class="ct-wish">新的一年，也做<b>獨一無二</b>的自己。</p>';
+      box.querySelector('.ct-live').innerHTML = '<h2>🎉 2027 新年快樂！</h2><p class="ct-wish">新的一年，也做<b>獨一無二</b>的自己。</p>';
     };
     const tick = () => {
       const ms = target - now(), s = Math.ceil(ms / 1000);
@@ -416,8 +413,7 @@
 
   document.head.append(el('style', '', `
     .count { max-width: 1180px; margin: 0 auto; padding: 22px 26px 18px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); }
-    .ct-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; } .ct-head h2 { margin: 0; font-size: 22px; font-weight: 900; } .ct-head p { margin: 0; color: var(--soft); font-size: 15px; }
-    .ct-live { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin: 14px 0 4px; }
+    .ct-live { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin: 0 0 4px; } .ct-live h2 { margin: 0; font-size: 22px; font-weight: 900; }
     .ct-tiles { display: flex; gap: 10px; } .ct-tiles div { display: grid; justify-items: center; width: 84px; padding: 8px 0 7px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line); }
     .ct-tiles b { font-size: 42px; font-weight: 900; line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; } .ct-tiles span { font-size: 14px; color: var(--soft); }
     .ct-math { margin: 0; min-height: 1.6em; font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; } .ct-math sup, .hol-pop sup, .hol-pop sub { font-size: .62em; line-height: 0; } .ct-math em { font-style: normal; color: var(--accent); }
@@ -425,12 +421,12 @@
     .ct-iris { position: fixed; inset: 0; z-index: 95; background: #070A2E; clip-path: circle(0 at var(--x) var(--y)); animation: ctiris .56s cubic-bezier(.5, 0, .75, .5) forwards; } @keyframes ctiris { to { clip-path: circle(150vmax at var(--x) var(--y)); } }
     .ct-line { position: relative; height: 104px; margin: 0 34px; } .ct-line i, .ct-line u { position: absolute; left: 0; top: 74px; height: 5px; border-radius: 3px; } .ct-line i { width: 100%; background: var(--line); } .ct-line u { background: var(--accent); }
     .ct-line img { position: absolute; top: 4px; width: 35px; height: 72px; transform: translateX(-50%); } .ct-line span { position: absolute; top: 82px; transform: translateX(-50%); font-size: 13px; font-weight: 700; color: var(--soft); }
-    .ct-fact { margin: 8px 0 0; color: var(--soft); font-size: 15px; } .ct-fact b { color: var(--ink); } .ct-wish { margin: 0; font-size: 22px; font-weight: 700; } .ct-wish b { color: var(--accent); font-weight: 900; }
+    .ct-wish { margin: 0; font-size: 22px; font-weight: 700; } .ct-wish b { color: var(--accent); font-weight: 900; }
     .hol-fire { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 60; pointer-events: none; }
     .hol-pop { position: fixed; z-index: 59; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; pointer-events: none; color: #FFF6DC; background: radial-gradient(circle at 50% 50%, rgba(10, 12, 50, .82), rgba(10, 12, 50, .5) 45%, rgba(10, 12, 50, 0) 75%); animation: holpop .3s ease-out; }
     .hol-pop b { font-size: min(38vw, 260px); font-weight: 900; line-height: 1.05; color: #FFD45A; } .hol-pop small { font-size: min(8vw, 46px); font-weight: 700; } .hol-pop strong { font-size: min(11vw, 64px); font-weight: 900; } .hol-pop span { margin-top: 10px; font-size: min(4.8vw, 22px); font-weight: 700; line-height: 1.6; }
     @keyframes holpop { from { opacity: 0; transform: scale(1.12); } }
-    @media (max-width: 600px) { .count { padding: 16px 14px 14px; } .ct-head h2 { font-size: 19px; } .ct-tiles { gap: 7px; width: 100%; } .ct-tiles div { width: auto; flex: 1; } .ct-tiles b { font-size: 32px; } .ct-math { font-size: 16px; } .ct-line { margin: 0 22px; } }
+    @media (max-width: 600px) { .count { padding: 16px 14px 14px; } .ct-tiles { gap: 7px; width: 100%; } .ct-tiles div { width: auto; flex: 1; } .ct-tiles b { font-size: 32px; } .ct-math { font-size: 16px; } .ct-line { margin: 0 22px; } }
   `));
   window.Holidays = { scene: (name, env) => SCENES[name] && SCENES[name](env), countdown };
 })();
