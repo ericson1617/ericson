@@ -369,12 +369,13 @@
   }
   function countdown({ now, reduce, from, target, end, slot }) {
     if (document.getElementById('count')) return;
+    const day = (t) => { const d = new Date(+t + 8 * 36e5); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`; }; // 時間線下面的日期
     const box = el('section', 'count', `
       <div class="ct-head"><h2 id="ct-title">🎆 阿光的跨年倒數</h2><p id="ct-sub">數學老師的倒數，每一秒都要質因數分解。</p></div>
       <div class="ct-live"><div class="ct-tiles" role="timer" aria-labelledby="ct-title">${['天', '時', '分', '秒'].map((u) => `<div><b>00</b><span>${u}</span></div>`).join('')}</div>
         <p class="ct-math" id="ct-math"></p></div>
       <a class="ct-go" href="2027/">🎆 進入倒數現場</a>
-      <div class="ct-line" aria-hidden="true"><i></i><u></u><img alt="" width="97" height="200"><span style="left:0">12/30</span><span style="left:50%">12/31</span><span style="left:100%">2027</span></div>
+      <div class="ct-line" aria-hidden="true"><i></i><u></u><img alt="" width="97" height="200"><span style="left:0">${day(from)}</span><span style="left:50%">${day((from + target) / 2)}</span><span style="left:100%">2027</span></div>
       <p class="ct-fact">2026 = 2 × 1013，而 <b>2027 是質數</b>，還和 2029 是一對孿生質數。</p>`);
     box.id = 'count'; box.setAttribute('aria-labelledby', 'ct-title'); slot.append(box);
     const go = box.querySelector('.ct-go');
