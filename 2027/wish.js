@@ -101,7 +101,7 @@ window.wishes = ({ now, calm, say, cue, sfx, look, glow, view }) => {
     const { W, H, tight, no, low } = view(), gap = tight ? 50 : 92, max = tight ? 12 : 22, m = tight ? 14 : 26, edge = tight ? 18 : 28, half = (i, b) => { let f = 1, r = 0; for (; i; i = Math.floor(i / b)) r += (f /= b) * (i % b); return r; }; seats = [];
     for (let i = 1; i < 1200 && seats.length < max; i++) { const x = edge + half(i, 2) * (W - edge * 2), y = edge + half(i, 3) * (low - edge); if (!no.some(([l, t, r, b]) => x > l - m && x < r + m && y > t - m && y < b + m) && !seats.some(([a, b]) => Math.hypot(a - x, b - y) < gap)) seats.push([x, y]); }
   }
-  function fill(all) { if (all) slots = []; const rest = everyone().filter((w) => !slots.some((s) => s && same(s, w))); for (let i = 0; i < seats.length; i++) if (!slots[i] && rest.length) slots[i] = rest.shift(); slots.length = Math.min(slots.length, seats.length); paint(); }
+  function fill(all) { const list = everyone(); slots = all ? [] : slots.map((s) => s && (s.at || list.some((w) => same(s, w))) ? s : null); /* 阿光取消「公開」的就拿掉 */ const rest = list.filter((w) => !slots.some((s) => s && same(s, w))); for (let i = 0; i < seats.length; i++) if (!slots[i] && rest.length) slots[i] = rest.shift(); slots.length = Math.min(slots.length, seats.length); paint(); }
   function paint(pop) {
     const sky = $('sky'); for (let i = 0; i < seats.length; i++) { const w = slots[i];
       let b = sky.children[i]; if (!b) { b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.2 6L12 16.7l-5.5 2.9 1.2-6L3.2 9.4l6.1-.8z"/></svg>'; b.addEventListener('click', () => read1(slots[i], b)); b.style.cssText = `--w:${(i * .13).toFixed(2)}s;--d:${(2.6 + i * .37 % 2).toFixed(2)}s;--r:${i * 37 % 40 - 20}deg;--z:${(innerWidth > 700 ? 25 : 21) + i * 13 % 9}px`; sky.append(b); }
@@ -113,7 +113,7 @@ window.wishes = ({ now, calm, say, cue, sfx, look, glow, view }) => {
     card.style.setProperty('--fx', from ? r.left + r.width / 2 - W / 2 + 'px' : '0px'); card.style.setProperty('--fy', from ? r.top + r.height / 2 - H / 2 + 'px' : '40px'); if (!card.open) card.showModal(); const f = card.querySelector('form'); f.style.animation = 'none'; void f.offsetWidth; f.style.animation = ''; sfx('star'); paint();
   }
   $('wish-next').addEventListener('click', () => { const all = [...slots.filter(Boolean), ...everyone().filter((w) => !slots.some((s) => s && same(s, w)))], w = all[(all.findIndex((x) => same(x, open)) + 1) % all.length], i = slots.indexOf(w); read1(w, i >= 0 ? $('sky').children[i] : null); });
-  let ready = false; const news = load(), begin = () => { if (!ready) { ready = true; if (phase !== 'show') { seat(); fill(true); } } }; news.then(begin); setTimeout(begin, 2600); // 等一下試算表，再一顆一顆亮起來
+  let ready = false; const news = load(), begin = () => { if (!ready) { ready = true; if (phase !== 'show') { seat(); fill(true); } } }; news.then(() => { if (!ready) begin(); else if (phase !== 'show') fill(); }); setTimeout(begin, 2600); // 等一下試算表，再一顆一顆亮起來
   setTimeout(flush, 4000); setInterval(() => { if (phase !== 'show' && document.visibilityState === 'visible') load().then(() => { if (phase !== 'show') fill(); }); }, 3e5 + Math.random() * 6e4);
 
   return {
