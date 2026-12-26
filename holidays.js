@@ -373,9 +373,18 @@
       <div class="ct-head"><h2 id="ct-title">🎆 阿光的跨年倒數</h2><p id="ct-sub">數學老師的倒數，每一秒都要質因數分解。</p></div>
       <div class="ct-live"><div class="ct-tiles" role="timer" aria-labelledby="ct-title">${['天', '時', '分', '秒'].map((u) => `<div><b>00</b><span>${u}</span></div>`).join('')}</div>
         <p class="ct-math" id="ct-math"></p></div>
+      <a class="ct-go" href="2027/">🎆 進入倒數現場</a>
       <div class="ct-line" aria-hidden="true"><i></i><u></u><img alt="" width="97" height="200"><span style="left:0">12/30</span><span style="left:50%">12/31</span><span style="left:100%">2027</span></div>
       <p class="ct-fact">2026 = 2 × 1013，而 <b>2027 是質數</b>，還和 2029 是一對孿生質數。</p>`);
     box.id = 'count'; box.setAttribute('aria-labelledby', 'ct-title'); slot.append(box);
+    const go = box.querySelector('.ct-go');
+    go.addEventListener('click', (e) => { // 夜色從按鈕散開，再進到倒數頁；那邊的光點會從同一個位置飛出來
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault();
+      const r = go.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, iris = el('div', 'ct-iris'); iris.style.cssText = `--x: ${x}px; --y: ${y}px`; document.body.append(iris);
+      try { sessionStorage.setItem('ny-from', JSON.stringify({ x: x / innerWidth, y: y / innerHeight, t: Date.now() })); } catch (err) { /* 存不了就從阿光身邊飛出來 */ }
+      const sim = /[?&]now=/.test(location.search) ? '?now=' + new Date(now() + 8 * 36e5).toISOString().slice(0, 19) : ''; // 彩排的時間一起帶過去
+      setTimeout(() => { location.href = go.getAttribute('href') + sim; }, reduce ? 0 : 560); addEventListener('pageshow', () => iris.remove(), { once: true });
+    });
     const tiles = box.querySelectorAll('.ct-tiles b'), math = box.querySelector('.ct-math'), run = box.querySelector('img'), bar = box.querySelector('.ct-line u');
     const frames = Array.from({ length: 8 }, (_, i) => Object.assign(new Image(), { src: `assets/aguang/runR/${i}.webp` })); let f = 0, last = null;
     run.src = frames[0].src;
@@ -384,6 +393,7 @@
       clearInterval(legs); run.src = 'assets/aguang/jump/2.webp'; run.style.left = bar.style.width = '100%';
       box.classList.add('done'); box.querySelector('h2').textContent = '🎉 2027 新年快樂！';
       box.querySelector('#ct-sub').textContent = '2027 是質數，只有 1 和自己能整除。';
+      go.textContent = '🎆 看 5 分鐘的煙火';
       box.querySelector('.ct-live').innerHTML = '<p class="ct-wish">新的一年，也做<b>獨一無二</b>的自己。</p>';
     };
     const tick = () => {
@@ -410,6 +420,8 @@
     .ct-tiles { display: flex; gap: 10px; } .ct-tiles div { display: grid; justify-items: center; width: 84px; padding: 8px 0 7px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line); }
     .ct-tiles b { font-size: 42px; font-weight: 900; line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; } .ct-tiles span { font-size: 14px; color: var(--soft); }
     .ct-math { margin: 0; min-height: 1.6em; font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; } .ct-math sup, .hol-pop sup, .hol-pop sub { font-size: .62em; line-height: 0; } .ct-math em { font-style: normal; color: var(--accent); }
+    .ct-go { display: inline-block; margin: 12px 0 2px; padding: 11px 24px; border-radius: 99px; background: #FFD45A; color: #33260A; font-size: 17px; font-weight: 900; text-decoration: none; box-shadow: 0 6px 20px rgba(20, 16, 60, .22); transition: transform .2s; } .ct-go:hover { transform: translateY(-2px); }
+    .ct-iris { position: fixed; inset: 0; z-index: 95; background: #070A2E; clip-path: circle(0 at var(--x) var(--y)); animation: ctiris .56s cubic-bezier(.5, 0, .75, .5) forwards; } @keyframes ctiris { to { clip-path: circle(150vmax at var(--x) var(--y)); } }
     .ct-line { position: relative; height: 104px; margin: 0 34px; } .ct-line i, .ct-line u { position: absolute; left: 0; top: 74px; height: 5px; border-radius: 3px; } .ct-line i { width: 100%; background: var(--line); } .ct-line u { background: var(--accent); }
     .ct-line img { position: absolute; top: 4px; width: 35px; height: 72px; transform: translateX(-50%); } .ct-line span { position: absolute; top: 82px; transform: translateX(-50%); font-size: 13px; font-weight: 700; color: var(--soft); }
     .ct-fact { margin: 8px 0 0; color: var(--soft); font-size: 15px; } .ct-fact b { color: var(--ink); } .ct-wish { margin: 0; font-size: 22px; font-weight: 700; } .ct-wish b { color: var(--accent); font-weight: 900; }

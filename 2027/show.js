@@ -159,8 +159,8 @@
     }
     const tag = $('you'), on = key === 'wait' && t - born > 2700 && t - born < 9500; tag.classList.toggle('show', on); if (on) { tag.style.left = clamp(dots[0].x1, 66, W - 66) + 'px'; tag.style.top = dots[0].y1 - 12 + 'px'; }
   }
-  function start() { // 從首頁按鈕進來：光從按下去的地方散開；直接打開網址：從阿光手邊飛起來
-    try { const s = JSON.parse(sessionStorage.getItem('ny-from')); sessionStorage.removeItem('ny-from'); if (s && Date.now() - s.t < 15000) return [s.x * W, s.y * H]; } catch (e) { /* 沒有就算了 */ }
+  function start() { // 從首頁按鈕進來：光從按下去的地方散開，煙火放完了就直接重播；直接打開網址：從阿光手邊飛起來
+    try { const s = JSON.parse(sessionStorage.getItem('ny-from')); sessionStorage.removeItem('ny-from'); if (s && Date.now() - s.t < 15000) { if (since() >= SHOW) replay = Date.now() + 10400; return [s.x * W, s.y * H]; } } catch (e) { /* 沒有就算了 */ }
     return [me.x - me.w * .45, me.y + me.h * .6];
   }
 
