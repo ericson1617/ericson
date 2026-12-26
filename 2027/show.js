@@ -229,7 +229,7 @@
     for (let i = 0; i < 10; i++) { const v = t / 700 + i * .37, u = v % 1, a = (Math.floor(v) * 7 + i * 13) % 20 / 20 * TAU, d = 70 * k * u; g.globalAlpha = 1 - u; dot(glow(GOLD), x + Math.cos(a) * d, y + Math.sin(a) * d * .7 + 95 * k * u * u, (9 - 4 * u) * k); } // 掉下來的小火星
   }
 
-  // ===== 聲音：預設關。煙火聲用程式合成；音樂是兩首原創曲子，用 Python 編曲，樂器音色是 FluidR3 GM（MIT 授權）=====
+  // ===== 聲音：預設開（瀏覽器規定要點過畫面才能出聲，所以打不開的時候會等第一次點擊）。煙火聲用程式合成；音樂是兩首原創曲子，用 Python 編曲，樂器音色是 FluidR3 GM（MIT 授權）=====
   let ac, out, bus, vol, noise, loud = false;
   function wake() {
     ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); if (bus) return;
@@ -250,7 +250,7 @@
   const SONG = { wait: 144, show: 373 }, HUSH = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==', deck = {};
   const band = () => loud && deck.show && deck.show.live && !deck.show.a.paused && deck.show.a.readyState > 2; // 最後一分鐘的曲子有沒有真的在放
   function unlock() { // 手機規定要在按下去的那一刻先播過，之後才能自己換歌；所以先放一小段無聲的，用不到的那首就先不下載
-    for (const k in SONG) { if (!deck[k]) { const a = new Audio(HUSH), v = ac.createGain(); v.gain.value = 0; a.addEventListener('playing', () => setTimeout(music, 150)); ac.createMediaElementSource(a).connect(v); v.connect(out); deck[k] = { a, v, live: false, off: 0, jump: 0, lead: 0 }; } const d = deck[k]; if (!d.live) d.a.play().then(() => { if (!d.live) d.a.pause(); }).catch(() => {}); }
+    ac.resume(); for (const k in SONG) { if (!deck[k]) { const a = new Audio(HUSH), v = ac.createGain(); v.gain.value = 0; a.addEventListener('playing', () => setTimeout(music, 150)); ac.createMediaElementSource(a).connect(v); v.connect(out); deck[k] = { a, v, live: false, off: 0, jump: 0, lead: 0 }; } const d = deck[k]; if (!d.live) d.a.play().then(() => { if (!d.live) d.a.pause(); }).catch(() => {}); }
     music();
   }
   function music() { // 每半秒看一次：該放哪一首、有沒有跟時間對齊
@@ -277,7 +277,7 @@
   const pose = (k) => { if (posed === k) return; posed = k; if (guy) guy.mood(k); place(); };
   const cue = (...list) => { let at = performance.now(); cues = list.map(([k, ms]) => [k, at += ms]); pose(cues[0][0]); }; // 依序做幾個動作，做完回到原本的
   function chat(T) { // 看時間說不同的話
-    const h = new Date(now() + 8 * 36e5).getUTCHours(), left = -T, set = left < 600 ? 'soon' : left < 3600 ? 'hour' : h < 5 ? 'late' : left < 86400 ? 'eve' : 'far', a = TALK[set]; say(a[talkNext++ % a.length], 7500); talkAt = Date.now();
+    const h = new Date(now() + 8 * 36e5).getUTCHours(), left = -T, set = left < 600 ? 'soon' : left < 3600 ? 'hour' : h < 5 ? 'late' : left < 86400 ? 'eve' : 'far', a = TALK[set].filter((v) => !loud || !/開音樂/.test(v)); say(a[talkNext++ % a.length], 7500); talkAt = Date.now();
   }
   const letter = { get: () => { try { return JSON.parse(localStorage.getItem('ericson-letter-2027')); } catch (e) { return null; } }, set: (v) => { try { v ? localStorage.setItem('ericson-letter-2027', JSON.stringify(v)) : localStorage.removeItem('ericson-letter-2027'); } catch (e) { /* 存不了就算了 */ } } };
   function tick(T) {
@@ -333,9 +333,17 @@
   const TRICKS = ['cheer', 'point', 'wave', 'wish', 'tense']; let trick = 0; // 點阿光，他會換一個動作
   $('me').addEventListener('click', () => { const T = since(); if (T < -60 || T >= 0) { if (TRICKS[trick % 5] === posed) trick++; cue([TRICKS[trick++ % 5], 3600]); } if (guy) guy.poke(); if (T < -60) chat(T); else if (T >= 0) say(['新年快樂！！🎉', '今年也一起發光發熱啦～', '有你一起看，真好。'][talkNext++ % 3]); });
   $('share').addEventListener('click', async () => { const url = document.querySelector('link[rel=canonical]').href, o = { title: document.title, text: '跨年夜一起倒數，歸零還有 5 分鐘煙火！', url }; try { if (navigator.share) await navigator.share(o); else { await navigator.clipboard.writeText(url); toast('連結複製好了，貼給朋友吧！'); } } catch (e) { /* 取消分享 */ } });
-  const sound = (on) => { if (on === loud) return; loud = on; $('sound').setAttribute('aria-pressed', on); try { localStorage.setItem('ny-sound', on ? 1 : 0); } catch (e) { /* 記不住就算了 */ } if (on) { wake(); unlock(); } else music(); toast(on ? '音樂打開了 ♪' : '音樂關掉了'); };
+  const sound = (on, hint) => { if (on === loud) return; loud = on; $('sound').setAttribute('aria-pressed', on); $('sound').querySelector('span').textContent = '開音樂'; try { sessionStorage.setItem('ny-quiet', on ? 0 : 1); } catch (e) { /* 記不住就算了 */ } if (on) { wake(); unlock(); } else music(); toast(on ? hint || '音樂打開了 ♪' : '音樂關掉了'); };
   $('sound').addEventListener('click', () => sound(!loud));
-  try { if (localStorage.getItem('ny-sound') === '1') addEventListener('pointerup', (e) => { if (!e.target.closest('#sound')) sound(true); }, { once: true }); } catch (e) { /* 沒有就算了 */ } // 上次有開音樂的人，重新整理後點一下畫面就會接著放
+  let quiet = false; try { quiet = sessionStorage.getItem('ny-quiet') === '1'; } catch (e) { /* 沒有就算了 */ } // 自己關掉的人，重新整理也不會再響
+  if (!quiet) { // 一進來就放音樂
+    const FIRST = ['pointerup', 'touchend', 'click', 'keydown'], go = () => sound(true, '音樂開始囉 ♪ 右上角可以關'), first = (e) => {
+      if (e.target.closest && e.target.closest('#sound')) return FIRST.forEach((k) => removeEventListener(k, first)); // 直接按音樂鍵的，就照他按的
+      if (!loud) go(); else if (Object.values(deck).some((d) => d.live && !d.a.paused)) FIRST.forEach((k) => removeEventListener(k, first)); else unlock();
+    };
+    FIRST.forEach((k) => addEventListener(k, first)); $('sound').querySelector('span').textContent = '點一下開音樂';
+    try { wake(); ac.onstatechange = () => { if (ac.state === 'running') { ac.onstatechange = null; go(); } }; if (ac.state === 'running') ac.onstatechange(); } catch (e) { /* 不能出聲的瀏覽器 */ }
+  }
   if (navigator.mediaSession && window.MediaMetadata) { const m = navigator.mediaSession; m.metadata = new MediaMetadata({ title: '阿光的 2027 跨年倒數', artist: '軟Q的阿光', artwork: [{ src: '../assets/avatar.jpg' }] }); try { m.setActionHandler('pause', () => sound(false)); m.setActionHandler('play', () => sound(true)); } catch (e) { /* 舊瀏覽器 */ } } // 手機鎖定畫面上的播放鍵
   if (document.documentElement.requestFullscreen) $('full').addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {})); else $('full').hidden = true;
   $('again').addEventListener('click', () => { replay = Date.now() + 10400; $('after').hidden = true; });
