@@ -50,12 +50,9 @@ footer { position: fixed; z-index: 5; left: 14px; bottom: max(10px, env(safe-are
 main > * { position: fixed; z-index: 2; }
 #title { left: 0; right: 0; top: clamp(70px, 9.5vh, 100px); text-align: center; font-size: clamp(21px, 1.5vw + 1.9vh, 38px); font-weight: 900; letter-spacing: .04em; text-shadow: 0 2px 16px #070A2E; transition: opacity .6s; }
 #units span { position: absolute; transform: translateX(-50%); font-size: clamp(15px, 1.5vw, 22px); color: var(--soft); }
-#you { transform: translate(-50%, -100%); padding: 3px 12px; border-radius: 99px; background: #FFE3EC; color: #7A1D45; font-size: 14px; white-space: nowrap; opacity: 0; transition: opacity .6s; pointer-events: none; }
-#you.show { opacity: 1; }
-#formula { left: 0; right: 0; text-align: center; font-weight: 900; font-size: clamp(26px, 4.4vw, 60px); color: var(--gold); } #formula sup, #formula sub { font-size: .6em; }
 #hug, #cap { left: 0; right: 0; padding: 0 20px; text-align: center; text-shadow: 0 2px 14px #070A2E, 0 0 4px #070A2E; text-wrap: balance; pointer-events: none; }
 #hug { font-size: clamp(20px, 2.4vw, 34px); font-weight: 900; }
-#cap b { display: block; font-weight: 900; font-size: clamp(18px, 2vw, 30px); color: var(--gold); } #cap span { display: block; font-size: clamp(16px, 1.5vw, 22px); }
+#cap b { display: block; font-weight: 900; font-size: clamp(18px, 2vw, 30px); color: var(--gold); } #cap .solo { color: #fff; } #cap span { display: block; font-size: clamp(16px, 1.5vw, 22px); }
 .fade { animation: fade .9s both; } @keyframes fade { from { opacity: 0; transform: translateY(8px); } }
 .pill { padding: 10px 22px; border-radius: 99px; border: 1.5px solid var(--line); background: rgba(20, 22, 80, .62); text-decoration: none; }
 .pill.main { background: var(--gold); border-color: var(--gold); color: #33260A; font-weight: 900; }
@@ -107,7 +104,7 @@ dialog .pill { background: #fff; border-color: #CFC7EA; } dialog .pill.main { ba
 /* 什麼時候出現什麼 */
 body[data-phase="last"] #sky button { pointer-events: none; } body[data-phase="show"] #sky button { pointer-events: none; animation: shoot 1.5s var(--w) ease-in both; } @keyframes shoot { 30% { opacity: 1; transform: translateY(14px) scale(1.15); } to { opacity: 0; transform: translateY(-34vh) scale(1.9) rotate(140deg); } } /* 歸零時，心願跟著煙火一起衝上去 */
 @media (max-width: 639px), (max-height: 519px), (max-aspect-ratio: 85/100) { body[data-phase="last"] #sky button { opacity: 0; animation: none; } }
-body:not([data-phase="wait"]) :is(#units, #you), body:not([data-phase="last"]) #hug, body:not([data-ten]) #formula, body[data-ten] #hug, body:not([data-phase="show"]) #cap { display: none; }
+body:not([data-phase="wait"]) #units, body:not([data-phase="last"]) #hug, body[data-ten] #hug, body:not([data-phase="show"]) #cap { display: none; }
 body:is([data-phase="last"], [data-phase="show"], [data-phase="after"]) #title { opacity: 0; }
 body[data-phase="last"] #say { display: none; }
 @media (max-width: 700px) { #home span, #views span { display: none; } #views b { margin-right: 4px; } #home { padding: 0; } #mail { padding: 7px 15px; font-size: 15px; } #say { font-size: 15px; } #gift { font-size: 12.5px; } }
@@ -130,8 +127,6 @@ body[data-phase="last"] #say { display: none; }
   <h1 id="title">阿光的 2027 跨年倒數</h1>
   <p class="sr" id="sr" role="timer"></p>
   <div id="units" aria-hidden="true"><span>天</span><span>時</span><span>分</span><span>秒</span></div>
-  <p id="you" aria-hidden="true">這顆光是你 ✨</p>
-  <p id="formula" aria-hidden="true"></p>
   <p id="hug"></p>
   <div id="sky"></div>
   <div id="cap"></div>
@@ -152,7 +147,7 @@ body[data-phase="last"] #say { display: none; }
 <dialog id="dlg-open" aria-labelledby="do-t"><form method="dialog"><h2 id="do-t"></h2><div id="letter-text"></div><div class="row"><button class="pill main">好，我收到了 ❤️</button></div></form></dialog>
 <dialog id="dlg-wall" aria-labelledby="dw-t"><form method="dialog"><h2 id="dw-t">跨年限定桌布，送給陪俺倒數的你</h2><img id="wall-img" alt="阿光的 2027 跨年限定桌布"><div class="row"><a id="dl-pc" class="pill main" download>下載電腦版</a><a id="dl-phone" class="pill main" download>下載手機版</a><button class="pill" style="order: 2">關閉</button></div></form></dialog>
 <script src="aguang.js?v=3"></script>
-<script src="wish.js?v=6"></script>
-<script src="show.js?v=8"></script>
+<script src="wish.js?v=7"></script>
+<script src="show.js?v=9"></script>
 </body>
 </html>

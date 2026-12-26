@@ -15,26 +15,25 @@
 
   // ===== 阿光說的話 =====
   const TALK = {
-    far: ['俺先來佔位子，你慢慢來，不急～', '這一年辛苦了，先坐下來休息一下吧。', '你一來，天上就多了一顆光。', '午夜過後，俺有一張限定桌布要送你。', '天上的星星是大家的心願，點一顆看看吧。', '一個人跨年也沒關係，俺在這裡陪你。', '旁邊那架紙飛機，可以載一句話飛上星空喔。'],
+    far: ['俺先來佔位子，你慢慢來，不急～', '這一年辛苦了，先坐下來休息一下吧。', '你一來，天上就多了一顆光。', '午夜過後，俺有一張限定桌布要送你。', '天上的星星是大家的心願，點一顆看看吧。', '一個人跨年也沒關係，俺在這裡陪你。'],
     eve: ['今天是 2026 的最後一天，謝謝你來陪俺。', '晚餐吃了沒？跨年也要好好吃飯喔 XD', '有想見的人，記得傳個訊息給他。', '天上的星星是大家的心願，點一顆看看吧。', '一個人跨年也沒關係，俺在這裡陪你。', '午夜過後，俺有一張限定桌布要送你。'],
-    hour: ['倒杯熱的，找個舒服的位子坐好吧～', '等一下有 5 分鐘的煙火，俺準備很久了！', '還有時間，寫一句話給 2027 的自己吧。', '想聽音樂和煙火聲，按右上角的「開音樂」。'],
+    hour: ['倒杯熱的，找個舒服的位子坐好吧～', '等一下有 5 分鐘的煙火，俺準備很久了！', '想聽音樂和煙火聲，按右上角的「開音樂」。'],
     soon: ['快到了快到了，俺好緊張 🥹', '可以叫家人一起來看喔！', '想聽音樂和煙火聲，按右上角的「開音樂」。'],
     late: ['這麼晚還沒睡呀？早點休息，明天俺還在。'],
   };
   const HUGS = { 60: '深呼吸，這一年辛苦了。', 50: '謝謝 2026 年的自己，願意嘗試那麼多事。', 40: '沒做完的事，也沒關係。', 30: '所以，別怕。', 20: '準備好了嗎？一起數！' };
-  const LAST = { 10: '1 + 2 + 3 + 4', 9: '3<sup>2</sup>', 8: '2<sup>3</sup>', 7: '111<sub>(2)</sub>', 6: '3!', 5: '√25', 4: '2<sup>2</sup>', 3: '1 + 2', 2: '√4', 1: '0!' };
-  const ACTS = [ // 第幾秒開始、標題、一句話、阿光的動作（每 5 秒換下一個，輪完再從頭）
+  const ACTS = [ // 第幾秒開始、標題（可以沒有）、一句話、阿光的動作（每 5 秒換下一個，輪完再從頭）
     [0, '2027 新年快樂！', '俺好開心，可以跟你一起走到這裡。', 'cheer cheer cheer point'],
-    [20, '質數煙火　2、3、5、7、11', '2027 也是質數，獨一無二，跟你一樣。', 'point watch watch'],
-    [50, '費氏數列　1、1、2、3、5、8', '今天的你，是前面每一個自己加起來的。', 'watch watch point'],
+    [20, '2、3、5、7、11', '獨一無二，跟你一樣。', 'point watch watch'],
+    [50, '1、1、2、3、5、8', '今天的你，是前面每一個自己加起來的。', 'watch watch point'],
     [80, '咦，那是俺？', '不小心把自己也放上去了 XD', 'point point cheer'],
-    [110, '星形線　✦', '放下一些迷惘，看見自己可能的光吧 ✨', 'watch watch point'],
-    [140, '心臟線　r = 1 − sin θ', '送給這一年，一直陪著你的人 ❤️', 'wish wish watch'],
-    [170, '玫瑰線　r = cos kθ', '慢慢來，時間到了就會開花。', 'watch'],
-    [200, '正多邊形　3、4、5、6、8', '每次多一點點，就會越來越圓滿。', 'point watch watch'],
-    [230, '向日葵　137.5°', '每一顆種子，都找得到自己的位置。', 'watch watch point'],
-    [255, '滿天金柳', '先不急著許願，看一下就好。', 'watch'],
-    [275, '最後 25 秒', '2026 謝謝你，2027 請多指教！', 'cheer'],
+    [110, '', '放下一些迷惘，看見自己可能的光吧 ✨', 'watch watch point'],
+    [140, '', '送給這一年，一直陪著你的人 ❤️', 'wish wish watch'],
+    [170, '', '慢慢來，時間到了就會開花。', 'watch'],
+    [200, '3、4、5、6、8', '每次多一點點，就會越來越圓滿。', 'point watch watch'],
+    [230, '', '每一顆種子，都找得到自己的位置。', 'watch watch point'],
+    [255, '', '先不急著許願，看一下就好。', 'watch'],
+    [275, '', '2026 謝謝你，2027 請多指教！', 'cheer'],
   ];
 
   // ===== 線條：數字和阿光的臉都用線描出來，再沿著線平均排點 =====
@@ -135,7 +134,7 @@
     if (key === 'mini') { const h = clamp(Math.min(W * .09, H * .075), 24, 72); put((W - h * 3.456) / 2, wide ? 20 : 72, h, 4); dotGoal = h / 7; return { out, gap: Math.max(h / 15, 2.6) }; }
     if (key === 'year') { const h = clamp(Math.min(W * .15, H * .16), 44, 170); put((W - h * 3.456) / 2, H * (wide ? .1 : .115), h, 4); dotGoal = h / 8.5; return { out, gap: Math.max(h / 22, 3) }; }
     const two = key === 'two', h = two ? Math.min(H * .44, W * .5) : Math.min(H * .5, W * 1.02), y = Math.max(H * (two ? .37 : .4) - h / 2, two ? 60 : 96);
-    put((W - h * (two ? 1.628 : .714)) / 2, y, h, two ? 2 : 1); dotGoal = clamp(h / 14, 15, 34); $('formula').style.top = Math.max(10, y - clamp(H * .11, 48, 96)) + 'px'; return { out, gap: h / (two ? 46 : 90) };
+    put((W - h * (two ? 1.628 : .714)) / 2, y, h, two ? 2 : 1); dotGoal = clamp(h / 14, 15, 34); return { out, gap: h / (two ? 46 : 90) };
   }
   function arrange(txt, t, all, first) {
     const per = Math.floor(N / txt.length);
@@ -165,7 +164,6 @@
       const z = dotSize * (i ? 1 : 1.7); g.globalAlpha = all * v * (.86 + .14 * Math.sin(t / 380 + i * 1.3));
       g.drawImage(glow(i ? p.c : YOU), x - z / 2 + Math.sin(t / 900 + i) * .7, y - z / 2 + Math.cos(t / 1100 + i * 1.7) * .7, z, z);
     }
-    const tag = $('you'), on = key === 'wait' && t - born > 2700 && t - born < 9500; tag.classList.toggle('show', on); if (on) { tag.style.left = clamp(dots[0].x1, 66, W - 66) + 'px'; tag.style.top = dots[0].y1 - 12 + 'px'; }
   }
   function start() { // 從首頁按鈕進來：光從按下去的地方散開，煙火放完了就直接重播；直接打開網址：從阿光手邊飛起來
     try { const s = JSON.parse(sessionStorage.getItem('ny-from')); sessionStorage.removeItem('ny-from'); if (s && Date.now() - s.t < 15000) { if (since() >= SHOW) replay = Date.now() + 10400; return [s.x * W, s.y * H]; } } catch (e) { /* 沒有就算了 */ }
@@ -318,11 +316,11 @@
       if (late || n % 60 === 0) $('sr').textContent = `距離 2027 年還有 ${Math.floor(n / 86400)} 天 ${Math.floor(n / 3600) % 24} 小時 ${Math.floor(n / 60) % 60} 分`;
     } else if (phase === 'last') {
       plan = 'tense'; for (const d of ['dlg-open', 'dlg-wall']) if ($(d).open) $(d).close();
-      if (n > 10) put('hug', HUGS[Math.ceil(n / 10) * 10]); else { put('formula', LAST[n]); if (loud && !band()) note(ac.currentTime, .16, 880, 860, .3, 'triangle'); }
+      if (n > 10) put('hug', HUGS[Math.ceil(n / 10) * 10]); else if (loud && !band()) note(ac.currentTime, .16, 880, 860, .3, 'triangle');
       $('sr').textContent = n <= 10 ? String(n) : '';
     } else if (phase === 'show') {
       const k = ACTS.findLastIndex ? ACTS.findLastIndex((a) => T >= a[0]) : ACTS.filter((a) => T >= a[0]).length - 1, act = ACTS[k];
-      put('cap', arrived > 3 && T - arrived < 6 && !replay ? '<b>晚到也沒關係</b><span>煙火還在放，快坐下來一起看～</span>' : `<b>${act[1]}</b><span>${act[2]}</span>`);
+      put('cap', arrived > 3 && T - arrived < 6 && !replay ? '<b>晚到也沒關係</b><span>煙火還在放，快坐下來一起看～</span>' : act[1] ? `<b>${act[1]}</b><span>${act[2]}</span>` : `<b class="solo">${act[2]}</b>`);
       const moves = act[3].split(' '); plan = moves[Math.floor((T - act[0]) / 5) % moves.length]; $('sr').textContent = ''; watched++;
       if (T < 1.5) { say('新年快樂！！🎉', 9000); if (loud && !band()) [523, 659, 784, 1047].forEach((hz, i) => note(ac.currentTime + i * .07, 1.8, hz, hz, .22, 'triangle')); }
       else if (T >= 15 && T < 16.1 && !$('gift').hidden) say('這張桌布送你，只有今天有喔！', 8000);

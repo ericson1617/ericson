@@ -47,7 +47,6 @@ window.wishes = ({ now, calm, say, cue, sfx, look, glow, view }) => {
     state = 'busy'; const { W, H } = view(), P = [[-90, H * .36], [home.x * .3, H * .1], [home.x * .6, home.y + 6], [home.x, home.y]], z = rest(); show(true); shade.style.opacity = 0; sfx('fly');
     await run(2700, (t) => { const u = brake(t, 1.7), q = along(P, u), k = smooth((u - .7) / .3); draw({ ...q, f: q.f.map((v, i) => mix(v, z.f[i], k)), s: home.s * mix(1.2, 1, u), tilt: mix(.85, z.tilt, u) }); shade.style.opacity = clamp((u - .85) / .15); });
     await run(520, (t) => draw({ ...rest(), y: home.y - Math.abs(Math.sin(t * Math.PI * 2)) * 7 * (1 - t), roll: Math.sin(t * 9) * .16 * (1 - t) })); park();
-    if (!mine.length && phase === 'wait') say('這架紙飛機，可以載一句話飛上星空喔。', 7000);
   }
   async function leave() { // 最後一分鐘：先飛走，把畫面留給倒數
     if (state === 'away') return; stash(); state = 'busy'; tag.hidden = true; if (pose && !calm && document.body.contains(svg) && !pose.open) { const { W, H } = view(), { x, y } = pose, P = [[x, y], [x + 70, y - 30], [x + 90, H * .3], [x - W * .12, -90]]; shade.style.opacity = 0; show(true); sfx('fly'); await run(1500, (t) => draw({ ...along(P, t ** 1.4), s: home.s, tilt: .5 })); } show(false); state = 'away';
