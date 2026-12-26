@@ -344,7 +344,7 @@
   const toast = (s) => { $('toast').textContent = s; $('toast').classList.add('show'); setTimeout(() => $('toast').classList.remove('show'), 2200); };
   const TRICKS = ['cheer', 'point', 'wave', 'wish', 'tense']; let trick = 0; // 點阿光，他會換一個動作
   $('me').addEventListener('click', () => { const T = since(); if (T < -60 || T >= 0) { if (TRICKS[trick % 5] === posed) trick++; cue([TRICKS[trick++ % 5], 3600]); } if (guy) guy.poke(); if (T < -60) chat(T); else if (T >= 0) say(['新年快樂！！🎉', '今年也一起發光發熱啦～', '有你一起看，真好。'][talkNext++ % 3]); });
-  $('share').addEventListener('click', async () => { const url = document.querySelector('link[rel=canonical]').href, o = { title: document.title, text: '跨年夜一起倒數，歸零還有 5 分鐘煙火！', url }; try { if (navigator.share) await navigator.share(o); else { await navigator.clipboard.writeText(url); toast('連結複製好了，貼給朋友吧！'); } } catch (e) { /* 取消分享 */ } });
+  $('share').addEventListener('click', async () => { const url = document.querySelector('link[rel=canonical]').href, o = { title: document.title, url }; try { if (navigator.share) await navigator.share(o); else { await navigator.clipboard.writeText(url); toast('連結複製好了，貼給朋友吧！'); } } catch (e) { /* 取消分享 */ } });
   const sound = (on, hint) => { if (on === loud) return; loud = on; $('sound').setAttribute('aria-pressed', on); $('sound').querySelector('span').textContent = '開音樂'; try { sessionStorage.setItem('ny-quiet', on ? 0 : 1); } catch (e) { /* 記不住就算了 */ } if (on) { wake(); unlock(); } else music(); toast(on ? hint || '音樂打開了 ♪' : '音樂關掉了'); };
   $('sound').addEventListener('click', () => sound(!loud));
   let quiet = false; try { quiet = sessionStorage.getItem('ny-quiet') === '1'; } catch (e) { /* 沒有就算了 */ } // 自己關掉的人，重新整理也不會再響
