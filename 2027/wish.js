@@ -30,8 +30,8 @@ window.wishes = ({ now, calm, say, cue, sfx, look, glow, view }) => {
     }
   }
   function place() { // 紙飛機停在哪裡；手機過完年之後，左邊要讓給桌布
-    const { W, me, wide, ridge, drop } = view(), party = phase === 'after', x = W * (wide ? .6 : party ? .475 : W < 360 ? .36 : .31), s = clamp(me.h * .23, 34, 66), a = Math.atan2(drop, W), y = ridge(x); home = { x, s, a, y: y - s * .26 };
-    for (const [k, v] of [['cx', x], ['cy', y + s * .16], ['rx', s], ['ry', s * .16]]) shade.setAttribute(k, v); tag.style.left = x + 'px'; tag.style.top = y + s * .3 + 8 + 'px';
+    const { W, H, me, wide, ridge, drop } = view(), party = phase === 'after', x = W * (wide ? .6 : party ? .475 : W < 360 ? .36 : .31), s = clamp(me.h * .23, 34, 66), a = Math.atan2(drop, W), y = ridge(x); home = { x, s, a, y: y - s * .26 };
+    for (const [k, v] of [['cx', x], ['cy', y + s * .16], ['rx', s], ['ry', s * .16]]) shade.setAttribute(k, v); tag.style.left = x + 'px'; tag.style.top = Math.min(y + s * .3 + 8, wide ? H : H - 88) + 'px';
     tag.textContent = party ? (wide ? '寫下 2027 的心願' : '寫心願') : W < 360 ? '寫一句話' : mine.length ? '再寫一句給 2027' : '寫一句話給 2027 的自己';
   }
   const show = (on) => { svg.style.display = on ? '' : 'none'; };
@@ -98,8 +98,8 @@ window.wishes = ({ now, calm, say, cue, sfx, look, glow, view }) => {
   const everyone = () => { const mixed = others.filter((o) => !mine.some((m) => same(m, o))), fresh = mixed.slice(0, 4), rest = mixed.slice(4).map((w) => [Math.random(), w]).sort((a, b) => a[0] - b[0]).map((x) => x[1]); return [...mine.slice(-4).reverse(), ...fresh, ...rest, ...SEEDS]; }; // 自己的、最新的、其他人的、阿光的
   const HUES = ['255,220,131', '150,224,255', '168,240,196', '208,186,255', '255,190,150'];
   function seat() { // 幫星星找位置：避開數字、字和阿光，彼此也隔開一點
-    const { W, H, wide, no, low } = view(), gap = wide ? 92 : 60, max = wide ? 22 : 11, m = wide ? 26 : 15, half = (i, b) => { let f = 1, r = 0; for (; i; i = Math.floor(i / b)) r += (f /= b) * (i % b); return r; }; seats = [];
-    for (let i = 1; i < 1200 && seats.length < max; i++) { const x = 28 + half(i, 2) * (W - 56), y = 28 + half(i, 3) * (low - 28); if (!no.some(([l, t, r, b]) => x > l - m && x < r + m && y > t - m && y < b + m) && !seats.some(([a, b]) => Math.hypot(a - x, b - y) < gap)) seats.push([x, y]); }
+    const { W, H, tight, no, low } = view(), gap = tight ? 50 : 92, max = tight ? 12 : 22, m = tight ? 14 : 26, edge = tight ? 18 : 28, half = (i, b) => { let f = 1, r = 0; for (; i; i = Math.floor(i / b)) r += (f /= b) * (i % b); return r; }; seats = [];
+    for (let i = 1; i < 1200 && seats.length < max; i++) { const x = edge + half(i, 2) * (W - edge * 2), y = edge + half(i, 3) * (low - edge); if (!no.some(([l, t, r, b]) => x > l - m && x < r + m && y > t - m && y < b + m) && !seats.some(([a, b]) => Math.hypot(a - x, b - y) < gap)) seats.push([x, y]); }
   }
   function fill(all) { if (all) slots = []; const rest = everyone().filter((w) => !slots.some((s) => s && same(s, w))); for (let i = 0; i < seats.length; i++) if (!slots[i] && rest.length) slots[i] = rest.shift(); slots.length = Math.min(slots.length, seats.length); paint(); }
   function paint(pop) {

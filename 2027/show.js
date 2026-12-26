@@ -75,8 +75,8 @@
     css('me', { left: x - w / 2, top: y, width: w, height: h });
     place();
     css('hug', { top: wide ? Math.min(H * .68, mid - 90) : y - 66 }); css('cap', { top: wide ? mid - 116 : y - 92 - 95 * kk });
-    css('after', { top: H * (wide ? .4 : .34) }); css('mail', { top: mid + roof.th + 14 });
-    css('gift', wide ? { left: W * .05, width: clamp(Math.min(W * .21, H * .4), 150, 360), top: H * .4 } : { left: 14, width: Math.min(W * .41, 176), top: y + h * .3 + 14 });
+    css('after', { top: H * (wide ? .4 : .34) }); const roomy = wide && H >= 520; $('mail').textContent = roomy ? '✉️ 2026 年的你，留了一句話' : '✉️ 你的信'; css('mail', roomy ? { left: '50%', right: 'auto', top: mid + roof.th + 14, bottom: 'auto', transform: 'translateX(-50%)' } : { left: 'auto', right: 14, top: 'auto', bottom: 'max(8px, env(safe-area-inset-bottom))', transform: 'none' });
+    css('gift', wide ? { left: W * .05, width: clamp(Math.min(W * .21, H * .4), 150, 360), top: H * .4 } : { left: 14, width: Math.min(W * .41, 176), top: Math.min(y + h * .3 + 14, H - 122 - Math.min(W * .41, 176) * .53) }); // 手機：下面要留給左下角的連結
     // 星星
     const q = still('back'), r = seeded(77), n = Math.round(W * H / 7000); twinkle = [];
     q.fillStyle = '#fff'; for (let i = 0; i < n; i++) { q.globalAlpha = .2 + r() * .6; q.beginPath(); q.arc(r() * W, r() ** 1.4 * roof.y, .5 + r() * .9, 0, TAU); q.fill(); }
@@ -84,11 +84,13 @@
     city(still('city')); relay = true; sky.layout();
   }
   function view() { // 給紙飛機和星星用：畫面大小、屋頂，和星星要避開的地方（no）
-    const goal = dotGoal, party = since() >= 0, box = (key) => { const { out } = cellsFor(key), h = out[0][2], x = out.map((c) => c[0]), y = out.map((c) => c[1]); return [Math.min(...x), Math.min(...y), Math.max(...x) + h * .714, Math.max(...y) + h * (key === 'wait' ? 1.3 : 1)]; };
-    const el = (id) => { const e = $(id), r = document.createRange(); r.selectNodeContents(e); const q = e.tagName === 'H1' ? r.getBoundingClientRect() : e.getBoundingClientRect(); return [q.left, q.top, q.right, q.bottom]; }, { x, y, ay, kk } = me, tw = Math.min(H * (wide ? .34 : .25), 330 * clamp(H / 850, .5, 1.5)), tx = W * (wide ? .19 : .2);
-    const no = [...(party ? ['mini'] : ['wait', 'two']).map(box), el('title'), el('share'), el('sound'), el('full'), [x - 122 * kk - 300, ay - 205 * kk - 95, x - 100 * kk, ay - 205 * kk], [x - 150 * kk, y - 40 * kk, x + 150 * kk, ay], [tx - tw * .12, roof.y - tw * .8, tx + tw * .12, H]];
-    if (party) { if (!$('after').hidden) no.push(el('after')); no.push(wide ? [0, H * .38, W * .05 + 380, H] : [0, y - 20, 200, H]); } else no.push([W / 2 - 230, 0, W / 2 + 230, wide ? 110 : 70]); dotGoal = goal; // 寬螢幕最上面中間要留給最後十秒的算式
-    return { W, H, wide, me, ridge, drop: roof.drop, no, low: wide ? roof.y - clamp(H * .13, 50, 130) : y - 12 };
+    const goal = dotGoal, party = since() >= 0, tight = !wide || H < 520, rect = (e) => { const q = e.getBoundingClientRect(); return [q.left, q.top, q.right, q.bottom]; }, { x, y, ay, kk } = me, tw = Math.min(H * (wide ? .34 : .25), 330 * clamp(H / 850, .5, 1.5)), tx = W * (wide ? .19 : .2);
+    const cell = (key) => cellsFor(key).out.map(([a, b, h]) => [a, b, a + h * .714, b + h]), all = (l) => [Math.min(...l.map((r) => r[0])), Math.min(...l.map((r) => r[1])), Math.max(...l.map((r) => r[2])), Math.max(...l.map((r) => r[3]))], title = document.createRange(); title.selectNodeContents($('title'));
+    const no = [rect(title), ...['share', 'sound', 'full'].map((k) => rect($(k))), [x - 122 * kk - 300, ay - 205 * kk - 95, x - 100 * kk, ay - 205 * kk], [x - 150 * kk, y - 40 * kk, x + 150 * kk, ay], [tx - tw * .12, roof.y - tw * .8, tx + tw * .12, H]];
+    if (party) { no.push(all(cell('mini'))); if (!$('after').hidden) no.push(rect($('after'))); no.push(wide ? [0, H * .38, W * .05 + 380, H] : [0, y - 20, 200, H]); }
+    else if (tight) { no.push(...cell('wait'), ...[...$('units').children].map(rect)); } // 小螢幕：數字中間的空位也放星星，最後一分鐘再收起來
+    else { const w = all(cell('wait')); w[3] += (w[3] - w[1]) * .3; no.push(w, all(cell('two')), [W / 2 - 230, 0, W / 2 + 230, 110]); } // 大螢幕：最後十秒的大數字和算式也要避開
+    dotGoal = goal; return { W, H, wide, tight, me, ridge, drop: roof.drop, no, low: wide ? roof.y - clamp(H * .13, 50, 130) : y - 12 };
   }
   function city(q) {
     const r = seeded(11), k = clamp(H / 850, .5, 1.5), base = ridge(W * .3) + 30;
