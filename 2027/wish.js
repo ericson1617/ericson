@@ -30,7 +30,7 @@ window.wishes = ({ now, calm, say, cue, sfx, look, glow, view }) => {
     }
   }
   function place() { // 紙飛機停在哪裡；手機過完年之後，左邊要讓給桌布
-    const { W, me, wide, ridge, drop } = view(), party = phase === 'after', x = W * (wide ? .6 : party ? .475 : W < 360 ? .36 : .31), s = clamp(me.h * .23, 34, 66), a = Math.atan2(drop, W), y = ridge(x); home = { x, s, a, y: y - s * .26 };
+    const { W, me, wide, ridge, drop, crew } = view(), party = phase === 'after', x = crew ? (wide ? Math.max(W * .92, me.x + me.h * .5) : W * .155) : W * (wide ? .6 : party ? .475 : W < 360 ? .36 : .31), s = clamp(me.h * .23, 34, 66), a = Math.atan2(drop, W), y = ridge(x); home = { x, s, a, y: y - s * .26 };
     for (const [k, v] of [['cx', x], ['cy', y + s * .16], ['rx', s], ['ry', s * .16]]) shade.setAttribute(k, v); Object.assign(tag.style, { left: x + 'px', top: home.y + 'px', width: Math.max(80, s * 2.3) + 'px', height: Math.max(56, s * 1.3) + 'px' }); // 按鈕是透明的，蓋在飛機上
   }
   const show = (on) => { svg.style.display = on ? '' : 'none'; };

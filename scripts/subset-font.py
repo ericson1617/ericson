@@ -46,7 +46,7 @@ if not os.path.exists('/tmp/huninn.ttf'):
     urllib.request.urlretrieve(TC, '/tmp/huninn.ttf')
 have = {chr(c) for c in TTFont('/tmp/zmg-500.ttf').getBestCmap()}  # 表情符號等字型沒有的字不用列
 core &= have; extra &= have
-ny = {c for c in ''.join(chr(c) for c in range(0x20, 0x7f)) + '，。、！？：；「」（）～…—・０１２３４５６７８９' + ''.join(strip(read('2027/' + f)) for f in ('index.html', 'show.js', 'wish.js')) if ord(c) >= 0x20}
+ny = {c for c in ''.join(chr(c) for c in range(0x20, 0x7f)) + '，。、！？：；「」（）～…—・０１２３４５６７８９' + ''.join(strip(read('2027/' + f)) for f in ('index.html', 'show.js', 'wish.js', 'pals.js')) if ord(c) >= 0x20}
 print(len(core), 'chars +', len(extra), 'extra')
 
 out = ROOT / 'assets' / 'fonts'

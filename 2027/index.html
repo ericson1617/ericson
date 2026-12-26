@@ -62,13 +62,14 @@ main > * { position: fixed; z-index: 2; }
 #after div { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; text-shadow: none; }
 
 /* 阿光和他說的話 */
-#guy { z-index: 3; } #me { z-index: 3; } #me img { position: absolute; left: -4.93%; top: -1.81%; width: 104.64%; height: 103.38%; } #me.live img { visibility: hidden; }
+#pals { z-index: 2; left: 0; } #pal-taps { inset: 0 auto auto 0; z-index: 2; } #pal-taps button { position: fixed; border-radius: 40% 40% 20px 20px; } #guy { z-index: 3; } #me { z-index: 3; } #me img { position: absolute; left: -4.93%; top: -1.81%; width: 104.64%; height: 103.38%; } #me.live img { visibility: hidden; }
+#pal-say { z-index: 5; padding: 7px 13px; border-radius: 16px; background: #fff; color: #20224F; font-size: 15px; line-height: 1.45; text-align: center; box-shadow: 0 8px 24px rgba(5, 6, 30, .4); opacity: 0; transition: opacity .35s; pointer-events: none; } #pal-say.show { opacity: 1; } #pal-say::after { content: ""; position: absolute; left: var(--t); bottom: -6px; width: 13px; height: 13px; margin-left: -6.5px; background: #fff; border-radius: 0 0 4px 0; transform: rotate(45deg); }
 #say { z-index: 5; max-width: 300px; padding: 9px 15px; border-radius: 18px 18px 4px 18px; background: #fff; color: #20224F; font-size: 16px; line-height: 1.5; text-wrap: balance; box-shadow: 0 8px 24px rgba(5, 6, 30, .4); opacity: 0; transition: opacity .5s; pointer-events: none; } #say.show { opacity: 1; }
 
 /* 兩顆光把桌布吊下來 */
 #gift { z-index: 4; padding: 7px 7px 5px; border-radius: 14px; background: #FFF8E6; color: #4A3510; font-size: 14px; line-height: 1.4; box-shadow: 0 14px 40px rgba(5, 6, 30, .55); transform-origin: 50% -120px; transition: scale 1.6s, translate 1.6s; animation: drop 5s cubic-bezier(.2, .7, .3, 1) both, sway 5s 5s ease-in-out infinite; }
 #gift img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 9px; } #gift b { display: block; font-weight: 900; font-size: 1.12em; margin-top: 5px; }
-#gift.small { scale: .7; translate: -14% 40%; }
+#gift.small { scale: .7; translate: -14% var(--low, 40%); }
 #gift::before, #gift::after { content: ""; position: absolute; top: -120px; width: 1.5px; height: 120px; background: linear-gradient(rgba(255, 236, 180, .9), rgba(255, 236, 180, .35)); } #gift::before { left: 14%; } #gift::after { right: 14%; }
 #gift i { position: absolute; top: -127px; width: 14px; height: 14px; margin: 0 -6px; border-radius: 50%; background: #FFF6D8; box-shadow: 0 0 18px 7px rgba(255, 220, 130, .75); } #gift i:first-of-type { left: 14%; } #gift i:last-of-type { right: 14%; }
 @keyframes drop { from { transform: translateY(-105vh) rotate(5deg); } 70% { transform: rotate(-3deg); } to { transform: none; } }
@@ -105,7 +106,7 @@ body[data-phase="last"] #sky button { pointer-events: none; } body[data-phase="s
 @media (max-width: 639px), (max-height: 519px), (max-aspect-ratio: 85/100) { body[data-phase="last"] #sky button { opacity: 0; animation: none; } }
 body:not([data-phase="wait"]) #units, body:not([data-phase="last"]) #hug, body[data-ten] #hug, body:not([data-phase="show"]) #cap { display: none; }
 body:is([data-phase="last"], [data-phase="show"], [data-phase="after"]) #title { opacity: 0; }
-body[data-phase="last"] #say { display: none; }
+body[data-phase="last"] :is(#say, #pal-say) { display: none; }
 @media (max-width: 700px) { #views span { display: none; } #views b { margin-right: 4px; } #mail { padding: 7px 15px; font-size: 15px; } #say { font-size: 15px; } #gift { font-size: 12.5px; } }
 @media (max-height: 519px) and (min-width: 560px) { #title { top: 20px; left: 18px; right: auto; font-size: 19px; } #views { display: none; } } @media (max-height: 519px) and (max-width: 559px) { #title { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
@@ -132,10 +133,13 @@ body[data-phase="last"] #say { display: none; }
   <section id="after" hidden><h2>謝謝你陪俺跨年</h2><p>新的一年，看見自己可能的光吧 ✨</p><div><button id="again" class="pill main" type="button">🎆 再放一次煙火</button><a class="pill" href="../">回阿光的網站</a></div></section>
   <button id="gift" type="button" hidden><i></i><i></i><img id="gift-img" alt=""><b>跨年限定桌布</b>點開就能下載</button>
   <button id="mail" class="pill" type="button" hidden></button>
+  <canvas id="pals" aria-hidden="true"></canvas>
+  <div id="pal-taps"></div>
   <canvas id="guy" aria-hidden="true"></canvas>
   <button id="letter" type="button" aria-label="點紙飛機，寫一句話給 2027 的自己" hidden></button>
   <button id="me" type="button" aria-label="跟阿光說說話"><img alt="阿光" src="../assets/2027/sit.webp"></button>
   <p id="say" role="status"></p>
+  <p id="pal-say" role="status"></p>
 </main>
 <footer><a id="home" href="../">阿光的網站</a><p id="views" hidden><span>已經有 </span><b></b><span> 個</span>人來點亮 2027</p></footer>
 <svg id="paper" aria-hidden="true" style="display: none"></svg>
@@ -146,7 +150,8 @@ body[data-phase="last"] #say { display: none; }
 <dialog id="dlg-open" aria-labelledby="do-t"><form method="dialog"><h2 id="do-t"></h2><div id="letter-text"></div><div class="row"><button class="pill main">好，我收到了 ❤️</button></div></form></dialog>
 <dialog id="dlg-wall" aria-labelledby="dw-t"><form method="dialog"><h2 id="dw-t">跨年限定桌布，送給陪俺倒數的你</h2><img id="wall-img" alt="阿光的 2027 跨年限定桌布"><div class="row"><a id="dl-pc" class="pill main" download>下載電腦版</a><a id="dl-phone" class="pill main" download>下載手機版</a><button class="pill" style="order: 2">關閉</button></div></form></dialog>
 <script src="aguang.js?v=3"></script>
-<script src="wish.js?v=7"></script>
-<script src="show.js?v=12"></script>
+<script src="wish.js?v=8"></script>
+<script src="pals.js?v=1"></script>
+<script src="show.js?v=13"></script>
 </body>
 </html>
