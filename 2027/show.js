@@ -23,16 +23,16 @@
   };
   const HUGS = { 60: '深呼吸，這一年辛苦了。', 50: '謝謝 2026 年的自己，願意嘗試那麼多事。', 40: '沒做完的事，也沒關係。', 30: '所以，別怕。', 20: '準備好了嗎？一起數！' };
   const LAST = { 10: '1 + 2 + 3 + 4', 9: '3<sup>2</sup>', 8: '2<sup>3</sup>', 7: '111<sub>(2)</sub>', 6: '3!', 5: '√25', 4: '2<sup>2</sup>', 3: '1 + 2', 2: '√4', 1: '0!' };
-  const ACTS = [ // 第幾秒開始、標題、一句話、阿光的動作
-    [0, '2027 新年快樂！', '俺好開心，可以跟你一起走到這裡。', 'cheer'],
-    [20, '質數煙火　2、3、5、7、11', '2027 也是質數，獨一無二，跟你一樣。', 'watch'],
-    [50, '費氏數列　1、1、2、3、5、8', '今天的你，是前面每一個自己加起來的。', 'watch'],
-    [80, '咦，那是俺？', '不小心把自己也放上去了 XD', 'cheer'],
-    [110, '星形線　✦', '放下一些迷惘，看見自己可能的光吧 ✨', 'watch'],
-    [140, '心臟線　r = 1 − sin θ', '送給這一年，一直陪著你的人 ❤️', 'wish'],
+  const ACTS = [ // 第幾秒開始、標題、一句話、阿光的動作（每 5 秒換下一個，輪完再從頭）
+    [0, '2027 新年快樂！', '俺好開心，可以跟你一起走到這裡。', 'cheer cheer cheer point'],
+    [20, '質數煙火　2、3、5、7、11', '2027 也是質數，獨一無二，跟你一樣。', 'point watch watch'],
+    [50, '費氏數列　1、1、2、3、5、8', '今天的你，是前面每一個自己加起來的。', 'watch watch point'],
+    [80, '咦，那是俺？', '不小心把自己也放上去了 XD', 'point point cheer'],
+    [110, '星形線　✦', '放下一些迷惘，看見自己可能的光吧 ✨', 'watch watch point'],
+    [140, '心臟線　r = 1 − sin θ', '送給這一年，一直陪著你的人 ❤️', 'wish wish watch'],
     [170, '玫瑰線　r = cos kθ', '慢慢來，時間到了就會開花。', 'watch'],
-    [200, '正多邊形　3、4、5、6、8', '每次多一點點，就會越來越圓滿。', 'watch'],
-    [230, '向日葵　137.5°', '每一顆種子，都找得到自己的位置。', 'watch'],
+    [200, '正多邊形　3、4、5、6、8', '每次多一點點，就會越來越圓滿。', 'point watch watch'],
+    [230, '向日葵　137.5°', '每一顆種子，都找得到自己的位置。', 'watch watch point'],
     [255, '滿天金柳', '先不急著許願，看一下就好。', 'watch'],
     [275, '最後 25 秒', '2026 謝謝你，2027 請多指教！', 'cheer'],
   ];
@@ -50,7 +50,7 @@
   const along = (gl, n) => Array.from({ length: n }, (_, i) => { const u = i / Math.max(1, n - 1) * STEPS, k = Math.min(STEPS - 1, Math.floor(u)), f = u - k, a = gl.p[k], b = gl.p[k + 1]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; });
 
   // ===== 畫面大小、城市和屋頂（不會動的只畫一次）=====
-  let W, H, R, B, wide, Q = 1, me; // R 畫布倍率、B 煙火半徑、Q 畫質、me 阿光的位置
+  let W, H, R, B, wide, Q = 1, me, posed = ''; // R 畫布倍率、B 煙火半徑、Q 畫質、me 阿光的位置、posed 現在的動作
   const roof = { y: 0, drop: 0, th: 0 }, ridge = (x) => roof.y + (1 - x / W) * roof.drop;
   const g = $('fire').getContext('2d');
   const seeded = (s) => () => (s = s * 16807 % 2147483647) / 2147483647;
@@ -64,17 +64,17 @@
   const star = (q, x, y, r, a) => { q.globalAlpha = a; q.fillStyle = '#FFE08A'; q.beginPath(); for (let i = 0; i < 8; i++) { const d = i % 2 ? r * .3 : r, z = i * TAU / 8; q.lineTo(x + Math.sin(z) * d, y - Math.cos(z) * d); } q.fill(); q.globalAlpha = 1; };
   let twinkle = [];
   function still(id) { const c = $(id), r = Math.min(devicePixelRatio || 1, 2), q = c.getContext('2d'); c.width = W * r; c.height = H * r; q.setTransform(r, 0, 0, r, 0, 0); return q; }
+  const css = (id, o) => { for (const k in o) $(id).style[k] = typeof o[k] === 'number' ? o[k] + 'px' : o[k]; };
+  const REACH = { cheer: 236, point: 208, wave: 152 }, place = () => { const { x, ay, kk } = me, far = (REACH[posed] || 122) * kk; css('say', { right: W - x + far, bottom: H - ay + (wide && H < 520 ? 500 : 205) * kk, maxWidth: Math.min(300, x - far - 14) }); }; // 手伸出去的時候，對話泡泡往左讓一點；手機橫放時移到頭上，才不會蓋到字幕
   function layout() {
     W = innerWidth; H = innerHeight; wide = W >= 640 && W > H * .85;
     R = Math.min(devicePixelRatio || 1, 2, Math.sqrt(3.2e6 / (W * H))) * (Q < 1 ? .7 : 1); $('fire').width = W * R; $('fire').height = H * R;
     B = Math.min(W * .36, H * .2, 230); roof.y = H - clamp(H * .2, 78, 215); roof.drop = Math.min(W * .12, 150, H * .13); roof.th = clamp(H * .062, 30, 64);
-    const h = clamp(Math.min(H * .31, W * .52), 112, 320), w = h * 304 / 558, x = W * (wide ? .8 : .75), y = ridge(x) - h * 365 / 558; me = { x, y, h, w };
-    const kk = h / 558, dpr = Math.min(devicePixelRatio || 1, 2); $('guy').width = 420 * kk * dpr; $('guy').height = 675 * kk * dpr;
-    const css = (id, o) => { for (const k in o) $(id).style[k] = typeof o[k] === 'number' ? o[k] + 'px' : o[k]; }, mid = ridge(W / 2);
-    css('guy', { left: x - 2 * kk - 210 * kk, top: y + 365 * kk - 460 * kk, width: 420 * kk, height: 675 * kk });
+    const h = clamp(Math.min(H * .31, W * .52), 112, 320), kk = h / 558, w = 304 * kk, x = W * (wide ? .8 : .75), ay = ridge(x), y = ay - 365 * kk, mid = ridge(W / 2); me = { x, y, h, w, kk, ax: x - 2 * kk, ay }; // kk：阿光的 1 單位是幾個像素；ax、ay：他坐在屋頂上的那一點
+    if (guy) { const [side, up, down] = guy.stage, dpr = Math.min(devicePixelRatio || 1, 2); $('guy').width = side * 2 * kk * dpr; $('guy').height = (up + down) * kk * dpr; css('guy', { left: me.ax - side * kk, top: ay - up * kk, width: side * 2 * kk, height: (up + down) * kk }); }
     css('me', { left: x - w / 2, top: y, width: w, height: h });
-    css('say', { right: W - x + w * .4, bottom: H - y - h * .3, maxWidth: Math.min(300, x - w * .4 - 14) });
-    css('hug', { top: wide ? Math.min(H * .68, mid - 90) : y - 66 }); css('cap', { top: wide ? mid - 116 : y - 92 });
+    place();
+    css('hug', { top: wide ? Math.min(H * .68, mid - 90) : y - 66 }); css('cap', { top: wide ? mid - 116 : y - 92 - 95 * kk });
     css('after', { top: H * (wide ? .4 : .34) }); css('mail', { top: mid + roof.th + 14 });
     css('gift', wide ? { left: W * .05, width: clamp(Math.min(W * .21, H * .4), 150, 360), top: H * .4 } : { left: 14, width: Math.min(W * .41, 176), top: y + h * .3 + 14 });
     // 星星
@@ -222,6 +222,13 @@
     }
   }
 
+  function sparkler(t) { // 仙女棒：手移到哪裡，火花就跟到哪裡
+    if (!guy || !guy.tip) return; const k = me.kk, x = me.ax + guy.tip[0] * k, y = me.ay + guy.tip[1] * k, rnd = Math.random, z = (78 + 18 * rnd()) * k, dot = (c, x, y, r) => g.drawImage(c, x - r, y - r, r * 2, r * 2);
+    g.globalAlpha = .9; dot(halo(GOLD), x, y, z); dot(glow(GOLD), x, y, z * .3); g.lineWidth = Math.max(1, 2.4 * k); g.strokeStyle = `rgb(${WHITE})`; g.beginPath();
+    for (let i = 0; i < 16; i++) { const a = rnd() * TAU, r = (18 + 36 * rnd() ** 2) * k, c = Math.cos(a) * r, s = Math.sin(a) * r; g.moveTo(x + c * .35, y + s * .35); g.lineTo(x + c, y + s); } g.stroke();
+    for (let i = 0; i < 10; i++) { const v = t / 700 + i * .37, u = v % 1, a = (Math.floor(v) * 7 + i * 13) % 20 / 20 * TAU, d = 70 * k * u; g.globalAlpha = 1 - u; dot(glow(GOLD), x + Math.cos(a) * d, y + Math.sin(a) * d * .7 + 95 * k * u * u, (9 - 4 * u) * k); } // 掉下來的小火星
+  }
+
   // ===== 聲音：用程式合成，預設關 =====
   let ac, bus, noise, loud = false;
   function wake() {
@@ -240,35 +247,37 @@
 
   // ===== 每一秒：換階段、換字、換動作 =====
   const seen = {}, put = (id, html) => { if (seen[id] === html) return; seen[id] = html; const e = $(id); e.innerHTML = html; e.classList.remove('fade'); void e.offsetWidth; e.classList.add('fade'); };
-  let sayEnd = 0, talkNext = 0, talkAt = 0, posed = '', watched = 0, arrived = null;
+  let sayEnd = 0, talkNext = 0, talkAt = 0, watched = 0, arrived = null, plan = 'wait', cues = []; // plan 現在該做的動作、cues 臨時插播的動作
   const say = (s, ms = 6500) => { const b = $('say'), r = document.createRange(); b.style.width = ''; b.textContent = s; r.selectNodeContents(b); b.style.width = Math.ceil(r.getBoundingClientRect().width) + 31 + 'px'; /* 兩行的時候，泡泡剛好包住字 */ $('say').classList.add('show'); sayEnd = Date.now() + ms; if (guy) guy.talk(Math.min(ms, s.length * 95)); };
-  const pose = (k) => { if (guy && posed !== k) guy.mood(posed = k); };
+  const pose = (k) => { if (posed === k) return; posed = k; if (guy) guy.mood(k); place(); };
+  const cue = (...list) => { let at = performance.now(); cues = list.map(([k, ms]) => [k, at += ms]); pose(cues[0][0]); }; // 依序做幾個動作，做完回到原本的
   function chat(T) { // 看時間說不同的話
     const h = new Date(now() + 8 * 36e5).getUTCHours(), left = -T, set = left < 600 ? 'soon' : left < 3600 ? 'hour' : h < 5 ? 'late' : left < 86400 ? 'eve' : 'far', a = TALK[set]; say(a[talkNext++ % a.length], 7500); talkAt = Date.now();
   }
   const letter = { get: () => { try { return JSON.parse(localStorage.getItem('ericson-letter-2027')); } catch (e) { return null; } }, set: (v) => { try { v ? localStorage.setItem('ericson-letter-2027', JSON.stringify(v)) : localStorage.removeItem('ericson-letter-2027'); } catch (e) { /* 存不了就算了 */ } } };
   function tick(T) {
     const n = Math.ceil(-T), phase = T < -60 ? 'wait' : T < 0 ? 'last' : T < SHOW ? 'show' : 'after', late = arrived === null; if (late) arrived = T;
+    if (phase === 'last' || T >= 0 && T < 2) cues = [];
     body.dataset.phase = phase; body.toggleAttribute('data-ten', phase === 'last' && n <= 10);
     if (phase !== 'after') $('after').hidden = true;
     if (Date.now() > sayEnd) $('say').classList.remove('show');
     if (phase === 'wait') {
-      pose(n < 600 ? 'tense' : 'wait'); if (Date.now() - talkAt > 12000 && performance.now() > 3200) chat(T);
+      plan = n < 600 ? 'tense' : 'wait'; if (late) cue(['wave', 5200]); if (Date.now() - talkAt > 12000 && performance.now() > 3200) chat(T);
       if (late || n % 60 === 0) $('sr').textContent = `距離 2027 年還有 ${Math.floor(n / 86400)} 天 ${Math.floor(n / 3600) % 24} 小時 ${Math.floor(n / 60) % 60} 分`;
       $('letter').textContent = letter.get() ? '✉️ 俺收好了，午夜還給你' : '✉️ 寫一句話給 2027 的自己';
     } else if (phase === 'last') {
-      pose('tense'); for (const d of ['dlg-letter', 'dlg-open', 'dlg-wall']) if ($(d).open) $(d).close();
+      plan = 'tense'; for (const d of ['dlg-letter', 'dlg-open', 'dlg-wall']) if ($(d).open) $(d).close();
       if (n > 10) put('hug', HUGS[Math.ceil(n / 10) * 10]); else { put('formula', LAST[n]); if (loud) note(ac.currentTime, .16, 880, 860, .3, 'triangle'); }
       $('sr').textContent = n <= 10 ? String(n) : '';
     } else if (phase === 'show') {
       const k = ACTS.findLastIndex ? ACTS.findLastIndex((a) => T >= a[0]) : ACTS.filter((a) => T >= a[0]).length - 1, act = ACTS[k];
       put('cap', arrived > 3 && T - arrived < 6 && !replay ? '<b>晚到也沒關係</b><span>煙火還在放，快坐下來一起看～</span>' : `<b>${act[1]}</b><span>${act[2]}</span>`);
-      pose(act[3]); $('sr').textContent = ''; watched++;
+      const moves = act[3].split(' '); plan = moves[Math.floor((T - act[0]) / 5) % moves.length]; $('sr').textContent = ''; watched++;
       if (T < 1.5) { say('新年快樂！！🎉', 9000); if (loud) [523, 659, 784, 1047].forEach((hz, i) => note(ac.currentTime + i * .07, 1.8, hz, hz, .22, 'triangle')); }
       else if (T >= 15 && T < 16.1 && !$('gift').hidden) say('這張桌布送你，只有今天有喔！', 8000);
       else if (T >= 30 && T < 31.1 && letter.get()) say('對了，這是你之前交給俺保管的。', 9000);
     } else {
-      pose('wave'); const ok = watched > 20 || replay;
+      plan = 'wave'; const ok = watched > 20 || replay;
       if ($('after').hidden) { $('after').querySelector('h2').textContent = ok ? '謝謝你陪俺跨年' : '錯過了也沒關係'; $('after').querySelector('p').textContent = ok ? '新的一年，一起發光發熱啦～' : '按一下，俺再放一次給你看。'; $('after').hidden = false; }
     }
     const party = phase === 'show' || phase === 'after', gift = party && (T >= 10) && now() < GIFT_END && now() >= TARGET; if (gift && !$('gift-img').src) $('gift-img').src = WALL.small[0]; $('gift').hidden = !gift; $('gift').classList.toggle('small', T > 32);
@@ -276,31 +285,34 @@
   }
 
   // ===== 主迴圈 =====
-  let eye = { till: 0 }, sec = null, prev = 0, slow = 0, count = 0, before = 0;
+  let eye = { till: 0 }, wished = 0, sec = null, prev = 0, slow = 0, count = 0, before = 0;
   function frame(t) {
     requestAnimationFrame(frame); if (calm && t - before < 900) return;
     const T = since(), dt = t - before; before = t;
     if (Q === 1 && !calm && dt < 200) { slow += dt; if (++count === 90) { if (slow / 90 > 27) { Q = .5; layout(); } slow = count = 0; } } // 跑不動就降一點畫質
     if (Math.floor(T) !== sec) { sec = Math.floor(T); tick(T); }
+    while (cues.length && t > cues[0][1]) cues.shift(); pose(cues.length ? cues[0][0] : plan);
     g.setTransform(R, 0, 0, R, 0, 0); g.clearRect(0, 0, W, H);
     twinkle.forEach(([x, y, r], i) => star(g, x, y, r, .35 + .6 * Math.abs(Math.sin(t / 1300 + i * 1.9))));
-    if (T < -60 && !calm) { const k = Math.floor(t / 9000), u = (t % 9000) / 850; if (u < 1) { const r = seeded(k * 97 + 5), x = (.15 + r() * .6) * W, y = (.05 + r() * .2) * H, v = u * W * .16, m = g.createLinearGradient(x + v - 90, y + v * .4 - 36, x + v, y + v * .4); m.addColorStop(0, 'rgba(255,240,200,0)'); m.addColorStop(1, `rgba(255,240,200,${.9 * Math.sin(u * Math.PI)})`); g.strokeStyle = m; g.lineWidth = 2; g.beginPath(); g.moveTo(x + v - 90, y + v * .4 - 36); g.lineTo(x + v, y + v * .4); g.stroke(); } } // 流星
+    if (T < -60 && !calm) { const k = Math.floor(t / 9000), u = (t % 9000) / 850; if (u < 1) { if (k % 4 === 2 && k !== wished) { wished = k; talkAt = Date.now(); cue(['point', 2600], ['wish', 3600]); say('有流星！快許願～', 5600); } const r = seeded(k * 97 + 5), x = (.15 + r() * .6) * W, y = (.05 + r() * .2) * H, v = u * W * .16, m = g.createLinearGradient(x + v - 90, y + v * .4 - 36, x + v, y + v * .4); m.addColorStop(0, 'rgba(255,240,200,0)'); m.addColorStop(1, `rgba(255,240,200,${.9 * Math.sin(u * Math.PI)})`); g.strokeStyle = m; g.lineWidth = 2; g.beginPath(); g.moveTo(x + v - 90, y + v * .4 - 36); g.lineTo(x + v, y + v * .4); g.stroke(); } } // 流星
     g.globalCompositeOperation = 'lighter'; g.lineCap = 'round'; const light = [0, 0, 0]; let at = null, newest = -9; // 煙火照在阿光身上的光、他要看的方向
     if (T > -2 && T < SHOW + 5) { const S = calm ? Math.floor(T / 3) * 3 + .8 : T; for (const s of show) { const a = S - s.t; if (a < -s.rise || a > (FEEL[s.kind] || DRAWN)[0]) { if (a > 5) s.d = null; continue; } if (loud && a >= 0 && prev < s.t && T - prev < .5) boom(s); burst(s, a, S); if (a >= 0 && a < 2 && !s.far && !s.quiet) { const v = Math.exp(-a * 2.6) * s.size * .36; s.col.split(',').forEach((c, i) => { light[i] += c / 255 * v; }); if (s.t > newest && s.size > .6) { newest = s.t; at = [clamp((s.x * W - me.x) / W * 2, -1, 1), 0]; } } } }
     if (!at && t < eye.till) at = [clamp((eye.x - me.x) / W * 2.4, -1, 1), clamp((me.y + me.h * .25 - eye.y) / H * 1.6, -.6, .9)]; // 沒有煙火時，眼睛跟著滑鼠或手指
-    lights(T, t); if (guy) guy.frame(calm ? 0 : Math.min(dt, 60) / 1000, at, light.map((v) => Math.min(v, .36))); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; prev = T;
+    if (guy && guy.tip) [.1, .08, .03].forEach((v, i) => { light[i] += v * (.85 + .15 * Math.sin(t / 45)); }); // 仙女棒的光
+    lights(T, t); if (guy) guy.frame(calm ? 0 : Math.min(dt, 60) / 1000, at, light.map((v) => Math.min(v, .36))); sparkler(t); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; prev = T;
   }
 
   // ===== 按鈕 =====
   for (const k of ['pointermove', 'pointerdown']) addEventListener(k, (e) => { eye = { x: e.clientX, y: e.clientY, till: performance.now() + 2600 }; }, { passive: true });
   const toast = (s) => { $('toast').textContent = s; $('toast').classList.add('show'); setTimeout(() => $('toast').classList.remove('show'), 2200); };
-  $('me').addEventListener('click', () => { const T = since(); if (guy) guy.poke(); if (T < -60) chat(T); else if (T >= 0) say(['新年快樂！！🎉', '今年也一起發光發熱啦～', '有你一起看，真好。'][talkNext++ % 3]); });
+  const TRICKS = ['cheer', 'point', 'wave', 'wish', 'tense']; let trick = 0; // 點阿光，他會換一個動作
+  $('me').addEventListener('click', () => { const T = since(); if (T < -60 || T >= 0) { if (TRICKS[trick % 5] === posed) trick++; cue([TRICKS[trick++ % 5], 3600]); } if (guy) guy.poke(); if (T < -60) chat(T); else if (T >= 0) say(['新年快樂！！🎉', '今年也一起發光發熱啦～', '有你一起看，真好。'][talkNext++ % 3]); });
   $('share').addEventListener('click', async () => { const url = document.querySelector('link[rel=canonical]').href, o = { title: document.title, text: '跨年夜一起倒數，歸零還有 5 分鐘煙火！', url }; try { if (navigator.share) await navigator.share(o); else { await navigator.clipboard.writeText(url); toast('連結複製好了，貼給朋友吧！'); } } catch (e) { /* 取消分享 */ } });
   $('sound').addEventListener('click', () => { loud = !loud; $('sound').setAttribute('aria-pressed', loud); if (loud) { wake(); note(ac.currentTime + .05, .3, 660, 990, .2, 'triangle'); } toast(loud ? '聲音打開了' : '聲音關掉了'); });
   if (document.documentElement.requestFullscreen) $('full').addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {})); else $('full').hidden = true;
   $('again').addEventListener('click', () => { replay = Date.now() + 10400; $('after').hidden = true; });
   $('letter').addEventListener('click', () => { const v = letter.get(); $('words').value = v ? v.text : ''; $('dlg-letter').showModal(); });
-  $('dlg-letter').addEventListener('close', () => { if ($('dlg-letter').returnValue !== 'yes') return; const s = $('words').value.trim(); letter.set(s ? { text: s, at: now() } : null); if (s) say('收到！俺會好好保管。'); tick(since()); });
+  $('dlg-letter').addEventListener('close', () => { if ($('dlg-letter').returnValue !== 'yes') return; const s = $('words').value.trim(); letter.set(s ? { text: s, at: now() } : null); if (s) { say('收到！俺會好好保管。'); cue(['wish', 4200]); } tick(since()); });
   $('mail').addEventListener('click', () => { const v = letter.get(); if (!v) return; const d = new Date(v.at + 8 * 36e5); $('do-t').textContent = `${d.getUTCFullYear()} 年 ${d.getUTCMonth() + 1} 月 ${d.getUTCDate()} 日的你，留給現在的你`; $('letter-text').textContent = v.text; $('dlg-open').showModal(); });
   $('gift').addEventListener('click', () => { $('dl-pc').classList.toggle('main', wide); $('dl-phone').classList.toggle('main', !wide); $('dl-pc').style.order = wide ? 0 : 1; $('wall-img').src = WALL.small[wide ? 0 : 1]; $('dl-pc').href = WALL.pc; $('dl-pc').download = '阿光的2027跨年桌布-電腦版.jpg'; $('dl-phone').href = WALL.phone; $('dl-phone').download = '阿光的2027跨年桌布-手機版.jpg'; $('dlg-wall').showModal(); });
   for (const d of document.querySelectorAll('dialog')) d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
