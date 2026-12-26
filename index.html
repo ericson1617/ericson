@@ -1,0 +1,2028 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>阿光 Ericson｜個人網站</title>
+<meta name="description" content="阿光（Ericson，YouTube「軟Q的阿光」）的個人網站：數學老師用 AI 做的互動網站、數學教材、學校小工具、AI 作品與影片，還有日常小心得。">
+<meta name="author" content="徐丙忠 Ericson">
+<meta name="google-site-verification" content="fsPGxtyOXvqUO4jYwW_PkEt4s2DYEuo-RadMpzP4X14">
+<link rel="canonical" href="https://ericson1617.github.io/ericson/">
+<meta name="theme-color" content="#141B5D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="阿光 Ericson">
+<meta property="og:url" content="https://ericson1617.github.io/ericson/">
+<meta property="og:title" content="阿光 Ericson 的個人網站">
+<meta property="og:description" content="阿光（Ericson）做過的網站、數學教材、學校工具、AI 作品與日常小心得，都收在這裡。">
+<meta property="og:image" content="https://ericson1617.github.io/ericson/assets/avatar.jpg">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="阿光 Ericson 的個人網站">
+<meta name="twitter:description" content="阿光（Ericson）做過的網站、數學教材、學校工具、AI 作品與日常小心得，都收在這裡。">
+<meta name="twitter:image" content="https://ericson1617.github.io/ericson/assets/avatar.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://ericson1617.github.io/ericson/#person",
+      "name": "徐丙忠",
+      "alternateName": ["Ericson", "徐丙忠 Ericson", "軟Q的阿光"],
+      "url": "https://ericson1617.github.io/ericson/",
+      "image": "https://ericson1617.github.io/ericson/assets/avatar.jpg",
+      "jobTitle": "數學教師",
+      "sameAs": [
+        "https://www.youtube.com/@ericson1617",
+        "https://www.facebook.com/Ericson2020",
+        "https://www.instagram.com/ericson1617/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ericson1617.github.io/ericson/#website",
+      "name": "徐丙忠 Ericson",
+      "alternateName": "徐丙忠的個人網站",
+      "url": "https://ericson1617.github.io/ericson/",
+      "inLanguage": "zh-Hant-TW",
+      "publisher": { "@id": "https://ericson1617.github.io/ericson/#person" }
+    }
+  ]
+}
+</script>
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<!-- 作品和心得的資料一開始就先抓，不用等整頁程式跑完 -->
+<script>window.DATA = Object.fromEntries(['works', 'notes'].map((f) => [f, fetch(f + '.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))]));</script>
+<!-- 字型只留網站用到的字（scripts/subset-font.py 產生）：主檔是首頁看得到的字，-x 檔是文章內文、節日等少用的字，用到才下載 -->
+<link rel="preload" href="assets/fonts/zmg-500.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* FONTS:START（由 scripts/subset-font.py 產生，不要手改） */
+@font-face { font-family: "Zen Maru Gothic"; font-weight: 500; font-display: swap; src: url(assets/fonts/zmg-500.woff2) format("woff2"); }
+@font-face { font-family: "Zen Maru Gothic"; font-weight: 700; font-display: swap; src: url(assets/fonts/zmg-700.woff2) format("woff2"); }
+@font-face { font-family: "Zen Maru Gothic"; font-weight: 900; font-display: swap; src: url(assets/fonts/zmg-900.woff2) format("woff2"); }
+@font-face { font-family: "Zen Maru Gothic"; font-weight: 500; font-display: swap; src: url(assets/fonts/zmg-500-x.woff2) format("woff2"); unicode-range: U+2605-2606,U+4e14,U+4e26,U+4e3b,U+4e4e,U+4e88,U+4f38,U+4fc2,U+4fdd,U+5019,U+5049,U+5074,U+508d,U+50b2,U+50f9,U+5144-5145,U+514d,U+517c,U+51a0,U+521d,U+5225,U+523b,U+525b,U+5269,U+529b,U+52aa,U+52c7,U+52f5,U+5354,U+53cd,U+53eb-53ec,U+542b,U+5440,U+547d,U+54e1,U+5546,U+5584,U+559a,U+5617,U+56f0,U+57f9,U+5805,U+5851,U+5883,U+58eb,U+590f,U+5916,U+5922,U+596e,U+5999,U+59cb,U+5b87,U+5b98-5b99,U+5bdf,U+5bf5,U+5c07,U+5c3c,U+5ddd,U+5e72,U+5eca,U+5ee0,U+5efa,U+5f1f,U+5f37,U+5f48,U+5f8b,U+5fa9,U+5fc5,U+5ff5,U+6015,U+6025,U+6027,U+6089,U+60d8,U+60f1,U+61b6,U+622a,U+6298,U+62b5,U+632b,U+633a,U+6392,U+63a1,U+6478,U+64c1,U+64c5,U+64d4,U+6545,U+655e,U+6562,U+6575,U+65b7,U+65bd,U+6625,U+66fe,U+670d,U+6797,U+67d0,U+68c4,U+695a,U+6982,U+6a13,U+6b0a,U+6b64,U+6beb,U+6dd8,U+6fc0,U+7169,U+719f,U+71ac,U+71b1,U+722d,U+7368,U+74f6,U+751a,U+76e1,U+775b,U+7761,U+7834,U+78a9,U+78da,U+78e8,U+7a0d,U+7acb,U+7b56,U+7bc4,U+7c64,U+7d0d,U+7d14,U+7d2f,U+7e3d,U+7f8e,U+800c,U+807d,U+80af,U+80f8,U+8108,U+81f3,U+81fa,U+82e5-82e6,U+84c4,U+885d,U+898f,U+8a1d,U+8a34,U+8aa0,U+8ab0,U+8b1d,U+8b5c,U+8c61,U+8ca0,U+8cac,U+8cbb,U+8cea,U+8d85,U+8dcc,U+8e5f,U+8ecd,U+8f2a,U+8f9b,U+8fad,U+8ff0,U+8ff7,U+9054,U+906d,U+9080-9081,U+9177,U+91ce-91cf,U+95ca,U+96c4,U+96d5,U+9732,U+9738,U+9760,U+978b,U+97ff,U+9838,U+9867,U+990a,U+9996,U+9a55,U+9a57,U+9a5a,U+9ad4,U+9b25; }
+@font-face { font-family: "Zen Maru Gothic"; font-weight: 700; font-display: swap; src: url(assets/fonts/zmg-700-x.woff2) format("woff2"); unicode-range: U+2605-2606,U+4e14,U+4e26,U+4e3b,U+4e4e,U+4e88,U+4f38,U+4fc2,U+4fdd,U+5019,U+5049,U+5074,U+508d,U+50b2,U+50f9,U+5144-5145,U+514d,U+517c,U+51a0,U+521d,U+5225,U+523b,U+525b,U+5269,U+529b,U+52aa,U+52c7,U+52f5,U+5354,U+53cd,U+53eb-53ec,U+542b,U+5440,U+547d,U+54e1,U+5546,U+5584,U+559a,U+5617,U+56f0,U+57f9,U+5805,U+5851,U+5883,U+58eb,U+590f,U+5916,U+5922,U+596e,U+5999,U+59cb,U+5b87,U+5b98-5b99,U+5bdf,U+5bf5,U+5c07,U+5c3c,U+5ddd,U+5e72,U+5eca,U+5ee0,U+5efa,U+5f1f,U+5f37,U+5f48,U+5f8b,U+5fa9,U+5fc5,U+5ff5,U+6015,U+6025,U+6027,U+6089,U+60d8,U+60f1,U+61b6,U+622a,U+6298,U+62b5,U+632b,U+633a,U+6392,U+63a1,U+6478,U+64c1,U+64c5,U+64d4,U+6545,U+655e,U+6562,U+6575,U+65b7,U+65bd,U+6625,U+66fe,U+670d,U+6797,U+67d0,U+68c4,U+695a,U+6982,U+6a13,U+6b0a,U+6b64,U+6beb,U+6dd8,U+6fc0,U+7169,U+719f,U+71ac,U+71b1,U+722d,U+7368,U+74f6,U+751a,U+76e1,U+775b,U+7761,U+7834,U+78a9,U+78da,U+78e8,U+7a0d,U+7acb,U+7b56,U+7bc4,U+7c64,U+7d0d,U+7d14,U+7d2f,U+7e3d,U+7f8e,U+800c,U+807d,U+80af,U+80f8,U+8108,U+81f3,U+81fa,U+82e5-82e6,U+84c4,U+885d,U+898f,U+8a1d,U+8a34,U+8aa0,U+8ab0,U+8b1d,U+8b5c,U+8c61,U+8ca0,U+8cac,U+8cbb,U+8cea,U+8d85,U+8dcc,U+8e5f,U+8ecd,U+8f2a,U+8f9b,U+8fad,U+8ff0,U+8ff7,U+9054,U+906d,U+9080-9081,U+9177,U+91ce-91cf,U+95ca,U+96c4,U+96d5,U+9732,U+9738,U+9760,U+978b,U+97ff,U+9838,U+9867,U+990a,U+9996,U+9a55,U+9a57,U+9a5a,U+9ad4,U+9b25; }
+@font-face { font-family: "Zen Maru Gothic"; font-weight: 900; font-display: swap; src: url(assets/fonts/zmg-900-x.woff2) format("woff2"); unicode-range: U+2605-2606,U+4e14,U+4e26,U+4e3b,U+4e4e,U+4e88,U+4f38,U+4fc2,U+4fdd,U+5019,U+5049,U+5074,U+508d,U+50b2,U+50f9,U+5144-5145,U+514d,U+517c,U+51a0,U+521d,U+5225,U+523b,U+525b,U+5269,U+529b,U+52aa,U+52c7,U+52f5,U+5354,U+53cd,U+53eb-53ec,U+542b,U+5440,U+547d,U+54e1,U+5546,U+5584,U+559a,U+5617,U+56f0,U+57f9,U+5805,U+5851,U+5883,U+58eb,U+590f,U+5916,U+5922,U+596e,U+5999,U+59cb,U+5b87,U+5b98-5b99,U+5bdf,U+5bf5,U+5c07,U+5c3c,U+5ddd,U+5e72,U+5eca,U+5ee0,U+5efa,U+5f1f,U+5f37,U+5f48,U+5f8b,U+5fa9,U+5fc5,U+5ff5,U+6015,U+6025,U+6027,U+6089,U+60d8,U+60f1,U+61b6,U+622a,U+6298,U+62b5,U+632b,U+633a,U+6392,U+63a1,U+6478,U+64c1,U+64c5,U+64d4,U+6545,U+655e,U+6562,U+6575,U+65b7,U+65bd,U+6625,U+66fe,U+670d,U+6797,U+67d0,U+68c4,U+695a,U+6982,U+6a13,U+6b0a,U+6b64,U+6beb,U+6dd8,U+6fc0,U+7169,U+719f,U+71ac,U+71b1,U+722d,U+7368,U+74f6,U+751a,U+76e1,U+775b,U+7761,U+7834,U+78a9,U+78da,U+78e8,U+7a0d,U+7acb,U+7b56,U+7bc4,U+7c64,U+7d0d,U+7d14,U+7d2f,U+7e3d,U+7f8e,U+800c,U+807d,U+80af,U+80f8,U+8108,U+81f3,U+81fa,U+82e5-82e6,U+84c4,U+885d,U+898f,U+8a1d,U+8a34,U+8aa0,U+8ab0,U+8b1d,U+8b5c,U+8c61,U+8ca0,U+8cac,U+8cbb,U+8cea,U+8d85,U+8dcc,U+8e5f,U+8ecd,U+8f2a,U+8f9b,U+8fad,U+8ff0,U+8ff7,U+9054,U+906d,U+9080-9081,U+9177,U+91ce-91cf,U+95ca,U+96c4,U+96d5,U+9732,U+9738,U+9760,U+978b,U+97ff,U+9838,U+9867,U+990a,U+9996,U+9a55,U+9a57,U+9a5a,U+9ad4,U+9b25; }
+/* FONTS:END */
+/* 訪客便利貼 */
+.wall { max-width: 1180px; margin: 0 auto 28px; }
+.wall-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.wall h2 { margin: 0; font-size: 20px; font-weight: 900; color: var(--ink); }
+.wall-add { padding: 6px 16px; border: 0; border-radius: 999px; background: var(--accent); color: #1b2370; font: inherit; font-weight: 800; cursor: pointer; }
+.wall-board { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding: 20px 18px 18px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); }
+.wall-empty { grid-column: 1 / -1; margin: 0; text-align: center; color: var(--muted); }
+.sticky { flex: 0 0 170px; scroll-snap-align: start; position: relative; min-height: 110px; box-sizing: border-box; padding: 18px 14px 12px; color: #3a3320; font-size: 14px; line-height: 1.6; box-shadow: 0 6px 14px rgba(0,0,0,.22); transform: rotate(var(--r)); transition: transform .2s; }
+.sticky:hover { transform: rotate(0) scale(1.04); z-index: 1; }
+.sticky::before { content: ""; position: absolute; top: -7px; left: 50%; width: 46px; height: 14px; margin-left: -23px; background: rgba(255,255,255,.55); transform: rotate(-3deg); }
+.sticky p { margin: 0 0 8px; word-break: break-word; }
+.sticky small { display: block; text-align: right; color: rgba(58,51,32,.7); font-weight: 700; }
+.wall-dlg { width: min(420px, calc(100% - 24px)); padding: 20px; border: 0; border-radius: 20px; color: var(--ink); background: var(--surface); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+.wall-dlg::backdrop { background: rgba(5,8,25,.6); }
+.wall-dlg h3 { margin: 0 0 12px; font-size: 18px; }
+.wall-dlg label { display: block; margin-bottom: 10px; font-size: 13px; color: var(--muted); font-weight: 700; }
+.wall-dlg input, .wall-dlg textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.92); color: #1b2340; font: inherit; resize: vertical; }
+.wall-colors { display: flex; gap: 8px; margin-bottom: 8px; }
+.wall-colors button { width: 28px; height: 28px; border: 2px solid transparent; border-radius: 50%; cursor: pointer; }
+.wall-colors button[aria-checked="true"] { border-color: var(--ink); }
+.wall-msg { min-height: 1.4em; margin: 0 0 8px; font-size: 13px; color: var(--accent); }
+.wall-row { display: flex; justify-content: flex-end; gap: 8px; }
+.wall-row button { padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; }
+.wall-row .main { background: var(--accent); border-color: var(--accent); color: #1b2370; }
+@media (max-width: 600px) { .wall { margin: 0 0 22px; } .wall h2 { font-size: 18px; } .wall-board { gap: 12px; padding: 16px 14px 14px; } .sticky { flex-basis: 140px; min-height: 96px; font-size: 13px; } }
+.sticky { cursor: zoom-in; }
+.sticky:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.sticky-big { padding: 0; border: 0; background: transparent; overflow: visible; max-width: none; }
+.sticky-big::backdrop { background: rgba(5,8,25,.55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.sticky-card { position: relative; width: min(340px, calc(100vw - 48px)); min-height: 240px; box-sizing: border-box; padding: 40px 28px 22px; color: #3a3320; box-shadow: 0 24px 60px rgba(0,0,0,.4); transform: rotate(-1.5deg); display: flex; flex-direction: column; }
+.sticky-card::before { content: ""; position: absolute; top: -10px; left: 50%; width: 80px; height: 22px; margin-left: -40px; background: rgba(255,255,255,.6); transform: rotate(-3deg); }
+.sticky-card p { flex: 1; margin: 0 0 14px; font-size: 22px; font-weight: 700; line-height: 1.6; word-break: break-word; }
+.sticky-card small { text-align: right; font-size: 15px; font-weight: 700; color: rgba(58,51,32,.7); }
+.sticky-x { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: rgba(58,51,32,.6); font-size: 18px; cursor: pointer; }
+.sticky-big[open] .sticky-card { animation: sticky-pop .35s cubic-bezier(.2,1.3,.4,1); }
+@keyframes sticky-pop { from { opacity: 0; transform: translate(var(--fx, 0), var(--fy, 40px)) rotate(var(--r0, 4deg)) scale(.45); } }
+@media (prefers-reduced-motion: reduce) { .sticky-big[open] .sticky-card { animation: none; } }
+body:not([data-cat="all"]) #wall, body:not([data-cat="all"]):not([data-cat="notes"]) #notes { display: none !important; }
+</style>
+<style>
+:root {
+  /* 預設＝星空；其他時段在下面用 body[data-theme] 覆蓋 */
+  --sky-top: #141B5D;
+  --sky-bottom: #090A2C;
+  --surface: rgba(27, 35, 112, .72);
+  --surface-2: rgba(255, 255, 255, .06);
+  --ink: #EEF2FF;
+  --soft: #C9D2F0;
+  --muted: #A9B4E0;
+  --line: rgba(160, 175, 255, .2);
+  --accent: #F6BE3A;
+  --accent-ink: #1B1440;
+  --glow: rgba(246, 190, 58, .35);
+  --cyan: #6FD3FF;
+  --title-accent: var(--accent);
+  --kicker: var(--cyan);
+  --tag-bg: rgba(111, 211, 255, .1);
+  --bar-bg: rgba(13, 17, 71, .78);
+  --foot-bg: rgba(9, 10, 44, .6);
+  --about-bg: linear-gradient(135deg, rgba(27, 35, 112, .85), rgba(20, 27, 93, .6));
+  --icon-bg: linear-gradient(145deg, rgba(111, 211, 255, .22), rgba(246, 190, 58, .18));
+  --cover-bg: #10164F;
+  --shadow: rgba(0, 0, 0, .25);
+  --font: "Zen Maru Gothic", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+  --r: 20px;
+}
+body[data-theme="dawn"] {
+  --sky-top: #2B1B4F; --sky-bottom: #F39A6B;
+  --surface: rgba(64, 32, 84, .62); --surface-2: rgba(255, 255, 255, .1);
+  --ink: #FFF4EC; --soft: #F6D9D2; --muted: #E0B8BE; --line: rgba(255, 205, 195, .28);
+  --accent: #FFB35C; --accent-ink: #3A1630; --glow: rgba(255, 179, 92, .4);
+  --cyan: #FFD8A8; --tag-bg: rgba(255, 216, 168, .14);
+  --bar-bg: rgba(62, 30, 80, .74); --foot-bg: rgba(46, 22, 62, .62);
+  --about-bg: linear-gradient(135deg, rgba(80, 38, 98, .8), rgba(150, 70, 110, .55));
+  --icon-bg: linear-gradient(145deg, rgba(255, 216, 168, .3), rgba(255, 140, 150, .2));
+  --cover-bg: #3A2050; --shadow: rgba(40, 10, 40, .3);
+}
+:is(body[data-theme="clear"], body[data-theme="xmasday"], body[data-theme="newyearday"]) {
+  --sky-top: #4FA8F0; --sky-bottom: #DDF1FF;
+  --surface: rgba(255, 255, 255, .84); --surface-2: rgba(255, 255, 255, .65);
+  --ink: #12305A; --soft: #3D5A80; --muted: #6582A6; --line: rgba(30, 80, 150, .16);
+  --accent: #FF9F1C; --accent-ink: #3A2200; --glow: rgba(255, 159, 28, .35);
+  --cyan: #1E7FD6; --tag-bg: rgba(30, 127, 214, .1); --title-accent: #D96A00; --kicker: #12305A;
+  --bar-bg: rgba(255, 255, 255, .72); --foot-bg: rgba(255, 255, 255, .62);
+  --about-bg: linear-gradient(135deg, rgba(255, 255, 255, .9), rgba(220, 240, 255, .75));
+  --icon-bg: linear-gradient(145deg, rgba(30, 127, 214, .16), rgba(255, 159, 28, .18));
+  --cover-bg: #CFE6FA; --shadow: rgba(20, 60, 120, .14);
+}
+body[data-theme="rain"] {
+  --sky-top: #5E7186; --sky-bottom: #B7C3CF;
+  --surface: rgba(238, 243, 248, .84); --surface-2: rgba(255, 255, 255, .6);
+  --ink: #1E2B3A; --soft: #44566A; --muted: #66788C; --line: rgba(40, 60, 80, .16);
+  --accent: #2F86D8; --accent-ink: #FFFFFF; --glow: rgba(47, 134, 216, .3);
+  --cyan: #2C6FAE; --tag-bg: rgba(44, 111, 174, .1); --title-accent: #1B5FA8; --kicker: #1E2B3A;
+  --bar-bg: rgba(226, 233, 240, .78); --foot-bg: rgba(226, 233, 240, .66);
+  --about-bg: linear-gradient(135deg, rgba(240, 245, 250, .9), rgba(205, 216, 228, .78));
+  --icon-bg: linear-gradient(145deg, rgba(44, 111, 174, .16), rgba(120, 140, 160, .16));
+  --cover-bg: #C9D3DD; --shadow: rgba(30, 45, 60, .16);
+}
+body[data-theme="sunset"] {
+  --sky-top: #56739F; --sky-bottom: #EFA97F;
+  --surface: rgba(48, 62, 98, .62); --surface-2: rgba(255, 255, 255, .1);
+  --ink: #FFF5EC; --soft: #E9DDD6; --muted: #C3C6D6; --line: rgba(255, 220, 200, .24);
+  --accent: #FFB27E; --accent-ink: #2B2440; --glow: rgba(255, 178, 126, .38);
+  --cyan: #FFCBA8; --tag-bg: rgba(255, 203, 168, .15);
+  --bar-bg: rgba(58, 74, 114, .74); --foot-bg: rgba(40, 50, 82, .66);
+  --about-bg: linear-gradient(135deg, rgba(62, 80, 124, .82), rgba(226, 150, 118, .45));
+  --icon-bg: linear-gradient(145deg, rgba(255, 203, 168, .28), rgba(150, 175, 215, .24));
+  --cover-bg: #3C4C72; --shadow: rgba(22, 28, 50, .3);
+}
+body[data-theme="sunset"] .shelf-head h2, body[data-theme="sunset"] .shelf-head p, body[data-theme="sunset"] .empty,
+body[data-theme="dawn"] .shelf-head h2, body[data-theme="dawn"] .shelf-head p, body[data-theme="dawn"] .empty { text-shadow: 0 1px 2px rgba(28, 36, 66, .55), 0 0 16px rgba(28, 36, 66, .45); }
+body[data-theme="sunset"] .shelf-head p { color: #F1E6E0; }
+body[data-theme="xmas"] .shelf-head h2, body[data-theme="xmas"] .shelf-head p, body[data-theme="xmas"] .empty { text-shadow: 0 1px 2px rgba(24, 18, 80, .6), 0 0 16px rgba(24, 18, 80, .5); }
+body[data-theme="xmas"] .shelf-head p { color: #E6E2FA; }
+body[data-theme="xmas"] .shelf-head button, body[data-theme="xmasday"] .shelf-head button { background: var(--surface); }
+body[data-theme="secret"] {
+  --sky-top: #15187A; --sky-bottom: #2C2190;
+  --surface: rgba(36, 30, 118, .74); --surface-2: rgba(255, 255, 255, .07);
+  --ink: #F2EFFF; --soft: #D2CBF4; --muted: #ABA3DA; --line: rgba(196, 178, 255, .22);
+  --accent: #FFD45A; --accent-ink: #241A5E; --glow: rgba(255, 212, 90, .34);
+  --cyan: #B9A8FF; --tag-bg: rgba(185, 168, 255, .12);
+  --bar-bg: rgba(22, 20, 84, .8); --foot-bg: rgba(18, 14, 64, .7);
+  --about-bg: linear-gradient(135deg, rgba(46, 36, 136, .88), rgba(28, 24, 100, .72));
+  --icon-bg: linear-gradient(145deg, rgba(185, 168, 255, .2), rgba(255, 212, 90, .16));
+  --cover-bg: #1A1660; --shadow: rgba(0, 0, 0, .4); --reader-base: #1e1a62;
+}
+body[data-theme="xmas"] {
+  --sky-top: #101B5E; --sky-bottom: #6A4FB4;
+  --surface: rgba(24, 28, 88, .76); --surface-2: rgba(255, 255, 255, .08);
+  --ink: #F5F3FF; --soft: #D6D4F4; --muted: #B0AEDC; --line: rgba(214, 206, 255, .24);
+  --accent: #FFD36A; --accent-ink: #4A1420; --glow: rgba(255, 211, 106, .36);
+  --cyan: #FFB9BE; --tag-bg: rgba(255, 150, 160, .15);
+  --bar-bg: rgba(18, 22, 78, .8); --foot-bg: rgba(16, 18, 66, .7);
+  --about-bg: linear-gradient(135deg, rgba(120, 28, 48, .84), rgba(24, 74, 66, .8));
+  --icon-bg: linear-gradient(145deg, rgba(226, 70, 84, .34), rgba(60, 170, 120, .28));
+  --cover-bg: #1B2060; --shadow: rgba(6, 8, 40, .4); --reader-base: #1c2162;
+}
+body[data-theme="newyear"] {
+  --sky-top: #0B0E3A; --sky-bottom: #3A2F80;
+  --surface: rgba(20, 22, 74, .78); --surface-2: rgba(255, 255, 255, .08);
+  --ink: #F6F3FF; --soft: #D5D1F2; --muted: #ADA8DA; --line: rgba(206, 200, 255, .24);
+  --accent: #FFD45A; --accent-ink: #2A1A50; --glow: rgba(255, 212, 90, .36);
+  --cyan: #A9C4FF; --tag-bg: rgba(169, 196, 255, .13);
+  --bar-bg: rgba(12, 14, 56, .82); --foot-bg: rgba(10, 12, 46, .72);
+  --about-bg: linear-gradient(135deg, rgba(58, 40, 128, .86), rgba(18, 24, 88, .8));
+  --icon-bg: linear-gradient(145deg, rgba(255, 122, 138, .26), rgba(255, 212, 90, .2));
+  --cover-bg: #14164A; --shadow: rgba(0, 0, 0, .42); --reader-base: #171a52;
+}
+:is(body[data-theme="cny"], body[data-theme="cnyday"]) {
+  --sky-top: #4E0E22; --sky-bottom: #A92E33;
+  --surface: rgba(82, 14, 30, .82); --surface-2: rgba(255, 236, 200, .1);
+  --ink: #FFF5E6; --soft: #F6D9C4; --muted: #DDB09E; --line: rgba(255, 208, 130, .3);
+  --accent: #FFD05A; --accent-ink: #5A0E1A; --glow: rgba(255, 208, 90, .36);
+  --cyan: #FFC79A; --tag-bg: rgba(255, 199, 154, .15);
+  --bar-bg: rgba(74, 10, 26, .84); --foot-bg: rgba(66, 8, 22, .78);
+  --about-bg: linear-gradient(135deg, rgba(142, 24, 38, .9), rgba(92, 16, 34, .86));
+  --icon-bg: linear-gradient(145deg, rgba(255, 90, 80, .34), rgba(255, 208, 90, .24));
+  --cover-bg: #5A1022; --shadow: rgba(40, 0, 8, .42); --reader-base: #5a1022;
+}
+body[data-theme="pi"] {
+  --sky-top: #0A3340; --sky-bottom: #175C62;
+  --surface: rgba(8, 48, 60, .82); --surface-2: rgba(255, 255, 255, .08);
+  --ink: #F0FCFA; --soft: #C6E6E2; --muted: #97C2BE; --line: rgba(160, 236, 226, .24);
+  --accent: #FFD04A; --accent-ink: #123B40; --glow: rgba(255, 208, 74, .34);
+  --cyan: #8CEBE2; --tag-bg: rgba(140, 235, 226, .13);
+  --bar-bg: rgba(6, 38, 48, .84); --foot-bg: rgba(5, 32, 42, .76);
+  --about-bg: linear-gradient(135deg, rgba(18, 88, 94, .88), rgba(8, 48, 62, .84));
+  --icon-bg: linear-gradient(145deg, rgba(140, 235, 226, .22), rgba(255, 208, 74, .2));
+  --cover-bg: #0C3E4A; --shadow: rgba(0, 12, 18, .42); --reader-base: #0c3e4a;
+}
+body[data-theme="cnyday"] :is(.shelf-head h2, .shelf-head p, .empty) { color: #FFF8EA; text-shadow: 0 1px 2px rgba(90, 10, 20, .7), 0 0 16px rgba(90, 10, 20, .6); }
+:is(body[data-theme="newyear"], body[data-theme="cny"], body[data-theme="cnyday"], body[data-theme="pi"], body[data-theme="newyearday"]) .shelf-head button { background: var(--surface); }
+body[data-theme="night"] {
+  --sky-top: #0B1026; --sky-bottom: #04050C;
+  --surface: rgba(20, 26, 50, .78); --surface-2: rgba(255, 255, 255, .05);
+  --ink: #E6EAF5; --soft: #B4BCD6; --muted: #8A93B3; --line: rgba(150, 160, 200, .16);
+  --accent: #F2E2A8; --accent-ink: #12162E; --glow: rgba(242, 226, 168, .28);
+  --cyan: #9FB4FF; --tag-bg: rgba(159, 180, 255, .1);
+  --bar-bg: rgba(8, 10, 24, .8); --foot-bg: rgba(4, 5, 12, .7);
+  --about-bg: linear-gradient(135deg, rgba(22, 28, 56, .88), rgba(12, 16, 36, .7));
+  --icon-bg: linear-gradient(145deg, rgba(159, 180, 255, .16), rgba(242, 226, 168, .14));
+  --cover-bg: #0E1430; --shadow: rgba(0, 0, 0, .4);
+}
+body, .card, .bar, footer, .about, .chip, .search input { transition: background-color .8s, color .8s, border-color .8s; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; background: var(--sky-bottom); scroll-behavior: smooth; }
+body { margin: 0; background: transparent; color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.65; overflow-x: hidden; }
+/* 用「網址列收起時」的大視窗高度（lvh），手機捲動時網址列伸縮不會改到畫布大小 */
+#sky { opacity: 0; transition: opacity .5s; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none; }
+#sky.on { opacity: 1; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font-family: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wrap { width: min(1180px, 100%); margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right)); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ===== 頁首：大頭照名片 ===== */
+.hero { padding-top: calc(env(safe-area-inset-top, 0px) + clamp(28px, 6vw, 72px)); padding-bottom: clamp(6px, 2vw, 18px); }
+.card-me { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px clamp(20px, 3vw, 36px); padding: 0 clamp(4px, 2vw, 24px); }
+.avatar { position: relative; z-index: 1; width: clamp(112px, 14vw, 168px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover;
+  border: 6px solid var(--surface-2); box-shadow: 0 0 0 3px var(--accent), 0 0 34px var(--glow); background: #fff;
+}
+.me { min-width: 0; padding-bottom: 6px; }
+.kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--kicker); }
+.kicker::before { content: ""; width: 18px; height: 2px; border-radius: 2px; background: currentColor; }
+h1 { margin: 2px 0 0; font-size: clamp(30px, 5.6vw, 56px); font-weight: 900; line-height: 1.15; letter-spacing: .03em; text-wrap: balance; }
+h1 span { color: var(--title-accent); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 7px; border: 0; border-radius: 999px; padding: 7px 16px 7px 12px; font-size: 14px; font-weight: 700; line-height: 1.4; text-decoration: none; cursor: pointer; transition: transform .15s, background .15s, box-shadow .15s; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn:hover { transform: translateY(-2px); }
+.btn.mail { background: var(--accent); color: var(--accent-ink); overflow-wrap: anywhere; }
+.btn.mail:hover { box-shadow: 0 8px 22px var(--glow); }
+.btn.fb { background: #1877f2; color: #fff; }
+.btn.fb:hover { box-shadow: 0 8px 22px rgba(24, 119, 242, .45); }
+.btn.ig { background: linear-gradient(45deg, #f9a826, #ee2a7b 45%, #8a3ab9 80%, #515bd4); color: #fff; }
+.btn.ig:hover { box-shadow: 0 8px 22px rgba(238, 42, 123, .4); }
+.btn.line { background: #06c755; color: #fff; }
+.btn.line:hover { box-shadow: 0 8px 22px rgba(6, 199, 85, .4); }
+@media (max-width: 600px) { .about .actions { gap: 8px; } .btn.fb, .btn.ig, .btn.line { padding: 7px 12px 7px 10px; font-size: 13px; gap: 5px; } }
+.info { position: relative; z-index: 1; display: grid; gap: 10px; padding: 12px 20px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.18); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-variant-numeric: tabular-nums; }
+.clock { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.cl-time { font-size: 44px; font-weight: 900; line-height: 1; letter-spacing: .02em; color: var(--title-accent); }
+.cl-time i { font-style: normal; animation: cl-blink 1s steps(1) infinite; }
+@keyframes cl-blink { 50% { opacity: .25; } }
+.cl-side { display: grid; gap: 2px; text-align: left; font-size: 16px; line-height: 1.35; }
+.cl-date { font-weight: 800; color: var(--ink); white-space: nowrap; }
+.cl-week { color: var(--muted); white-space: nowrap; }
+@media (max-width: 760px) {
+  .card-me { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .avatar { width: 120px; }
+  .me { padding-bottom: 0; }
+  .actions { justify-content: center; }
+}
+
+/* ===== 分類列 ===== */
+.bar { position: sticky; top: 0; z-index: 5; margin-top: 26px; padding-top: env(safe-area-inset-top, 0px); background: var(--bar-bg); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-block: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: flex-start; gap: 16px; padding-block: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px 10px; flex: 1; min-width: 0; padding: 2px; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; border: 2px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: border-color .15s, background .15s; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chip i { font-style: normal; opacity: .6; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.search { position: relative; flex: 0 0 240px; }
+@media (min-width: 561px) {   /* 電腦／平板：搜尋先收成放大鏡，點了才展開，讓分類有空間 */
+  .search { flex-basis: 42px; transition: flex-basis .25s ease; }
+  .search:focus-within, .search:has(input:not(:placeholder-shown)) { flex-basis: 240px; }
+  .search:not(:focus-within):not(:has(input:not(:placeholder-shown))) input { cursor: pointer; padding-right: 0; }
+  .search:not(:focus-within):not(:has(input:not(:placeholder-shown))) input::placeholder { color: transparent; }
+  .search:hover svg { color: var(--accent); }
+}
+.search svg { position: absolute; left: 11px; pointer-events: none; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--muted); }
+.search input { width: 100%; border: 2px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 7px 14px 7px 36px; font: inherit; font-size: 14px; }
+.search input::placeholder { color: var(--muted); }
+.search input:focus { outline: none; border-color: var(--accent); }
+@media (max-width: 560px) {
+  .bar .wrap { flex-direction: column; align-items: stretch; gap: 10px; padding-block: 10px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 28px), transparent); }
+  .search { flex-basis: auto; }
+}
+
+/* 資料還沒到之前先留好位置，內容出現時畫面才不會往下跳 */
+#shelves:empty { min-height: 130vh; }
+.chips:empty { min-height: 88px; } @media (max-width: 560px) { .chips:empty { min-height: 42px; } }
+.count-slot { min-height: 330px; margin-bottom: 28px; } body:not([data-cat="all"]) .count-slot { display: none; } @media (max-width: 600px) { .count-slot { min-height: 415px; margin-bottom: 22px; } }
+/* iPhone 點到小於 16px 的輸入框會自動放大整個畫面 */
+@media (pointer: coarse) { .search input, .wall-dlg input, .wall-dlg textarea { font-size: 16px; } }
+
+/* ===== 作品區 ===== */
+main { padding-block: 10px 40px; }
+.shelf { padding-top: 34px; scroll-margin-top: 80px; min-width: 0; }
+@media (min-width: 900px) { #shelves { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; } .shelf { grid-column: span 2; } .shelf.half { grid-column: span 1; } .shelf.half .card.featured { grid-column: auto; flex-direction: column; } }
+.shelf-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.shelf-icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; font-size: 24px; background: var(--icon-bg); box-shadow: inset 0 0 0 1px var(--line); }
+.shelf-head h2 { margin: 0; font-size: clamp(20px, 2.6vw, 24px); font-weight: 900; line-height: 1.25; }
+.shelf-head h2 small { margin-left: 8px; font-size: 14px; color: var(--muted); font-weight: 700; }
+.shelf-head p { margin: 0; color: var(--muted); font-size: 14px; }
+
+/* 「全部」時每個分類一橫排，左右透明箭頭滑動 */
+.shelf.row .shelf-head { padding-right: 4px; }
+.shelf-head .see-all { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
+  background: transparent; color: var(--ink); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: background .2s, border-color .2s; }
+.shelf-head .see-all:hover { background: var(--surface-2); border-color: var(--accent); }
+.shelf-head .see-all svg { width: 14px; height: 14px; }
+.rail { position: relative; }
+.track, .grid.track { display: flex; gap: 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 10px 2px 18px; margin: -10px -2px -18px; }
+.track::-webkit-scrollbar { display: none; }
+.track > .card { flex: 0 0 calc((100% - 40px) / 3); scroll-snap-align: start; transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s, opacity .45s, filter .45s; }
+.track > .card.out { opacity: .4; filter: saturate(.7); }
+.note-grid.track { display: flex; gap: 20px; align-items: start; }
+.note-grid.track > .note { flex: 0 0 calc((100% - 40px) / 3); scroll-snap-align: start; }
+@media (min-width: 900px) { .track > .card.poster { flex-basis: calc((100% - 60px) / 4); } }
+@media (min-width: 900px) { .track > .card.featured { flex-basis: calc((100% - 40px) / 3 * 2 + 20px); } }
+@media (max-width: 899px) { .track > .card, .track > .card.featured, .note-grid.track > .note { flex-basis: calc((100% - 20px) / 2); } .track > .card.poster { flex-basis: calc((100% - 40px) / 3); } }
+@media (max-width: 600px) { .track { gap: 14px; } .track > .card, .track > .card.featured, .note-grid.track > .note { flex-basis: 84%; } .track > .card.poster { flex-basis: 58%; } }
+.rail-btn { position: absolute; z-index: 4; top: 50%; display: grid; place-items: center; width: 46px; height: 46px; margin-top: -23px; padding: 0; border-radius: 50%; cursor: pointer;
+  color: #fff; border: 1px solid rgba(255, 255, 255, .35); background: rgba(10, 16, 40, .5);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .18); transition: opacity .25s, transform .2s, background .2s; -webkit-tap-highlight-color: transparent; }
+.rail-btn:hover { background: rgba(10, 16, 40, .7); transform: scale(1.08); }
+.rail-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rail-btn svg { width: 22px; height: 22px; }
+.rail-btn.prev { left: -18px; } .rail-btn.next { right: -18px; }
+.rail-btn[hidden] { display: grid; opacity: 0; pointer-events: none; }
+@media (max-width: 1100px) { .rail-btn.prev { left: 6px; } .rail-btn.next { right: 6px; } }
+@media (max-width: 600px) { .rail-btn { width: 38px; height: 38px; margin-top: -19px; } .rail-btn svg { width: 18px; height: 18px; } }
+@media (prefers-reduced-motion: reduce) { .track > .card { transition: none; } }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+
+.card { position: relative; display: flex; flex-direction: column; min-width: 0; text-decoration: none; color: inherit; border-radius: var(--r); background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 10px 30px var(--shadow); overflow: hidden;
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s; animation: rise .6s cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--d, 0s); }
+.card:hover { transform: translateY(-6px); box-shadow: 0 0 0 2px var(--accent), 0 18px 44px var(--shadow), 0 0 40px var(--glow); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+.cover { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--cover-bg); }
+.cover img { width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.card:hover .cover img { transform: scale(1.05); }
+/* 推薦動漫：直式海報 */
+.card.poster .cover { aspect-ratio: 3 / 4; }
+.card.poster .cover img { object-position: center top; }
+.card.temp .cover img, .card.temp:hover .cover img { filter: blur(12px); transform: scale(1.12); }
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,10,44,0) 60%, rgba(9,10,44,.5)); }
+/* 按讚：封面右下角的半透明愛心膠囊（跟賽爾號圖庫同一套） */
+.like { position: absolute; z-index: 2; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 11px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .25); background: rgba(10, 14, 50, .62);
+  color: #fff; font: inherit; font-size: 13px; font-weight: 800; line-height: 1; cursor: pointer; font-variant-numeric: tabular-nums;
+  transition: background .2s ease, transform .15s ease, color .2s ease; -webkit-tap-highlight-color: transparent; }
+.like svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; transition: fill .2s ease; }
+.like:hover { background: rgba(10, 14, 50, .8); transform: scale(1.06); }
+.like:focus-visible { outline: 2px solid #FF7A98; outline-offset: 2px; }
+.like[aria-pressed="true"] { color: #FF8FA8; border-color: rgba(255, 122, 152, .6); }
+.like[aria-pressed="true"] svg { fill: currentColor; }
+.like span:empty { display: none; }
+.like::after { content: ""; position: absolute; inset: -3px; border-radius: inherit; border: 2px solid #FF7A98; opacity: 0; pointer-events: none; }
+.like.pop svg { animation: heartpop .55s cubic-bezier(.3, 1.6, .5, 1); }
+.like.pop::after { animation: ring .6s ease-out; }
+.like.again svg { animation: nudge .35s ease-in-out; }
+@keyframes heartpop { 0% { transform: scale(1); } 30% { transform: scale(.65); } 70% { transform: scale(1.4); } 100% { transform: scale(1); } }
+@keyframes ring { from { opacity: 1; transform: scale(.85); } to { opacity: 0; transform: scale(1.45); } }
+@keyframes nudge { 0%,100% { transform: rotate(0); } 30% { transform: rotate(-14deg); } 70% { transform: rotate(14deg); } }
+@media (max-width: 600px) { .like { right: 8px; bottom: 8px; height: 30px; padding: 0 10px; } }
+@media (prefers-reduced-motion: reduce) { .like.pop svg, .like.pop::after, .like.again svg { animation: none; } }
+.toast { position: fixed; z-index: 60; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 10px 18px; border-radius: 999px;
+  background: rgba(10, 14, 50, .88); color: #fff; font-weight: 700; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.25); transition: opacity .25s, transform .25s; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.badges { display: inline-flex; gap: 6px; vertical-align: 3px; margin-left: 8px; }
+.badge { font-size: 11px; font-weight: 900; letter-spacing: .06em; line-height: 1.6; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); white-space: nowrap; }
+.badge.new { background: #FF6B8B; color: #fff; }
+.body { display: flex; flex-direction: column; gap: 8px; flex: 1; padding: 16px 18px 18px; }
+.body h3 { margin: 0; font-size: 19px; font-weight: 900; line-height: 1.3; }
+.body p { margin: 0; color: var(--soft); font-size: 14px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { font-size: 12px; font-weight: 700; color: var(--cyan); background: var(--tag-bg); border-radius: 999px; padding: 1px 10px; }
+.foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 6px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.go { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-weight: 900; font-size: 14px; }
+.go svg { width: 16px; height: 16px; transition: transform .2s; }
+.card:hover .go svg { transform: translate(2px, -2px); }
+.go.lock { color: var(--muted); font-weight: 700; font-size: 13px; }
+.card.nolink { cursor: default; }
+.card:hover .go.lock svg { transform: none; }
+@media (min-width: 900px) {
+  .card.featured { grid-column: span 2; flex-direction: row; }
+  .card.featured .cover { flex: 1.35; aspect-ratio: auto; min-height: 300px; }
+  .card.featured .body { flex: 1; padding: 24px; justify-content: center; }
+  .card.featured h3 { font-size: 26px; }
+  .card.featured p { font-size: 15px; }
+}
+
+.soon[hidden] { display: none; }
+.soon { margin-top: 40px; display: grid; place-items: center; gap: 6px; text-align: center; min-height: 160px; padding: 24px; border-radius: var(--r); border: 2px dashed var(--line); color: var(--muted); font-weight: 700; }
+.soon b { color: var(--ink); font-size: 17px; }
+.soon .spark { font-size: 28px; animation: twinkle 2.4s ease-in-out infinite; }
+@keyframes twinkle { 50% { transform: scale(1.2) rotate(15deg); opacity: .6; } }
+.empty { padding: 60px 0; text-align: center; color: var(--muted); }
+.empty b { display: block; color: var(--ink); font-size: 18px; }
+
+/* ===== 日常小心得 ===== */
+.notes { margin-top: 56px; scroll-margin-top: 80px; }
+.note-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 18px; align-items: start; }
+.note { position: relative; display: grid; gap: 10px; padding: 18px 18px 14px; border-radius: var(--r); background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 10px 26px rgba(0, 0, 0, .14);
+ overflow: hidden; animation: note-in .5s cubic-bezier(.2, .8, .2, 1) both; }
+.note::before { content: "\201C"; position: absolute; right: 14px; top: -14px; font: 900 92px/1 Georgia, serif; color: var(--accent); opacity: .16; pointer-events: none; }
+@keyframes note-in { from { opacity: 0; transform: translateY(14px); } }
+.note-top { display: flex; align-items: center; gap: 10px; }
+.note-mood { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; font-size: 21px; background: var(--icon-bg); box-shadow: inset 0 0 0 1px var(--line); }
+.note-meta { display: grid; line-height: 1.3; min-width: 0; }
+.note-meta b { font-size: 16px; font-weight: 900; color: var(--ink); }
+.note-meta time { font-size: 12.5px; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+.note-pic { display: block; margin: -18px -18px 2px; padding: 0; border: 0; background: none; cursor: pointer; overflow: hidden; }
+.note-img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 55%; background: var(--surface-2); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.note-pic:hover .note-img { transform: scale(1.04); }
+.note.long .note-mood { margin-top: -2px; }
+.note-text { margin: 0; color: var(--soft); font-size: 15px; line-height: 1.75; white-space: pre-line; overflow-wrap: anywhere; }
+.note-text.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+div.note-text { white-space: normal; } div.note-text p { margin: 0 0 .6em; } div.note-text p:last-child { margin: 0; }
+.note-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.note-foot .tags { flex: 1; display: flex; flex-wrap: wrap; gap: 6px; }
+.note-foot .tags span { padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--muted); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+.note-more { border: 0; padding: 0; background: none; color: var(--accent); font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; justify-self: start; }
+.note .like { position: relative; right: auto; bottom: auto; margin-left: auto; height: 30px; color: var(--ink); background: var(--surface-2); border-color: var(--line); }
+.note .like:hover { background: var(--surface-2); }
+.note .like[aria-pressed="true"] { color: #FF5C82; }
+.notes-more { display: block; margin: 18px auto 0; padding: 9px 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.notes-more:hover { border-color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .note { animation: none; } }
+
+/* 閱讀視窗 */
+:root { --reader-base: #151b55; }
+body[data-theme="dawn"] { --reader-base: #3b2352; } :is(body[data-theme="clear"], body[data-theme="xmasday"], body[data-theme="newyearday"]) { --reader-base: #f5f9fe; } body[data-theme="rain"] { --reader-base: #f0f3f7; }
+body[data-theme="sunset"] { --reader-base: #2c2b4b; } body[data-theme="night"] { --reader-base: #12172e; }
+.reader { width: min(720px, calc(100% - 20px)); max-height: calc(100dvh - 20px); padding: 0; border: 0; border-radius: calc(var(--r) + 6px); color: var(--ink);
+  background: linear-gradient(var(--surface-2), var(--surface-2)), var(--reader-base); box-shadow: 0 0 0 1px var(--line), 0 30px 90px rgba(0, 0, 0, .5); overscroll-behavior: contain; }
+.reader[open] { animation: pop .35s cubic-bezier(.2, .8, .2, 1); }
+.reader::backdrop { background: rgba(5, 8, 25, .72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.reader-x { position: sticky; top: 10px; float: right; z-index: 3; margin: 10px 10px -50px 0; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3);
+  background: rgba(10, 14, 40, .55); color: #fff; font-size: 16px; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.reader-x:hover { background: rgba(10, 14, 40, .8); }
+#reader-body { padding-bottom: 8px; outline: none; }
+.art-pic { display: block; width: 100%; height: auto; border-radius: 14px; margin: 18px 0; }
+.art-img { display: block; width: 100%; max-height: min(46vh, 420px); object-fit: cover; object-position: 50% 55%; }
+.art-head { display: flex; align-items: center; gap: 14px; padding: 26px clamp(20px, 6vw, 56px) 0; }
+.art-head .note-mood { width: 52px; height: 52px; font-size: 27px; border-radius: 16px; }
+.art-head h2 { margin: 0; font-size: clamp(22px, 4vw, 28px); font-weight: 900; line-height: 1.3; }
+.art-meta { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; font-weight: 700; }
+.art-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px clamp(20px, 6vw, 56px) 0; }
+.art-tags span { padding: 3px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 800; color: var(--accent); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+.art-body { padding: 10px clamp(20px, 6vw, 56px) 8px; font-size: 16.5px; line-height: 1.95; letter-spacing: .02em; color: var(--soft); }
+.art-body p { margin: 1.1em 0; }
+.art-body strong { color: var(--ink); font-weight: 900; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 30%, transparent) 0); }
+.art-callout { margin: 1.6em 0 !important; padding: .4em 0; text-align: center; font-size: 1.2em; font-weight: 900; line-height: 1.8; color: var(--ink); }
+.art-callout::before { content: "✦"; display: block; color: var(--accent); font-size: .8em; opacity: .8; }
+.art-check { list-style: none; margin: 1em 0; padding: 14px 16px; display: grid; gap: 8px; border-radius: var(--r); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+.art-check li { position: relative; padding-left: 30px; line-height: 1.7; }
+.art-check li::before { content: "✓"; position: absolute; left: 0; top: .2em; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+  font-size: 12px; font-weight: 900; color: var(--accent-ink, #1b2370); background: var(--accent); }
+.art-check + .art-check { margin-top: -.4em; }
+.art-list { margin: 1em 0; padding: 0 0 0 1.2em; border-left: 3px solid var(--line); list-style: none; }
+.art-list li { padding: 2px 0 2px 6px; color: var(--ink); font-weight: 700; }
+.art-key { margin: 1.6em 0 !important; padding: 18px 20px; border-radius: var(--r); color: var(--ink); line-height: 1.95;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--accent) 6%, transparent)); box-shadow: inset 4px 0 0 var(--accent); }
+.art-center { text-align: center; font-size: 1.15em; font-weight: 900; color: var(--ink); margin: 1.8em 0 !important; }
+.art-hr { border: 0; margin: 2.2em auto; width: 120px; height: 14px; background: radial-gradient(circle, var(--accent) 2.5px, transparent 3px) 0 50% / 40px 14px repeat-x; opacity: .7; }
+.art-quote { position: relative; margin: 1.6em 0 .6em; padding: 26px 22px 22px; text-align: center; border-radius: var(--r); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+.art-quote::before { content: "\201C"; position: absolute; left: 50%; top: -22px; transform: translateX(-50%); font: 900 64px/1 Georgia, serif; color: var(--accent); }
+.art-quote p { margin: 0; font-size: 1.15em; font-weight: 900; line-height: 1.8; color: var(--ink); }
+.art-foot { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 8px clamp(20px, 6vw, 56px) 22px; padding-top: 18px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 14px; font-weight: 700; }
+.art-foot .like { position: relative; right: auto; bottom: auto; color: var(--ink); background: var(--surface-2); border-color: var(--line); }
+.art-foot .like[aria-pressed="true"] { color: #FF5C82; }
+@media (max-width: 600px) { .art-body { font-size: 16px; line-height: 1.9; } .art-check { padding: 12px; } }
+@media (prefers-reduced-motion: reduce) { .reader[open] { animation: none; } .note-img { transition: none; } }
+
+/* ===== 關於阿光 ===== */
+.about { margin-top: 56px; display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; padding: clamp(20px, 3vw, 32px); border-radius: calc(var(--r) + 6px);
+  background: var(--about-bg); box-shadow: 0 0 0 1px var(--line); position: relative; overflow: hidden; }
+.about::before { content: "✦"; position: absolute; right: 24px; top: 10px; font-size: 80px; color: var(--accent); opacity: .14; }
+.about img { width: 110px; height: 110px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--accent); }
+.about h2 { margin: 0 0 6px; font-size: 22px; font-weight: 900; }
+.roles { margin: 6px 0 0; font-size: clamp(14px, 1.6vw, 17px); font-weight: 700; color: var(--soft); letter-spacing: .04em; } .roles i { font-style: normal; opacity: .45; margin: 0 .3em; }
+.motto { margin: 0 0 16px; padding: 4px 0 4px 14px; border-left: 3px solid var(--accent); font-weight: 800; font-size: 15.5px; line-height: 1.75; text-align: left; }
+.btn.more-me { font-family: inherit; font-weight: 800; background: var(--surface-2); color: var(--ink); box-shadow: 0 0 0 1.5px var(--accent) inset; } .btn.more-me:hover { box-shadow: 0 0 0 1.5px var(--accent) inset, 0 8px 22px var(--glow); }
+.about p { margin: 0 0 12px; color: var(--soft); max-width: 62ch; }
+@media (max-width: 600px) { .about { grid-template-columns: 1fr; justify-items: center; text-align: center; } .about .actions { justify-content: center; } }
+
+/* ===== 密碼視窗 ===== */
+.card.locked { cursor: pointer; }
+.card.locked:hover .go.lock { color: var(--accent); }
+.pw { width: min(380px, calc(100% - 32px)); border: 0; padding: 28px 24px 24px; border-radius: calc(var(--r) + 4px); text-align: center; color: var(--ink);
+  background: var(--surface); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 0 0 1px var(--line), 0 30px 80px rgba(0,0,0,.45); }
+.pw[open] { animation: pop .3s cubic-bezier(.2, .8, .2, 1); }
+@keyframes pop { from { opacity: 0; transform: scale(.92) translateY(10px); } }
+.pw::backdrop { background: rgba(5, 8, 25, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.pw-x { position: absolute; top: 10px; right: 12px; border: 0; background: none; color: var(--muted); font-size: 18px; cursor: pointer; padding: 6px; }
+.pw-lock { font-size: 40px; line-height: 1; }
+.pw h3 { margin: 8px 0 4px; font-size: 20px; font-weight: 900; }
+.pw p { margin: 0 0 14px; color: var(--soft); font-size: 14px; }
+.pw input { width: 100%; border: 2px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 10px 16px; font: inherit; font-size: 16px; text-align: center; letter-spacing: .1em; }
+.pw input:focus { outline: none; border-color: var(--accent); }
+.pw-keep { display: flex; align-items: center; gap: 7px; width: fit-content; margin: 12px auto 0; font-size: 14px; color: var(--soft); cursor: pointer; }
+.pw .pw-keep input { width: 17px; height: 17px; margin: 0; padding: 0; accent-color: var(--accent); } .pw .pw-keep input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pw-keep + .go-btn { display: flex; width: fit-content; margin-inline: auto; }
+.go-btn { margin-top: 12px; justify-content: center; padding: 9px 22px; background: var(--accent); color: var(--accent-ink); font-size: 15px; }
+.go-btn:hover { box-shadow: 0 8px 22px var(--glow); }
+.pw-msg { min-height: 22px; margin-top: 8px; font-size: 13px; color: var(--muted); }
+.pw-msg.bad { color: #FF6B8B; font-weight: 700; animation: shake .35s; }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.vcard { cursor: pointer; }
+.vcard .cover { position: relative; }
+.play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; display: grid; place-items: center; border-radius: 50%;
+  background: rgba(255, 255, 255, .92); box-shadow: 0 8px 28px rgba(0, 0, 0, .35), 0 0 0 6px rgba(255, 255, 255, .25); transition: transform .2s; }
+.play svg { width: 30px; height: 30px; margin-left: 4px; fill: #1B2370; }
+.vcard:hover .play, .vcard:focus-visible .play { transform: scale(1.1); }
+.vcard .go svg { width: 14px; height: 14px; }
+.vcard:hover .go svg { transform: translateX(2px); }
+.vd { width: min(420px, calc(100% - 24px)); max-height: calc(100dvh - 24px); border: 0; padding: 12px; border-radius: calc(var(--r) + 4px); color: var(--ink);
+  background: var(--surface); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 24px 70px rgba(0, 0, 0, .5), 0 0 0 1px var(--line); }
+.vd[open] { display: flex; flex-direction: column; gap: 10px; animation: pop .3s cubic-bezier(.2, .8, .2, 1); }
+.vd::backdrop { background: rgba(5, 8, 25, .7); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.vd-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 4px 0 8px; }
+.vd h3 { margin: 0; font-size: 17px; font-weight: 900; }
+.vd-x { border: 0; background: none; color: var(--muted); font-size: 18px; cursor: pointer; padding: 6px; }
+.vd video { display: block; width: 100%; max-height: calc(100dvh - 90px); aspect-ratio: 9 / 16; object-fit: contain; border-radius: var(--r); background: #000; }
+.vd.img-mode { width: min(620px, calc(100% - 24px)); }
+.vd.img-mode.wide { width: min(1040px, calc(100% - 24px)); }
+.vd img { display: block; width: 100%; max-height: calc(100dvh - 120px); object-fit: contain; border-radius: var(--r); background: #000; }
+.vd-foot { display: flex; justify-content: flex-end; padding: 0 4px 2px; }
+.vd-foot a { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 900; font-size: 14px; text-decoration: none; }
+.vd.nodl #vd-img { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; pointer-events: none; } /* 不給下載的圖：擋右鍵、拖曳、長按存圖 */
+.vd-foot svg { width: 16px; height: 16px; }
+.play.zoom svg { margin-left: 0; fill: none; stroke: #1B2370; stroke-width: 2.6; stroke-linecap: round; }
+.pw:has(#pw-pack:not([hidden])) { width: min(460px, calc(100% - 32px)); }
+.pack-peek { margin: 0 0 4px; max-height: 150px; overflow: auto; text-align: left; white-space: pre-wrap; word-break: break-word; font: 12.5px/1.6 ui-monospace, Menlo, Consolas, monospace;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; color: var(--soft); }
+.pack-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.go-btn.alt { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--accent); }
+.pw-yay { font-weight: 700; color: var(--ink) !important; }
+
+/* ===== 頁尾 ===== */
+footer { border-top: 1px solid var(--line); background: var(--foot-bg); padding-block: 22px calc(22px + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: 13px; }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.maker { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; }
+.maker img { width: 34px; height: 34px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--accent); }
+.views b { color: var(--accent); font-variant-numeric: tabular-nums; }
+
+/* ===== 阿光（每日一抽入口）：沿著畫面下緣走路、奔跑，滑過會揮手，點了會跳起來打開每日一抽 ===== */
+.ag { position: fixed; z-index: 14; left: 0; bottom: calc(2px + env(safe-area-inset-bottom, 0px)); width: 92px; height: 160px; padding: 0; border: 0; background: none;
+  cursor: pointer; font: inherit; -webkit-tap-highlight-color: transparent; will-change: transform; }
+.ag-body { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); }
+.ag-body canvas { display: block; height: 144px; width: auto; aspect-ratio: 130 / 200; pointer-events: none; user-select: none;
+  filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, .8)) drop-shadow(0 4px 8px rgba(0, 0, 0, .35)); }
+.ag::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: -2px; height: 7px; border-radius: 50%; background: rgba(0, 0, 0, .35); filter: blur(2px); z-index: -1; }
+.ag:hover .ag-body canvas, .ag:focus-visible .ag-body canvas { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 12px var(--glow)); }
+.ag .dot { position: absolute; top: 4px; right: 2px; width: 13px; height: 13px; border-radius: 50%; background: #FF4D5E; border: 2px solid #fff; box-shadow: 0 0 8px rgba(255, 77, 94, .8); }
+.ag-bubble { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(calc(-50% + var(--shift, 0px))); z-index: 1;
+  background: #fff; color: #1B1440; border: 2px solid #F6BE3A; border-radius: 14px; padding: 6px 12px; font-size: 14px; font-weight: 900; line-height: 1.4;
+  white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); pointer-events: none; animation: ag-bubble .3s cubic-bezier(.3, 1.5, .5, 1); }
+.ag-bubble::after { content: ""; position: absolute; top: 100%; left: calc(50% - var(--shift, 0px)); margin-left: -7px; border: 7px solid transparent; border-top-color: #F6BE3A; }
+.ag-bubble b { color: #D4361F; }
+@keyframes ag-bubble { from { opacity: 0; transform: translateX(calc(-50% + var(--shift, 0px))) translateY(6px) scale(.85); } }
+@media (max-width: 600px) { .ag { width: 54px; height: 96px; } .ag-body canvas { height: 86px; } .ag-bubble { font-size: 13px; padding: 5px 10px; } }
+@media (prefers-reduced-motion: reduce) { .ag-bubble { animation: none; } }
+footer { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
+/* 回到頂端：捲下去才出現，放在阿光走路的高度上面，不會擋到他 */
+.totop { position: fixed; z-index: 15; right: calc(18px + env(safe-area-inset-right, 0px)); bottom: calc(176px + env(safe-area-inset-bottom, 0px));
+  display: grid; place-items: center; width: 50px; height: 50px; padding: 0; border-radius: 50%; cursor: pointer; color: var(--ink);
+  border: 1px solid var(--line); background: var(--bar-bg);
+  box-shadow: 0 8px 24px var(--shadow); opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none;
+  transition: opacity .25s, transform .25s cubic-bezier(.2, .8, .2, 1), background .2s, color .2s; -webkit-tap-highlight-color: transparent; }
+.totop.show { opacity: 1; transform: none; pointer-events: auto; }
+.totop:hover { background: var(--accent); color: var(--accent-ink); transform: translateY(-3px); }
+.totop:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.totop svg { width: 22px; height: 22px; }
+@media (max-width: 600px) { .totop { right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(112px + env(safe-area-inset-bottom, 0px)); width: 44px; height: 44px; } }
+@media (max-width: 600px) { footer { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); } }
+</style>
+<link rel="stylesheet" href="/seer-q-gallery/daily-draw/draw.css" media="print" onload="this.media='all'">
+<script src="/seer-q-gallery/daily-draw/draw.js" defer></script>
+</head>
+<body data-cat="all">
+<noscript><p style="padding:16px;text-align:center">這個網站需要開啟 JavaScript 才能看到作品喔！</p></noscript>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="card-me">
+      <img class="avatar" src="assets/avatar.jpg" alt="徐丙忠 Ericson 的大頭貼" width="156" height="156" fetchpriority="high">
+      <div class="me">
+        <span class="kicker">PERSONAL WEBSITE</span>
+        <h1>徐丙忠 <span>Ericson</span></h1>
+        <p class="roles">數學<i>×</i>教育<i>×</i>科技<i>×</i>創作</p>
+      </div>
+      <div class="info">
+        <div class="clock" id="clock" aria-label="台灣時間">
+          <span class="cl-time" id="cl-time">--<i>:</i>--</span>
+          <span class="cl-side"><span class="cl-date" id="cl-date"></span><span class="cl-week" id="cl-week"></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="作品分類">
+  <div class="wrap">
+    <div class="chips" id="chips" role="group" aria-label="分類"></div>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="搜尋作品" aria-label="搜尋作品">
+    </label>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <!-- 訪客便利貼：訪客貼一句打氣，老師在 Google 試算表勾選「公開」後才會出現 -->
+    <section class="wall" id="wall" aria-labelledby="wall-title">
+      <div class="wall-head"><h2 id="wall-title">📌 訪客便利貼</h2><button class="wall-add" id="wall-add" type="button">＋ 貼一張</button></div>
+      <div class="wall-board" id="wall-board"><p class="wall-empty">便利貼載入中…</p></div>
+    </section>
+    <div id="shelves"></div>
+    <div class="empty" id="empty" hidden><b>找不到作品</b>換個關鍵字或分類試試看。</div>
+
+    <section class="notes" id="notes" aria-labelledby="notes-title" hidden>
+      <div class="shelf-head"><span class="shelf-icon" aria-hidden="true">📝</span>
+        <div><h2 id="notes-title">日常小心得<small id="notes-n"></small></h2><p>生活、教學、做作品時的小發現，想到就寫下來。</p></div></div>
+      <div class="rail" id="notes-rail"><button class="rail-btn prev" type="button" aria-label="往左看上一組" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="note-grid" id="note-grid"></div><button class="rail-btn next" type="button" aria-label="往右看下一組" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <button class="notes-more" id="notes-more" type="button" hidden></button>
+    </section>
+
+    <div class="soon" id="soon" hidden><span class="spark" aria-hidden="true">✨</span><b>下一個作品製作中…</b>正在想新點子，敬請期待！</div>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <img src="assets/avatar.jpg" alt="" width="110" height="110" loading="lazy">
+      <div>
+        <h2 id="about-title">嗨，我是 Ericson 👋</h2>
+        <p>一個腦袋裝滿點子、手指停不下來的人。看到好玩的東西就忍不住想自己做一個，可能是網站、小工具，也可能是一支影片。這裡是我的祕密基地，作品會像天上的星星一樣越來越多，記得常回來逛逛！</p>
+        <blockquote class="motto">以數學理解世界，以教育傳遞知識，<br>以科技實踐想像，以創作記錄人生。</blockquote>
+        <div class="actions">
+          <button class="btn more-me" id="about-more" type="button">📖 更認識我</button>
+          <a class="btn mail" href="mailto:h27220100@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.8 6.5 12 13l8.2-6.5"/></svg>聯絡方式 h27220100@gmail.com</a>
+          <a class="btn fb" href="https://www.facebook.com/Ericson2020" target="_blank" rel="noopener" aria-label="Facebook（新分頁）"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
+          <a class="btn ig" href="https://www.instagram.com/ericson1617/" target="_blank" rel="noopener" aria-label="Instagram（新分頁）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>Instagram</a>
+          <a class="btn line" href="https://line.me/ti/p/sMytKj1t-P" target="_blank" rel="noopener" aria-label="LINE 加好友（新分頁）"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5C6.2 2.5 1.5 6.3 1.5 11c0 4.2 3.7 7.7 8.8 8.4.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6c1.5-1.7 2.3-3.4 2.3-5.3 0-4.7-4.7-8.5-10.5-8.5Z"/><path fill="#06c755" d="M5.8 13.6h2.1c.3 0 .5-.2.5-.5s-.2-.5-.5-.5H6.3V8.9c0-.3-.2-.5-.5-.5s-.5.2-.5.5v4.2c0 .3.2.5.5.5Zm3.5-4.7c0-.3-.2-.5-.5-.5s-.5.2-.5.5v4.2c0 .3.2.5.5.5s.5-.2.5-.5V8.9Zm4.8 0c0-.3-.2-.5-.5-.5s-.5.2-.5.5v2.6l-2.2-2.9a.5.5 0 0 0-.9.3v4.2c0 .3.2.5.5.5s.5-.2.5-.5v-2.6l2.2 2.9c.1.1.2.2.4.2h.2c.2-.1.3-.3.3-.5V8.9Zm3.4 1.6h-1.6v-1h1.6c.3 0 .5-.2.5-.5s-.2-.5-.5-.5h-2.1c-.3 0-.5.2-.5.5v4.2c0 .3.2.5.5.5h2.1c.3 0 .5-.2.5-.5s-.2-.5-.5-.5h-1.6v-1h1.6c.3 0 .5-.2.5-.5s-.2-.5-.5-.7Z"/></svg>LINE</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog class="pw" id="pw" aria-labelledby="pw-title">
+  <button class="pw-x" id="pw-close" type="button" aria-label="關閉">✕</button>
+  <div class="pw-lock" id="pw-icon" aria-hidden="true">🔒</div>
+  <h3 id="pw-title"></h3>
+  <form id="pw-form">
+    <p id="pw-desc">這是校內使用的作品，請輸入密碼解鎖。</p>
+    <input id="pw-input" type="password" autocomplete="off" placeholder="請輸入密碼" aria-label="密碼">
+    <label class="pw-keep" id="pw-keep"><input id="pw-public" type="checkbox"> 這是公用電腦，不要記住</label>
+    <button class="btn go-btn" type="submit">解鎖</button>
+    <div class="pw-msg" id="pw-msg" aria-live="polite"></div>
+  </form>
+  <div id="pw-ok" hidden>
+    <p class="pw-yay" id="pw-yay">🎉 解鎖成功！這台裝置之後都不用再輸入了。</p>
+    <a class="btn go-btn" id="pw-go" target="_blank" rel="noopener">前往 <span id="pw-go-name"></span> ↗</a>
+  </div>
+  <div id="pw-pack" hidden>
+    <p class="pw-yay">🎉 拿到了！把這份 .md 丟給 AI，請它照著做就行。</p>
+    <pre class="pack-peek" id="pack-peek"></pre>
+    <div class="pack-btns">
+      <a class="btn go-btn" id="pack-dl" href="#" download>⬇ 下載 .md</a>
+      <button class="btn go-btn alt" id="pack-copy" type="button">📋 複製全文</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sticky-big" id="sticky-big" aria-label="便利貼"><div class="sticky-card" id="sticky-card"><button class="sticky-x" id="sticky-x" type="button" aria-label="關閉">✕</button><p id="sticky-text"></p><small id="sticky-name"></small></div></dialog>
+<dialog class="wall-dlg" id="wall-dlg" aria-labelledby="wall-dlg-title">
+  <form id="wall-form" method="dialog">
+    <h3 id="wall-dlg-title">📌 貼一張便利貼</h3>
+    <label>暱稱（選填）<input id="wall-name" maxlength="12" autocomplete="off"></label>
+    <label>想說的話<textarea id="wall-text" maxlength="60" rows="3" required placeholder="一句打氣、一個心得，60 字以內"></textarea></label>
+    <div class="wall-colors" id="wall-colors" role="radiogroup" aria-label="便利貼顏色"></div>
+    <p class="wall-msg" id="wall-msg" aria-live="polite"></p>
+    <div class="wall-row"><button type="button" id="wall-cancel">取消</button><button type="submit" class="main" id="wall-send">貼上去</button></div>
+  </form>
+</dialog>
+<template id="about-full">
+  <header class="art-head"><span class="note-mood" aria-hidden="true">👋</span>
+    <div><h2 id="reader-title">關於我｜About Me</h2><p class="art-meta">數學・教育・科技・創作</p></div></header>
+  <div class="art-body">
+    <p>嗨！我是 Ericson，大家也叫我阿光。喜歡數學、熱愛教育、對科技充滿好奇，也很喜歡把腦袋裡的想法變成真的作品。</p>
+    <p>我一直覺得，學習不只是把知識裝進腦袋，更是一路探索、思考、動手做的過程。不管是在數學裡、在教室裡，還是在日常生活中，我都希望自己能一直保有那份好奇心。</p>
+    <hr class="art-hr">
+    <p class="art-key"><strong>📐 數學</strong><br>我喜歡數學，是因為我相信數學是理解這個世界很重要的一種方式。從生活裡的規律到宇宙運行的道理，背後常常藏著簡單又漂亮的數學。現在在數學系碩士班，我最享受的，是看懂一個問題背後的結構，還有那些看似毫不相干的概念，突然連在一起的瞬間。</p>
+    <p class="art-key"><strong>🏫 教育</strong><br>在國中教數學，也兼管學校的資訊與設備，之前也當過大學數學課的助教。我喜歡想辦法把抽象的數學，變成學生看得到、摸得到、可以自己動手試的東西。比起只是傳遞知識，我更想當陪學生一起探索的人。</p>
+    <p class="art-key"><strong>💻 科技</strong><br>AI、網頁、數位工具都是我的玩具。從數學互動教室、學校小工具，到有點遊戲感的網站，我很享受把一個天馬行空的點子，一步一步變成大家真的用得到的作品。</p>
+    <p class="art-key"><strong>🎮 創作</strong><br>我也是遊戲愛好者，經營一個 YouTube 遊戲頻道，2026 年突破了 1,000 位訂閱。從單純分享喜歡的遊戲走到現在，我發現創作的價值不在多完美，而在能不能透過作品和別人產生連結。</p>
+    <hr class="art-hr">
+    <p>這個網站是我的個人數位基地，放著我的作品、點子和生活裡的小感動。希望很多年以後再回來看，還能感受到當時的熱情和好奇。</p>
+    <blockquote class="art-quote"><p>網站會持續成長，我也是。</p></blockquote>
+    <p class="art-center">歡迎來到阿光的世界！</p>
+  </div>
+</template>
+
+<dialog class="reader" id="reader" aria-labelledby="reader-title">
+  <button class="reader-x" id="reader-close" type="button" aria-label="關閉文章">✕</button>
+  <article id="reader-body" tabindex="-1"></article>
+</dialog>
+
+<dialog class="vd" id="vd" aria-labelledby="vd-title">
+  <div class="vd-head"><h3 id="vd-title"></h3><button class="vd-x" id="vd-close" type="button" aria-label="關閉影片">✕</button></div>
+  <video id="vd-video" controls playsinline preload="metadata"></video>
+  <img id="vd-img" alt="" hidden>
+  <div class="vd-foot" id="vd-foot" hidden><a id="vd-dl" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>下載圖片</a></div>
+</dialog>
+
+<button class="ag" id="ag" type="button" aria-haspopup="dialog" aria-label="每日一抽：點阿光抽一張今天的守護精靈">
+  <span class="ag-bubble" id="ag-bubble" hidden></span>
+  <span class="ag-body"><canvas id="ag-img" width="260" height="400" aria-hidden="true"></canvas></span>
+  <span class="dot" id="ag-dot" hidden></span>
+</button>
+
+<button class="totop" id="totop" type="button" aria-label="回到頂端" title="回到頂端"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg></button>
+
+<footer>
+  <div class="wrap">
+    <span class="maker">徐丙忠 Ericson 製作</span>
+    <span class="views" id="foot-views" hidden>這個網站已經有 <b id="foot-views-n">0</b> 次瀏覽 ✨</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const NEW_DAYS = 1; // NEW 只在作品日期當天（台灣時間）顯示
+  let cats = [], works = [], current = 'all', noteN = 0;
+
+  const isNew = (w) => w.date && (Date.now() - new Date(w.date + 'T00:00:00+08:00')) / 864e5 < NEW_DAYS;
+  const fmtDate = (d) => (d ? d.slice(0, 7).replace('-', '.') : '');
+
+  // ===== 按讚：讚數存在免費計數服務（大家共用），自己按過的記在這台裝置 =====
+  const LIKE_NS = 'ericson1617-ericson';
+  const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>';
+  // 作品名稱轉成固定的英數 key（計數服務只收英數）
+  const likeKey = (w) => { let h = 5381; for (const ch of (w.likeId || w.title)) h = ((h * 33) ^ ch.codePointAt(0)) >>> 0; return 'like-' + h.toString(36); };
+  const likes = {}, LIKE_TTL = 5 * 60e3;
+  let likeSeen = {};
+  try { likeSeen = JSON.parse(sessionStorage.getItem('ericson-likes') || '{}'); } catch (e) { /* ignore */ }
+  const seeLike = (k, v) => { likes[k] = v; likeSeen[k] = [v, Date.now()]; try { sessionStorage.setItem('ericson-likes', JSON.stringify(likeSeen)); } catch (e) { /* ignore */ } paintAll(k); };
+  let liked = new Set();
+  try { liked = new Set(JSON.parse(localStorage.getItem('ericson-liked') || '[]')); } catch (e) { /* 沒有儲存空間也能按 */ }
+  const saveLiked = () => { try { localStorage.setItem('ericson-liked', JSON.stringify([...liked])); } catch (e) { /* ignore */ } };
+  const fmtN = (n) => n >= 10000 ? (n / 10000).toFixed(1).replace(/\.0$/, '') + '萬' : String(n);
+  function likeBtn(w) {
+    const k = likeKey(w), n = likes[k];
+    return `<button type="button" class="like" data-k="${k}" aria-pressed="${liked.has(k)}" aria-label="按讚 ${esc(w.title)}" title="按讚">${HEART}<span>${n ? fmtN(n) : ''}</span></button>`;
+  }
+  function paintLike(b) { const k = b.dataset.k, n = likes[k]; b.setAttribute('aria-pressed', liked.has(k)); b.querySelector('span').textContent = n ? fmtN(n) : ''; }
+  const paintAll = (k) => document.querySelectorAll(`.like[data-k="${k}"]`).forEach(paintLike);
+  const likeQ = [], asked = new Set(); let likeRun = 0;
+  function loadLike(k) {
+    if (asked.has(k)) return; asked.add(k);
+    const c = likeSeen[k]; if (c && Date.now() - c[1] < LIKE_TTL) { likes[k] = c[0]; paintAll(k); return; }
+    likeQ.push(k); pumpLikes();
+  }
+  function pumpLikes() {
+    while (likeRun < 3 && likeQ.length) {
+      const k = likeQ.shift(); likeRun++;
+      fetch(`https://abacus.jasoncameron.dev/get/${LIKE_NS}/${k}`)
+        .then((r) => (r.status === 404 ? { value: 0 } : r.ok ? r.json() : Promise.reject()))
+        .then((d) => { if (Number.isFinite(d.value)) seeLike(k, Math.max(d.value, likes[k] || 0)); })
+        .catch(() => asked.delete(k))
+        .finally(() => { likeRun--; pumpLikes(); });
+    }
+  }
+  const likeIO = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { likeIO.unobserve(e.target); loadLike(e.target.dataset.k); }
+  }), { rootMargin: '200px 0px' }) : null;
+  function watchLikes() {
+    if (likeIO) likeIO.disconnect();
+    document.querySelectorAll('#shelves .like, #notes .like').forEach((b) => { paintLike(b); likeIO ? likeIO.observe(b) : loadLike(b.dataset.k); });
+  }
+  let toastT;
+  function toast(msg) {
+    let t = document.querySelector('.toast');
+    if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800);
+  }
+  function likeAnim(b, cls) { b.classList.remove('pop', 'again'); void b.offsetWidth; b.classList.add(cls); setTimeout(() => b.classList.remove(cls), 650); }
+  // 用捕獲階段攔截，按讚時不會順便打開作品、影片或密碼視窗
+  const likeGuard = (e) => {
+    const b = e.target.closest && e.target.closest('.like'); if (!b) return;
+    if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault(); e.stopPropagation();
+    const k = b.dataset.k;
+    if (liked.has(k)) { likeAnim(b, 'again'); toast('你已經按過讚囉 ♥'); return; }
+    liked.add(k); saveLiked();
+    seeLike(k, (likes[k] || 0) + 1); likeAnim(b, 'pop');
+    fetch(`https://abacus.jasoncameron.dev/hit/${LIKE_NS}/${k}`)
+      .then((r) => r.json()).then((d) => { if (Number.isFinite(d.value)) seeLike(k, d.value); })
+      .catch(() => {});
+  };
+  document.addEventListener('click', likeGuard, true);
+  document.addEventListener('keydown', (e) => { if (e.target.closest && e.target.closest('.like')) likeGuard(e); }, true);
+
+  const delayOf = (i) => (Math.min(i, 6) * 0.07).toFixed(2); // 卡片依序浮現，最多等 0.4 秒
+  function cardHTML(w, i) {
+    const badges = (w.featured ? '<span class="badge">⭐ 精選</span>' : '') + (isNew(w) ? '<span class="badge new">NEW</span>' : '');
+    if (w.category === 'temp') return tempCardHTML(w, i, badges);
+    if (w.video || w.image) return videoCardHTML(w, i, badges);
+    if (w.pack) return packCardHTML(w, i, badges);
+    const url = w.url || unlocked[w.title] || '';
+    const linked = !!url, locked = !linked && !!w.locked;
+    const open = linked ? `<a class="card${w.featured ? ' featured' : ''}${w.category === 'anime' ? ' poster' : ''}" href="${esc(url)}" target="_blank" rel="noopener"`
+      : `<div class="card nolink${locked ? ' locked' : ''}${w.featured ? ' featured' : ''}"${locked ? ` tabindex="0" role="button" aria-label="${esc(w.title)}（輸入密碼解鎖）" data-lock="L:${esc(w.title)}"` : ''}`;
+    const go = linked
+      ? '<span class="go">前往看看<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>'
+      : `<span class="go lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>${locked ? '輸入密碼解鎖' : esc(w.note || '校內使用')}</span>`;
+    return `${open} style="--d:${delayOf(i)}s" data-title="${esc(w.title)}">
+      <div class="cover"><img src="${esc(w.cover)}" alt="${esc(w.title)} 的畫面" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="800" height="500">${likeBtn(w)}</div>
+      <div class="body">
+        <h3>${esc(w.title)}${badges ? `<span class="badges">${badges}</span>` : ''}</h3>
+        <p>${esc(w.desc)}</p>
+        ${w.tags?.length ? `<div class="tags">${w.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+        <div class="foot"><span>${fmtDate(w.date)}</span>${go}</div>
+      </div>
+    ${linked ? '</a>' : '</div>'}`;
+  }
+
+  // 暫存檔放置區：封面打糊、只顯示標題＋上傳時間，檔案整個加密，輸入密碼後下載
+  function tempCardHTML(w, i, badges) {
+    return `<div class="card nolink locked temp" tabindex="0" role="button" aria-label="${esc(w.title)}（輸入密碼下載）" data-lock="L:${esc(w.title)}" style="--d:${delayOf(i)}s" data-title="${esc(w.title)}">
+      <div class="cover"><img src="${esc(w.cover)}" alt="" loading="lazy" decoding="async" width="800" height="500"></div>
+      <div class="body">
+        <h3>${esc(w.title)}${badges ? `<span class="badges">${badges}</span>` : ''}</h3>
+        <div class="foot"><span>${fmtDate(w.date)}</span><span class="go lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>輸入密碼下載</span></div>
+      </div>
+    </div>`;
+  }
+
+  function videoCardHTML(w, i, badges) {
+    return `<div class="card vcard${w.featured ? ' featured' : ''}" tabindex="0" role="button" aria-label="${w.image ? '看大圖' : '播放影片'}：${esc(w.title)}" data-video="${esc(w.title)}" style="--d:${delayOf(i)}s" data-title="${esc(w.title)}">
+      <div class="cover"><img src="${esc(w.cover)}" alt="${esc(w.title)} 的畫面" loading="lazy" decoding="async" width="800" height="500">${w.image ? '<span class="play zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span>' : '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>'}${likeBtn(w)}</div>
+      <div class="body">
+        <h3>${esc(w.title)}${badges ? `<span class="badges">${badges}</span>` : ''}</h3>
+        <p>${esc(w.desc)}</p>
+        ${w.tags?.length ? `<div class="tags">${w.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+        <div class="foot"><span>${fmtDate(w.date)}</span>${w.image ? '<span class="go">看大圖<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span>' : '<span class="go">播放影片<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>'}</div>
+      </div>
+    </div>`;
+  }
+
+  function packCardHTML(w, i, badges) {
+    const got = !!packs[w.title];
+    return `<div class="card locked pack${w.featured ? ' featured' : ''}" tabindex="0" role="button" aria-label="${esc(w.title)}（${got ? '下載 AI 程式碼' : '輸入密碼取得 AI 程式碼'}）" data-lock="P:${esc(w.title)}" style="--d:${delayOf(i)}s" data-title="${esc(w.title)}">
+      <div class="cover"><img src="${esc(w.cover)}" alt="${esc(w.title)} 的 AI 程式碼包" loading="lazy" decoding="async" width="800" height="500">${likeBtn(w)}</div>
+      <div class="body">
+        <h3>${esc(w.title)}${badges ? `<span class="badges">${badges}</span>` : ''}</h3>
+        <p>${esc(w.desc)}</p>
+        ${w.tags?.length ? `<div class="tags">${w.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+        <div class="foot"><span>${fmtDate(w.date)}</span><span class="go lock">${got
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>下載 .md'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>輸入密碼取得'}</span></div>
+      </div>
+    </div>`;
+  }
+
+  function renderChips() {
+    const n = (id) => works.filter((w) => w.category === id).length;
+    $('chips').innerHTML = [`<button class="chip" data-c="all" aria-pressed="${current === 'all'}">全部<i>${works.length}</i></button>`]
+      .concat(cats.map((c) => `<button class="chip" data-c="${esc(c.id)}" aria-pressed="${current === c.id}">${c.icon} ${esc(c.name)}<i>${n(c.id)}</i></button>`))
+      .concat(noteN ? [`<button class="chip" data-c="notes" aria-pressed="${current === 'notes'}">📝 日常心得<i>${noteN}</i></button>`] : [])
+      .join('');
+  }
+
+  function render() {
+    const q = $('q').value.trim().toLowerCase();
+    const match = (w) => !q || [w.title, w.desc, ...(w.tags || [])].join(' ').toLowerCase().includes(q);
+    let html = '', total = 0;
+    for (const c of cats) {
+      if (current !== 'all' && current !== c.id) continue;
+      const list = works.filter((w) => w.category === c.id && match(w))
+        .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || (b.date || '').localeCompare(a.date || '') || b._i - a._i); // 精選、pin 固定置頂，其餘越新的越前面；同一天後加的在前
+      if (!list.length) continue;
+      total += list.length;
+      const row = current === 'all' && !q; // 「全部」：每個分類一橫排，可以左右滑
+      const arrow = (d) => `<button class="rail-btn ${d}" type="button" aria-label="${d === 'prev' ? '往左看上一組' : '往右看下一組'}" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d === 'prev' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg></button>`;
+      html += `<section class="shelf${row ? ' row' : list.length === 1 ? ' half' : ''}" id="cat-${esc(c.id)}" aria-labelledby="h-${esc(c.id)}">
+        <div class="shelf-head"><span class="shelf-icon" aria-hidden="true">${c.icon}</span>
+          <div><h2 id="h-${esc(c.id)}">${esc(c.name)}<small>${list.length} 個</small></h2><p>${esc(c.desc)}</p></div>
+          ${row && list.length > 2 ? `<button class="see-all" type="button" data-c="${esc(c.id)}">看全部<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>` : ''}</div>
+        ${row ? `<div class="rail">${arrow('prev')}<div class="grid track">${list.map(cardHTML).join('')}</div>${arrow('next')}</div>` : `<div class="grid">${list.map(cardHTML).join('')}</div>`}</section>`;
+    }
+    $('shelves').innerHTML = html;
+    watchLikes(); setupRails(); if (window.paintNotes) window.paintNotes();
+    $('empty').hidden = total > 0 || current === 'notes';
+    $('soon').hidden = !(total && !q && current === 'all');
+    // 便利貼只在「全部」出現；心得在「全部」和「日常心得」出現，選其他分類就收起來
+    document.body.dataset.cat = q && current === 'all' ? 'search' : current;
+  }
+
+  // ===== 一橫排的左右滑動：箭頭只在還有東西可看的那一邊出現，滑出畫面的卡片會變淡 =====
+  let railIO = null;
+  function setupRails() {
+    if (railIO) railIO.disconnect(); railIO = null;
+    const sizes = [...document.querySelectorAll('#shelves .track')].map((t) => t.scrollWidth - t.clientWidth - 4);
+    document.querySelectorAll('#shelves .rail').forEach((rail, n) => {
+      const track = rail.querySelector('.track'), prev = rail.querySelector('.prev'), next = rail.querySelector('.next');
+      const update = () => {
+        const max = track.scrollWidth - track.clientWidth - 4;
+        prev.hidden = track.scrollLeft <= 4; next.hidden = track.scrollLeft >= max;
+      };
+      const go = (d) => track.scrollBy({ left: d * (track.clientWidth + 20), behavior: reduce ? 'auto' : 'smooth' });
+      prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+      track.addEventListener('scroll', update, { passive: true });
+      rail._update = update; prev.hidden = true; next.hidden = sizes[n] <= 0;
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('out', e.intersectionRatio < .6)), { root: track, threshold: [0, .6, 1] });
+        track.querySelectorAll('.card').forEach((c) => io.observe(c));
+        (railIO = railIO || { list: [], disconnect() { this.list.forEach((x) => x.disconnect()); } }).list.push(io);
+      }
+    });
+  }
+  addEventListener('resize', () => document.querySelectorAll('.rail').forEach((r) => r._update && r._update()));
+  $('shelves').addEventListener('click', (e) => {
+    const b = e.target.closest('.see-all'); if (!b) return;
+    current = b.dataset.c; renderChips(); render();
+    history.replaceState(null, '', '#' + current);
+    const bar = document.querySelector('.bar'), top = $('shelves').getBoundingClientRect().top + scrollY - (bar ? bar.offsetHeight : 0) - 8;
+    scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+  $('chips').addEventListener('click', (e) => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    current = b.dataset.c; renderChips(); render();
+    history.replaceState(null, '', current === 'all' ? location.pathname + location.search : '#' + current);
+  });
+  let typing = 0; // 打字停一下再搜尋，不要每個字都重排整頁
+  $('q').addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(render, 140); });
+
+  // ===== 回到頂端：捲超過一個畫面高才出現 =====
+  (() => {
+    const b = $('totop'); let on = false;
+    const check = () => { const v = scrollY > Math.max(500, innerHeight * .8); if (v !== on) { on = v; b.classList.toggle('show', v); b.tabIndex = v ? 0 : -1; } };
+    b.tabIndex = -1;
+    addEventListener('scroll', check, { passive: true }); check();
+    b.addEventListener('click', () => { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); b.blur(); });
+  })();
+
+  // ===== 影片播放 =====
+  const vd = $('vd'), vdv = $('vd-video');
+  $('vd-img').addEventListener('contextmenu', (e) => { if (vd.classList.contains('nodl')) e.preventDefault(); });
+  $('vd-img').addEventListener('dragstart', (e) => { if (vd.classList.contains('nodl')) e.preventDefault(); });
+  function openVideo(title) {
+    const w = works.find((x) => x.title === title && (x.video || x.image)); if (!w) return;
+    $('vd-title').textContent = w.title;
+    const img = !!w.image;
+    vd.classList.toggle('img-mode', img); vdv.hidden = img; $('vd-img').hidden = !img; $('vd-foot').hidden = !img || !!w.nodl; vd.classList.toggle('nodl', !!w.nodl);
+    $('vd-close').setAttribute('aria-label', img ? '關閉圖片' : '關閉影片');
+    if (img) {
+      vd.classList.remove('wide'); $('vd-img').onload = (e) => vd.classList.toggle('wide', e.target.naturalWidth > e.target.naturalHeight * 1.2); $('vd-img').src = w.image; $('vd-img').alt = w.title;
+      const dl = w.download || w.image; $('vd-dl').href = dl; $('vd-dl').setAttribute('download', (w.file || 'image') + dl.slice(dl.lastIndexOf('.')));
+      vd.showModal(); return;
+    }
+    vdv.poster = w.poster || ''; vdv.src = w.video;
+    vd.showModal();
+    vdv.play().catch(() => {});
+  }
+  $('shelves').addEventListener('click', (e) => { const c = e.target.closest('[data-video]'); if (c) openVideo(c.dataset.video); });
+  $('shelves').addEventListener('keydown', (e) => { const c = e.target.closest('[data-video]'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openVideo(c.dataset.video); } });
+  $('vd-close').addEventListener('click', () => vd.close());
+  vd.addEventListener('click', (e) => { if (e.target === vd) vd.close(); });
+  vd.addEventListener('close', () => { vdv.pause(); vdv.removeAttribute('src'); vdv.load(); $('vd-img').removeAttribute('src'); });
+
+  // ===== 密碼解鎖 =====
+  // 密碼 → Argon2id（算一次要佔 128 MB 記憶體）→ 代號交給試算表後台核對，對了才給另一半鑰匙 → 兩半合成那一區的 AES-256-GCM 金鑰。
+  // 後台會限制猜錯次數；網站上只有加密後的內容和每一區的設定（works.json 的 vault），光拿到這些檔案沒辦法自己慢慢猜。
+  const API = 'https://script.google.com/macros/s/AKfycbzOkW12ryqnpHG2gI_V-5-YPxMP-dmNlcFGCksM22jAZ3ZH4ZpR8rDI5K5BeckQTbsa/exec'; // 試算表後台：便利貼和密碼區共用
+  // 用 text/plain 送，Apps Script 不用處理跨網域預檢
+  const post = (o) => fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }).then((r) => r.json());
+  let unlocked = {}, packs = {}, vault = {}, shared = false; // shared＝勾了「公用電腦」：解開的東西只留在這個分頁，不存起來
+  try { unlocked = JSON.parse(localStorage.getItem('ericson-unlocked') || '{}'); } catch (e) {}
+  try { packs = JSON.parse(localStorage.getItem('ericson-aicode') || '{}'); } catch (e) {}
+  const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const unseal = (key, b) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12) }, key, b.subarray(12)); // 前 12 個位元組是 IV
+  const unsealText = async (key, b) => new TextDecoder().decode(await unseal(key, b));
+  const getBytes = async (u) => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw Error(r.status); return new Uint8Array(await r.arrayBuffer()); };
+  // 在背景執行緒算，畫面不會卡住；算完就關掉，把記憶體還回去
+  const argon2 = (pw, v) => new Promise((done, fail) => {
+    const k = new Worker('assets/vendor/kdf.js');
+    k.onmessage = (e) => { k.terminate(); if (e.data.key) done(e.data.key); else fail(Error(e.data.error)); };
+    k.onerror = () => { k.terminate(); fail(Error('worker')); };
+    k.postMessage({ pw, salt: b64(v.salt), m: v.m, t: v.t, p: v.p });
+  });
+  const hkdf = async (bytes, use) => new Uint8Array(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(), info: new TextEncoder().encode(use) }, await crypto.subtle.importKey('raw', bytes, 'HKDF', false, ['deriveBits']), 256));
+  // 密碼對了回傳 { key }；不對就回傳後台說的 { left: 還能錯幾次 } 或 { wait: 幾分鐘後再試 }
+  async function areaKey(area, pw) {
+    const v = vault[area], a = await argon2(pw, v), proof = btoa(String.fromCharCode(...await hkdf(a, 'proof')));
+    const r = await post({ action: 'unlock', area, proof, tag: v.tag });
+    if (!r.ok) return r;
+    return { key: await crypto.subtle.importKey('raw', await hkdf(new Uint8Array([...a, ...b64(r.key)]), 'key'), 'AES-GCM', false, ['decrypt']) };
+  }
+  let fileUrl = '';
+  let target = null;
+  function openLock(title) {
+    target = works.find((w) => (w.pack ? 'P:' : 'L:') + w.title === title); if (!target) return;  // 學校作品和程式碼包可以同名
+    $('pw-title').textContent = target.title; $('pw-input').value = ''; $('pw-msg').textContent = ''; $('pw-msg').className = 'pw-msg';
+    $('pw-icon').textContent = target.pack ? '📦' : '🔒';
+    $('pw-desc').textContent = target.pack ? '這是 AI 程式碼包，輸入密碼後可以下載 .md 檔，貼給 AI 就能做出類似的作品。' : target.category === 'temp' ? '這是暫存檔，輸入密碼後可以下載。' : '這是校內使用的作品，請輸入密碼解鎖。';
+    $('pw-keep').hidden = target.category === 'temp'; $('pw-public').checked = shared; // 暫存檔本來就不會記住
+    $('pw-form').hidden = false; $('pw-ok').hidden = true; $('pw-pack').hidden = true;
+    $('pw').showModal();
+    if (target.pack && packs[target.title]) showPack(target); else setTimeout(() => $('pw-input').focus(), 50);
+  }
+  let packUrl = '';
+  function showPack(w) {
+    const md = packs[w.title];
+    $('pw-icon').textContent = '📦';
+    $('pack-peek').textContent = md.split('\n').filter((l) => l.trim()).slice(0, 6).join('\n') + '\n…';
+    if (packUrl) URL.revokeObjectURL(packUrl);
+    packUrl = URL.createObjectURL(new Blob([md], { type: 'text/markdown;charset=utf-8' }));
+    $('pack-dl').href = packUrl; $('pack-dl').download = w.file || w.title + '.md';
+    $('pack-copy').textContent = '📋 複製全文';
+    $('pw-form').hidden = true; $('pw-ok').hidden = true; $('pw-pack').hidden = false; $('pack-dl').focus();
+  }
+  $('pack-copy').addEventListener('click', async () => {
+    const md = target && packs[target.title]; if (!md) return;
+    try { await navigator.clipboard.writeText(md); $('pack-copy').textContent = '✅ 已複製'; }
+    catch (err) { $('pack-copy').textContent = '複製失敗，請改用下載'; }
+  });
+  $('shelves').addEventListener('click', (e) => { const c = e.target.closest('[data-lock]'); if (c) openLock(c.dataset.lock); });
+  $('shelves').addEventListener('keydown', (e) => { const c = e.target.closest('[data-lock]'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLock(c.dataset.lock); } });
+  let unlocking = false;
+  $('pw-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const pw = $('pw-input').value, w = target; if (!pw || !w || unlocking) return;
+    const msg = (text, bad) => { if (target !== w) return; $('pw-msg').textContent = text; $('pw-msg').className = 'pw-msg' + (bad ? ' bad' : ''); if (bad) $('pw-input').select(); };
+    if ($('pw-public').checked) shared = true;
+    let r; unlocking = true; msg('解鎖中…');
+    try { r = await areaKey(w.category, pw); } catch (err) { msg('連不上，檢查網路後重新整理再試一次', true); return; } finally { unlocking = false; }
+    const { key, left, wait } = r;
+    if (!key) { msg(wait ? `猜錯太多次，先鎖住了，大約 ${wait} 分鐘後再試` : !left ? '現在有點忙，等一下再試一次' : left < 4 ? `密碼不對喔，再錯 ${left} 次就會先鎖住` : '密碼不對喔，再試一次！', true); return; }
+    try {
+      if (w.lockfile) { // 暫存檔：每次輸入密碼後在瀏覽器解密下載，不記住
+        msg('密碼正確，檔案下載中…');
+        const file = await unseal(key, await getBytes(w.lockfile));
+        if (fileUrl) URL.revokeObjectURL(fileUrl);
+        fileUrl = URL.createObjectURL(new Blob([file], { type: /\.pdf$/i.test(w.file || '') ? 'application/pdf' : 'application/octet-stream' }));
+      } else if (w.pack) packs[w.title] = await unsealText(key, await getBytes(w.pack));
+      else unlocked[w.title] = await unsealText(key, b64(w.locked));
+    } catch (err) { msg('檔案載入失敗，請再試一次', true); return; }
+    if (target === w) { if (w.pack) showPack(w); else showOk(w); }
+    if (w.lockfile) return;
+    // 同一區共用一把金鑰，其他作品順便解開
+    await Promise.all(works.filter((x) => x !== w && x.category === w.category).map(async (x) => {
+      try { if (x.pack) packs[x.title] = await unsealText(key, await getBytes(x.pack)); else if (x.locked) unlocked[x.title] = await unsealText(key, b64(x.locked)); } catch (err) { /* 這一個下次再解 */ }
+    }));
+    if (!shared) try { localStorage.setItem('ericson-aicode', JSON.stringify(packs)); localStorage.setItem('ericson-unlocked', JSON.stringify(unlocked)); } catch (err) { /* ignore */ }
+    render();
+  });
+  function showOk(w) {
+    const go = $('pw-go'), file = !!w.lockfile;
+    go.href = file ? fileUrl : unlocked[w.title];
+    if (file) { go.download = w.file || w.title + '.pdf'; go.removeAttribute('target'); } else { go.removeAttribute('download'); go.target = '_blank'; }
+    go.firstChild.textContent = file ? '下載 ' : '前往 ';
+    $('pw-yay').textContent = '🎉 解鎖成功！' + (file ? '' : shared ? '關掉這個分頁就會自動鎖回去。' : '這台裝置之後都不用再輸入了。');
+    $('pw-go-name').textContent = w.title;
+    $('pw-form').hidden = true; $('pw-ok').hidden = false; go.focus();
+  }
+  $('pw-close').addEventListener('click', () => $('pw').close());
+  $('pw-go').addEventListener('click', () => setTimeout(() => $('pw').close(), 100));
+  $('pw').addEventListener('click', (e) => { if (e.target === $('pw')) $('pw').close(); });
+
+  // ===== 日常小心得：notes.json，新的在前面，先顯示 6 篇；長文點「閱讀全文」用閱讀視窗看 =====
+  // 內文排版記號（空一行＝分段）：「- 」打勾清單、「* 」一般清單、「> 」置中大字、「! 」重點框、「" 」結尾金句、「= 」置中一句、「@ 圖片路徑 | 說明」插圖、「---」分隔線、**粗體**
+  (() => {
+    const sec = $('notes'), grid = $('note-grid'), more = $('notes-more'), rd = $('reader'), rb = $('reader-body');
+    const WD = '日一二三四五六';
+    let notes = [], shown = 6;
+    const fmtD = (d) => { const [y, m, dd] = String(d).split('-').map(Number); if (!dd) return esc(d); return `${y}.${String(m).padStart(2, '0')}.${String(dd).padStart(2, '0')}（${WD[new Date(Date.UTC(y, m - 1, dd)).getUTCDay()]}）`; };
+    const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    const MARK = { '- ': 'check', '* ': 'list', '> ': 'callout', '! ': 'key', '" ': 'quote', '= ': 'center', '@ ': 'img' };
+    const blocks = (text) => String(text).trim().split(/\n\s*\n/).map((b) => {
+      const lines = b.split('\n').map((l) => l.replace(/\s+$/, ''));
+      if (lines.length === 1 && /^-{3,}$/.test(lines[0])) return { k: 'hr', lines: [] };
+      const m = Object.keys(MARK).find((p) => lines.every((l) => l.startsWith(p)));
+      return m ? { k: MARK[m], lines: lines.map((l) => l.slice(2)) } : { k: 'p', lines };
+    });
+    const blockHTML = ({ k, lines }) => {
+      const br = lines.map(inline).join('<br>');
+      if (k === 'hr') return '<hr class="art-hr">';
+      if (k === 'img') return lines.map((l) => { const [src, alt = ''] = l.split('|').map((x) => x.trim()); return `<img class="art-pic" src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`; }).join('');
+      if (k === 'check' || k === 'list') return `<ul class="art-${k}">${lines.map((l) => `<li>${inline(l)}</li>`).join('')}</ul>`;
+      if (k === 'quote') return `<blockquote class="art-quote"><p>${br}</p></blockquote>`;
+      return `<p class="${k === 'p' ? '' : 'art-' + k}">${br}</p>`;
+    };
+    const plain = (n) => blocks(n.text).filter((b) => b.k !== 'hr' && b.k !== 'img').map((b) => b.lines.join(' ').replace(/\*\*/g, '')).join(' ');
+    const mins = (n) => Math.max(1, Math.round(plain(n).length / 450));
+    const likeOf = (n) => ({ title: n.title || n.date, likeId: 'note|' + (n.id || n.date) });
+    const isLong = (n) => n.text.length > 160 || blocks(n.text).some((b) => b.k !== 'p');
+    const noteHTML = (n, i) => {
+      const long = isLong(n), id = esc(n.id || n.date);
+      return `<article class="note${long ? ' long' : ''}" style="animation-delay:${Math.min(i % 6, 5) * 60}ms">
+        ${n.image ? `<button class="note-pic" type="button" data-open="${id}" aria-label="閱讀全文：${esc(n.title || '')}"><img class="note-img" src="${esc(n.thumb || n.image)}" alt="${esc(n.alt || '')}" loading="lazy"></button>` : ''}
+        <div class="note-top"><span class="note-mood" aria-hidden="true">${esc(n.mood || '💭')}</span>
+          <div class="note-meta"><b>${esc(n.title || '今天的小心得')}</b><time datetime="${esc(n.date)}">${fmtD(n.date)}${long ? `・約 ${mins(n)} 分鐘讀完` : ''}</time></div></div>
+        ${long ? `<p class="note-text clamp">${esc([...plain(n)].slice(0, 180).join(''))}</p><button class="note-more" type="button" data-open="${id}">閱讀全文 →</button>`
+               : `<div class="note-text">${blocks(n.text).map(blockHTML).join('')}</div>`}
+        <div class="note-foot"><div class="tags">${(n.tags || []).slice(0, 2).map((t) => `<span>#${esc(t)}</span>`).join('')}${(n.tags || []).length > 2 ? `<span>+${n.tags.length - 2}</span>` : ''}</div>${likeBtn(likeOf(n))}</div>
+      </article>`;
+    };
+    const nrail = $('notes-rail'), nprev = nrail.querySelector('.prev'), nnext = nrail.querySelector('.next');
+    const nupd = () => { const row = grid.classList.contains('track'), max = grid.scrollWidth - grid.clientWidth - 4;
+      nprev.hidden = !row || grid.scrollLeft <= 4; nnext.hidden = !row || grid.scrollLeft >= max; };
+    const ngo = (d) => grid.scrollBy({ left: d * (grid.clientWidth + 20), behavior: reduce ? 'auto' : 'smooth' });
+    nprev.addEventListener('click', () => ngo(-1)); nnext.addEventListener('click', () => ngo(1));
+    grid.addEventListener('scroll', nupd, { passive: true }); addEventListener('resize', nupd);
+    function paint() {
+      const row = current !== 'notes' && notes.length > 2; // 「全部」：心得也排成一橫排，可以左右滑
+      grid.classList.toggle('track', row);
+      grid.innerHTML = (row ? notes : notes.slice(0, shown)).map(noteHTML).join('');
+      const left = row ? 0 : notes.length - shown;
+      requestAnimationFrame(nupd);
+      more.hidden = left <= 0; more.textContent = `看更多心得（還有 ${left} 篇）`;
+      watchLikes();
+    }
+    function openNote(id, push = true) {
+      const n = notes.find((x) => (x.id || x.date) === id); if (!n) return;
+      rb.innerHTML = `${n.image ? `<img class="art-img" src="${esc(n.image)}" alt="${esc(n.alt || '')}">` : ''}
+        <header class="art-head"><span class="note-mood" aria-hidden="true">${esc(n.mood || '💭')}</span>
+          <div><h2 id="reader-title">${esc(n.title || '今天的小心得')}</h2><p class="art-meta"><time datetime="${esc(n.date)}">${fmtD(n.date)}</time>・約 ${mins(n)} 分鐘讀完</p></div></header>
+        ${(n.tags || []).length ? `<div class="art-tags">${n.tags.map((t) => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}
+        <div class="art-body">${blocks(n.text).map(blockHTML).join('')}</div>
+        <footer class="art-foot"><span>喜歡這篇的話，按個讚吧</span>${likeBtn(likeOf(n))}</footer>`;
+      rb.querySelectorAll('.like').forEach((b) => { paintLike(b); loadLike(b.dataset.k); });
+      rd.showModal(); rb.focus({ preventScroll: true }); rd.scrollTop = 0;
+      if (push) history.replaceState(null, '', '#note-' + id);
+    }
+    grid.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) openNote(b.dataset.open); });
+    const closeR = () => rd.close();
+    $('reader-close').addEventListener('click', closeR);
+    rd.addEventListener('click', (e) => { if (e.target === rd) closeR(); });
+    $('about-more').addEventListener('click', () => { rb.innerHTML = $('about-full').innerHTML; rd.showModal(); rb.focus({ preventScroll: true }); rd.scrollTop = 0; });
+    rd.addEventListener('close', () => { if (location.hash.startsWith('#note-')) history.replaceState(null, '', location.pathname + location.search); });
+    more.addEventListener('click', () => { shown += 6; paint(); });
+    window.paintNotes = () => { if (notes.length) paint(); };
+    DATA.notes.then((d) => {
+      notes = (d.notes || []).filter((n) => n && n.date && n.text && !n.hidden).sort((a, b) => b.date.localeCompare(a.date));
+      if (!notes.length) return;
+      $('notes-n').textContent = `${notes.length} 篇`; sec.hidden = false; paint();
+      noteN = notes.length; if (works.length) renderChips();
+      const h = decodeURIComponent(location.hash);
+      if (h === '#notes') sec.scrollIntoView();
+      else if (h.startsWith('#note-')) { sec.scrollIntoView(); openNote(h.slice(6), false); }
+    });
+  })();
+
+  DATA.works.then((d) => {
+      cats = d.categories || []; vault = d.vault || {};
+      works = (d.works || []).map((w, i) => ({ ...w, _i: i })).filter((w) => !w.hidden && cats.some((c) => c.id === w.category));
+      const h = location.hash.slice(1);
+      if (cats.some((c) => c.id === h) || h === 'notes') current = h;
+      renderChips(); render();
+    });
+
+  // 瀏覽次數：只在正式網站（github.io）計數；兩個服務都失敗就不顯示
+  if (/github\.io$/.test(location.hostname)) {
+    const NS = 'ericson1617-ericson', KEY = 'visits';
+    const day = new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10).replace(/-/g, '');
+    fetch(`https://abacus.jasoncameron.dev/hit/${NS}/day-${day}`).catch(() => {});
+    const counters = [
+      () => fetch(`https://abacus.jasoncameron.dev/hit/${NS}/${KEY}`).then((r) => r.json()).then((d) => d.value),
+      () => fetch(`https://api.counterapi.dev/v1/${NS}/${KEY}/up`).then((r) => r.json()).then((d) => d.count),
+    ];
+    (async () => {
+      for (const hit of counters) {
+        try {
+          const n = await hit();
+          if (Number.isFinite(n)) {
+            const s = n.toLocaleString('zh-TW');
+            $('foot-views-n').textContent = s; $('foot-views').hidden = false;
+            return;
+          }
+        } catch (e) { /* 換下一個服務 */ }
+      }
+    })();
+  }
+
+  // ===== 阿光：每日一抽的入口（抽卡本身用賽爾號Q版圖庫的共用模組，那邊改這邊也跟著改）=====
+  document.addEventListener('DOMContentLoaded', () => {
+    const btn = $('ag'), img = $('ag-img'), bubble = $('ag-bubble');
+    if (!window.DailyDraw) { btn.hidden = true; return; }
+    // 每種動作的格數與每秒格數
+    const ANIM = { idle: [6, 5], runR: [8, 13], runL: [8, 13], wave: [4, 7], jump: [5, 12], look8: [8, 5], talk: [6, 8] };
+    const src = (a, i) => `assets/aguang/${a}/${i}.webp`;
+    // 每一格都先載好、解碼好留在記憶體，用 canvas 畫，換動作時不會卡在舊的那一格
+    const FR = {}, ok = (im) => im.complete && im.naturalWidth > 0;
+    const load = (names) => names.forEach((a) => { FR[a] = Array.from({ length: ANIM[a][0] }, (_, i) => { const im = new Image(); im.decoding = 'async'; im.src = src(a, i); im.decode?.().catch(() => {}); return im; }); });
+    const loaded = (a) => !!FR[a] && FR[a].every(ok);
+    load(['idle', 'runR', 'runL']); setTimeout(() => load(['wave', 'jump', 'look8', 'talk']), 1200);
+    const ctx = img.getContext('2d'), BW = img.width, BH = img.height;
+    function draw() {
+      const im = FR[anim]?.[frame]; if (!im || !ok(im)) return;   // 還沒載好就保留上一格
+      const dh = BH * .96, dw = im.naturalWidth * dh / im.naturalHeight;
+      ctx.clearRect(0, 0, BW, BH); ctx.drawImage(im, (BW - dw) / 2, BH - dh, dw, dh);
+    }
+
+    DailyDraw.init({
+      siteName: '徐丙忠 Ericson 的網站',
+      onChange: ({ drawn, ready }) => { $('ag-dot').hidden = !ready || drawn; },
+      onClose: () => { release(); btn.focus({ preventScroll: true }); },
+    });
+
+    let x = 16, dir = 1, target = 0, speed = 0, fps = 13, mode = 'idle', anim = 'idle', frame = 0, ft = 0, last = 0, until = 0, once = null, hold = false, holdTimer = 0;
+    function setAnim(a, loop = true, done = null) {
+      if (a !== 'idle' && !loaded(a)) {                  // 動作還沒載好就先待機（一次性動作直接接下一步）
+        if (!loop && done) setTimeout(done, 0);
+        a = 'idle'; loop = true; done = null;
+      }
+      if (anim !== a) { anim = a; frame = 0; ft = 0; } once = loop ? null : done; draw();
+    }
+    const maxX = () => Math.max(24, innerWidth - btn.offsetWidth - 10);
+    let px = null;
+    function place() { const v = x.toFixed(1); if (v !== px) btn.style.transform = `translateX(${px = v}px)`; } // 站著不動時不用重畫
+    function placeBubble() {
+      bubble.style.setProperty('--shift', '0px');
+      const r = bubble.getBoundingClientRect(); let shift = 0;
+      if (r.left < 8) shift = 8 - r.left; else if (r.right > innerWidth - 8) shift = innerWidth - 8 - r.right;
+      bubble.style.setProperty('--shift', shift + 'px');
+    }
+    function say(html, ms) {
+      bubble.innerHTML = html; bubble.hidden = false; placeBubble();
+      clearTimeout(say.t); if (ms) say.t = setTimeout(() => { if (!hold) bubble.hidden = true; }, ms);
+    }
+    // 下一個行程：有時慢慢走、有時奔跑，到了就待機或東張西望
+    function plan(t) {
+      const mx = maxX();
+      target = Math.random() * mx;
+      if (Math.abs(target - x) < 80) target = x < mx / 2 ? Math.min(mx, x + 160 + Math.random() * 200) : Math.max(8, x - 160 - Math.random() * 200);
+      dir = target > x ? 1 : -1;
+      const run = dir > 0 ? 'runR' : 'runL';
+      if (!loaded(run)) { mode = 'rest'; until = t + 400; setAnim('idle'); return; }   // 跑步圖還沒好就先別動
+      const sprint = Math.random() < .4;
+      speed = sprint ? 150 : 66; fps = sprint ? 14 : 9;
+      mode = 'move'; setAnim(run);
+    }
+    function rest(t) {
+      mode = 'rest'; until = t + 1600 + Math.random() * 3000;
+      if (Math.random() < .45) setAnim('look8', false, () => setAnim('idle')); else setAnim('idle');
+    }
+    function greet() {
+      hold = true; clearTimeout(holdTimer);
+      setAnim('wave');
+      say(DailyDraw.hasDrawn() ? '今天的夥伴在等你！<b>點我</b>再看一次' : '幸運補給到了！<b>點我每日一抽</b>');
+    }
+    function release() {
+      if (!hold) return;
+      hold = false; bubble.hidden = true; clearTimeout(holdTimer);
+      mode = 'rest'; until = performance.now() + 700; setAnim('idle');
+    }
+    function tick(t) {
+      const dt = Math.min(64, t - (last || t)); last = t;
+      if (!hold) {
+        if (mode === 'move') {
+          const run = dir > 0 ? 'runR' : 'runL';
+          if (anim !== run) setAnim(run);                  // 移動時一定是跑步動作、方向正確
+          if (anim === run) x += dir * speed * dt / 1000;
+          if ((dir > 0 && x >= target) || (dir < 0 && x <= target)) { x = target; rest(t); }
+        } else if (t > until && !once) plan(t);
+      }
+      const rate = anim === 'runR' || anim === 'runL' ? fps : ANIM[anim][1];
+      ft += dt;
+      if (ft > 1000 / rate) {
+        ft = 0; frame++;
+        if (frame >= ANIM[anim][0]) { if (once) { const f = once; once = null; frame = ANIM[anim][0] - 1; f(); } else frame = 0; }
+        draw();
+      }
+      place();
+      requestAnimationFrame(tick);
+    }
+    btn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !DailyDraw.isOpen()) greet(); });
+    btn.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !DailyDraw.isOpen()) setTimeout(() => { if (!btn.matches(':hover')) release(); }, 500); });
+    // 今天已經抽過：點阿光改說一句金句（從小心得的 > " = 句子＋固定口頭禪），說話時再點一次才打開今天的卡
+    const QUOTES = ['今天也要<b>軟Q</b>一下 ✨', '數學不難，只是還沒<b>遇到對的解法</b>。', '慢慢來，比較快。', '做不出來的題目，是在幫你<b>長新的腦細胞</b> 🧠', '記得喝水、記得休息、記得笑 😊', '以數學理解世界，以教育傳遞知識 📐', '以科技實踐想像，以創作記錄人生 ✨', '網站會持續成長，<b>我也是</b> 🌱'];
+    DATA.notes.then((d) => (d.notes || []).forEach((n) => String(n.text || '').split('\n').forEach((l) => {
+      const m = l.match(/^\s*(?:>|"|=)\s+(.{4,40})$/); if (m) QUOTES.push(m[1].replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/[<>](?!\/?b>)/g, ''));
+    }))).catch(() => {});
+    let quoting = 0, lastQ = -1;
+    btn.addEventListener('click', (e) => {
+      if (DailyDraw.hasDrawn() && Date.now() > quoting) {
+        e.stopImmediatePropagation();
+        let i; do { i = Math.floor(Math.random() * QUOTES.length); } while (i === lastQ && QUOTES.length > 1); lastQ = i;
+        hold = true; clearTimeout(holdTimer); setAnim('talk'); say('💬 ' + QUOTES[i]);
+        quoting = Date.now() + 4500; holdTimer = setTimeout(() => { quoting = 0; release(); }, 4500);
+        return;
+      }
+      quoting = 0;
+      hold = true; clearTimeout(holdTimer); bubble.hidden = true;
+      setAnim('jump', false, () => { setAnim('wave'); DailyDraw.open(); });
+      if (reduce) DailyDraw.open();
+    });
+    addEventListener('resize', () => { x = Math.min(x, maxX()); place(); if (!bubble.hidden) placeBubble(); });
+    if (reduce) { place(); }
+    else { rest(performance.now()); requestAnimationFrame(tick); }
+    // 開場：今天還沒抽的話先提醒每日一抽；第一次來的人再告訴他聯絡方式在最下面
+    const TIP = 'ericson-contact-tip';
+    let firstVisit = false;
+    try { firstVisit = !localStorage.getItem(TIP); } catch (e) { /* 沒有儲存空間就當作看過了 */ }
+    const chat = (html, ms) => {
+      if (hold || DailyDraw.isOpen()) return false;
+      hold = true; setAnim('talk'); say(html); holdTimer = setTimeout(release, ms); return true;
+    };
+    const contactTip = () => {
+      if (!chat('想找我？聯絡方式在<b>最下面</b>喔 👇', 4800)) return setTimeout(contactTip, 3000);
+      try { localStorage.setItem(TIP, '1'); } catch (e) { /* ignore */ }
+    };
+    let drawTip = false;
+    setTimeout(() => {
+      // 節日和 23 點彩蛋夜空：每次開網頁先說一句應景的話
+      const th = document.body.dataset.theme;
+      if (th.startsWith('xmas')) drawTip = chat('<b>聖誕快樂！</b>🎄 願你也有滿滿的光', 4200);
+      else if (th === 'newyear' && now() < COUNT.target) drawTip = chat('<b>跨年夜快樂！</b>🎆 一起倒數吧', 4200);
+      else if (th.startsWith('newyear')) drawTip = chat('<b>2027 新年快樂！</b>🎉', 4200);
+      else if (th.startsWith('cny')) drawTip = chat('<b>羊年快樂！</b>🧧 祝你好運 ∞', 4200);
+      else if (th === 'pi') drawTip = chat('今天 3/14 是<b>圓周率日</b>！🥧', 4200);
+      else if (th === 'secret') drawTip = chat('你發現了 <b>23 點的彩蛋夜空</b> 🌠', 4200);
+      else if (!DailyDraw.hasDrawn() && DailyDraw.ready()) drawTip = chat('嗨！記得<b>每日一抽</b>喔～', 3200);
+      if (firstVisit) setTimeout(contactTip, drawTip ? 4600 : 0);
+    }, 2500);
+    // 第一次來的人滑到「關於我」時，阿光揮手說這裡可以聯絡
+    const about = $('about');
+    if (firstVisit && about && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => {
+        // 網頁剛打開、作品還沒排好時「關於我」可能就在畫面裡，要等訪客真的往下滑才算
+        if (!es[0].isIntersecting || scrollY < 400 || hold || DailyDraw.isOpen()) return;
+        io.disconnect();
+        hold = true; setAnim('wave'); say('就是這裡！這邊都能<b>聯絡我</b> ✉️');
+        holdTimer = setTimeout(release, 4200);
+      }, { threshold: .6 });
+      io.observe(about);
+    }
+  });
+
+  // ===== 動態背景：依台灣時間換天空，UI 顏色跟著 body[data-theme] 變 =====
+  // 00–05 星空｜05–08 清晨日出｜08–17 看北政國中實際天氣：下雨→細雨、其他→晴朗｜17–19 日落｜19–23 黑夜｜23–24 彩蛋夜空（浮島＋流星）
+  // 每個時段都是「同一座城市」：天空漸層＋該時段的雲和光＋城市與大樹剪影（傍晚是照使用者拍的下班夕陽）
+  const SKIES = {
+    stars:  { stops: ['#04061A', '#090E2B', '#10173D', '#1B2250'], glows: [[.5, 1.08, .75, 'rgba(80,100,190,.22)']],
+              stars: 1.1, milky: true, meteors: true, clouds: null,
+              city: { ink: '#03040E', far: '#0A0E26', win: .05, winBld: .3, lit: false, tree: '#02030A' } },
+    // 清晨：照使用者 2026-12-06 拍的清晨天空調色——上方灰藍、往下變淡藍、地平線淡金黃，粉橘色的魚鱗雲
+    dawn:   { stops: ['#3D4E66', '#526279', '#7A8091', '#A6A5A6', '#CDBDA6', '#EFC98F'], glows: [[.45, 1.06, .6, 'rgba(255,214,140,.38)'], [.75, .55, .35, 'rgba(255,190,160,.12)']],
+              stars: .15, starTop: .2, clouds: 'stratus', tint: [[240, 166, 146], [255, 224, 176]],
+              city: { ink: '#1D1B34', far: '#3A3456', win: .25, winBld: .25, lit: false, tree: '#141328' } },
+    clear:  { stops: ['#3F8FE0', '#62A9EA', '#93C6F0', '#C2DFF6', '#E2F0FA'], sun: { x: .84, y: .14, mx: .8, my: .09 }, clouds: 'cumulus',
+              city: { ink: '#8EA3BA', far: '#B4C6D8', win: 0, winBld: 0, lit: false, tree: '#46624F', leaf: '#5F7E63' } },
+    rain:   { stops: ['#7A8796', '#8E99A6', '#A5AEB8', '#BAC2CA', '#C9CFD5'], clouds: 'overcast', rain: true,
+              city: { ink: '#65707B', far: '#8C969F', win: .12, winBld: .2, lit: false, tree: '#4A555A' } },
+    sunset: { stops: ['#56739F', '#7290BA', '#9DB3CE', '#C4CCD4', '#E2CBB6', '#EFA97F'], glows: [[.08, 1.02, .55, 'rgba(255,150,96,.32)'], [.6, 1.05, .5, 'rgba(255,190,140,.18)']],
+              clouds: 'cirrus', tint: [[255, 244, 232], [255, 192, 136]],
+              city: { ink: '#262C3E', far: '#2E3548', win: .3, winBld: .3, lit: true, tree: '#1C2131' } },
+    night:  { stops: ['#060A20', '#0C1331', '#141D45', '#232C57', '#3A3A5C'], glows: [[.5, 1.06, .7, 'rgba(255,170,110,.16)']],
+              stars: .5, starTop: .62, moon: { x: .8, y: .17, mx: .78, my: .1 }, clouds: 'wisp', tint: [[196, 204, 232], [176, 180, 210]],
+              city: { ink: '#090D1F', far: '#161B36', win: .32, winBld: .75, lit: true, tree: '#05081A' } },
+    // 23:00–24:00 彩蛋：頻道 2026 桌布回饋的星空秘密基地（漂浮小島＋金色流星＋會飄的紫色雲）
+    secret: { stops: ['#12166A', '#151878', '#1A1A84', '#22208E', '#2E2398', '#3C28A2'], glows: [[.88, 1.02, .62, 'rgba(126,72,226,.30)'], [.2, 1.06, .5, 'rgba(92,62,206,.2)']],
+              stars: .3, sparkle: true, meteors: true, clouds: null, egg: true, planets: true, city: null },
+    // 聖誕節特別版（時間見 HOLIDAYS）：晚上是極光雪夜，早上六點後變成下雪的早晨；雪地、聖誕樹、小屋和燈串是同一組
+    // 所有節日的動畫都在 holidays.js（fx＝場景名稱），節日期間才載入
+    xmas:   { stops: ['#101B5E', '#1B2A86', '#3440A6', '#5B51BC', '#8E6BCB', '#D79AD6'], glows: [[.5, 1.04, .6, 'rgba(255,190,225,.28)']],
+              stars: .55, starTop: .7, sparkle: true, meteors: true, clouds: null, fx: 'xmas',
+              city: { ink: '#2A2C74', far: '#4B479A', win: .4, winBld: .8, lit: false, tree: '#23265F', leaf: '#C9CBF2', snow: '#EDEBFF' } },
+    xmasday:{ stops: ['#7FB2E6', '#A3CAF0', '#C6DFF6', '#E3EEFA', '#F6F1F4'], sun: { x: .84, y: .14, mx: .8, my: .09 }, clouds: 'cumulus', fx: 'xmasday',
+              city: { ink: '#93A7C0', far: '#BACADD', win: .2, winBld: .4, lit: false, tree: '#6C8794', leaf: '#F4F9FF', snow: '#FFFFFF' } },
+    newyear: { stops: ['#070A2E', '#10154A', '#1F2268', '#3A2F80', '#6A4390'], glows: [[.86, .95, .5, 'rgba(255,170,120,.2)']], stars: .4, starTop: .6, clouds: null, fx: 'newyear',
+              city: { ink: '#0B0E2C', far: '#1B1F52', win: .42, winBld: .85, lit: true, tree: '#080A22' } },
+    newyearday: { stops: ['#6DB4EE', '#9FD0F4', '#CFE6F6', '#FCE9D2', '#FFD9B4'], sun: { x: .84, y: .14, mx: .8, my: .09 }, clouds: 'cumulus', fx: 'newyearday',
+              city: { ink: '#8FA3BE', far: '#B7C8DC', win: .2, winBld: .4, lit: false, tree: '#5F8A74', leaf: '#A9CFA0' } },
+    cny:    { stops: ['#2A0818', '#4E0E22', '#7C172A', '#A92E33', '#D8623F'], glows: [[.5, 1.04, .6, 'rgba(255,190,90,.26)']], stars: .3, starTop: .5, clouds: null, fx: 'cny',
+              city: { ink: '#24060F', far: '#5A1524', win: .42, winBld: .85, lit: true, tree: '#1C050C' } },
+    cnyday: { stops: ['#C02A32', '#D2403A', '#E26346', '#EE8D5C', '#F7BE84'], glows: [[.5, 1.04, .6, 'rgba(255,236,180,.4)']], clouds: null, fx: 'cnyday',
+              city: { ink: '#8E3A34', far: '#C86A52', win: .2, winBld: .4, lit: false, tree: '#6E2A28', leaf: '#D9774F' } },
+    pi:     { stops: ['#06232F', '#0A3340', '#0F4650', '#175C62'], glows: [[.5, 1.04, .6, 'rgba(120,240,220,.16)']], clouds: null, fx: 'pi', city: null },
+  };
+  // 節日背景的期間（台灣時間，過了自動換回平常的天空）。明年要用就改日期。
+  // 預覽：?theme=xmas|xmasday|newyear|newyearday|cny|cnyday|pi，或 ?now=2026-12-31T23:59:40 假裝現在是那個時間
+  const tp = (y, m, d, h = 0) => Date.UTC(y, m - 1, d, h - 8);
+  const HOLIDAYS = [
+    [tp(2026, 12, 25, 18), tp(2026, 12, 26, 12), (h) => (h >= 6 && h < 12 ? 'xmasday' : 'xmas')],
+    [tp(2026, 12, 31, 18), tp(2027, 1, 2), (h) => (h >= 6 && h < 17 ? 'newyearday' : 'newyear')],
+    [tp(2027, 2, 5), tp(2027, 2, 11), (h) => (h >= 6 && h < 17 ? 'cnyday' : 'cny')], // 除夕～初五
+    [tp(2027, 3, 14), tp(2027, 3, 15), () => 'pi'],
+  ];
+  const COUNT = { from: tp(2026, 12, 30), target: tp(2027, 1, 1), end: tp(2027, 1, 2) }; // 跨年倒數出現的期間
+  const SHIFT = (() => { const v = Date.parse((new URLSearchParams(location.search).get('now') || '') + '+08:00'); return v ? v - Date.now() : 0; })();
+  const now = () => Date.now() + SHIFT;
+  // 懸浮、飄落的數學符號（顏色跟著時段）
+  const MATH = ['π', '∑', '√', '∞', '∫', 'Δ', 'θ', 'x²', '÷', '×', '+', '−', '=', '%', 'sin', 'cos', 'eˣ', 'y=ax+b', 'a²+b²=c²', '∠', '≠', '≈', '∴', 'f(x)', '½', '¾', '3.14', 'n!', 'log', '△', '○', 'λ', 'α', 'β'];
+  const MATH_COLOR = { stars: '200,215,255', dawn: '255,235,220', clear: '30,80,150', rain: '40,60,85', sunset: '255,242,230', night: '200,210,240', secret: '255,226,160', xmas: '232,226,255', xmasday: '60,100,160', newyear: '216,214,255', newyearday: '50,90,150', cny: '255,214,150', cnyday: '255,240,205', pi: '190,240,235' };
+  const THEME_COLOR = { stars: '#04061A', dawn: '#1B2350', clear: '#3F8FE0', rain: '#7A8796', sunset: '#56739F', night: '#060A20', secret: '#12166A', xmas: '#101B5E', xmasday: '#7FB2E6', newyear: '#070A2E', newyearday: '#6DB4EE', cny: '#2A0818', cnyday: '#C02A32', pi: '#06232F' };
+  const tw = () => new Date(now() + 8 * 36e5); // 台灣時間（用 UTC 欄位讀）
+  // 白天晴天或下雨：看北政國中（臺北市文山區）現在的實際天氣（Open-Meteo 免費天氣資料，不用金鑰）
+  // 結果記 30 分鐘；抓不到時沿用 6 小時內的上一次結果，再不行就當晴天
+  const WX_URL = 'https://api.open-meteo.com/v1/forecast?latitude=24.9876&longitude=121.5853&current=precipitation,rain,showers,weather_code&timezone=Asia%2FTaipei';
+  let wx = null, wxBusy = false;
+  try { wx = JSON.parse(localStorage.getItem('ericson-wx') || 'null'); } catch (e) {}
+  const wxAge = () => (wx && wx.t ? Date.now() - wx.t : Infinity);
+  function fetchWeather() {
+    if (wxBusy || wxAge() < 30 * 60e3) return;
+    wxBusy = true;
+    fetch(WX_URL).then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => {
+      const c = d.current || {}, code = +c.weather_code;
+      const wet = (c.precipitation || 0) >= .1 || (c.rain || 0) > 0 || (c.showers || 0) > 0 || (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95;
+      wx = { v: wet ? 'rain' : 'clear', t: Date.now() };
+      try { localStorage.setItem('ericson-wx', JSON.stringify(wx)); } catch (e) {}
+      applyTheme();
+    }).catch(() => {}).finally(() => { wxBusy = false; });
+  }
+  function weather() { fetchWeather(); return wx && wxAge() < 6 * 36e5 ? wx.v : 'clear'; }
+  function themeNow() {
+    const forced = new URLSearchParams(location.search).get('theme');
+    if (SKIES[forced]) return forced;
+    const h = tw().getUTCHours(), fest = HOLIDAYS.find(([a, b]) => now() >= a && now() < b);
+    if (fest) return fest[2](h);
+    if (h < 5) return 'stars';
+    if (h < 8) return 'dawn';
+    if (h < 17) return weather();
+    if (h < 19) return 'sunset';
+    if (h === 23) return 'secret';
+    return 'night';
+  }
+
+  const cv = $('sky'), ctx = cv.getContext('2d', { alpha: false });
+  let maths = [], W = 0, H = 0, theme = '', S = null, stars = [], meteors = [], nextMeteor = 0, drops = [], sparks = [];
+  let cvR = 1, bgLayer = null, cloudLayer = null, cityLayer = null, tileW = 0, cloudOff = 0, cloudV = 0, cull = null;
+  let ready = false, buildId = 0, F = 1; // F＝這一格相當於幾個 1/60 秒，讓 60Hz、120Hz 螢幕的速度一樣
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  // 固定種子的亂數：城市和大樹每個時段、每次打開都長一樣（同一個地方，只是天色不同）
+  function seeded(seed) {
+    return () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  }
+  const layer = (w, h, r = 1) => { const c = document.createElement('canvas'); c.width = Math.round(w * r); c.height = Math.round(h * r); const g = c.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); return [c, g]; };
+  function puff(g, x, y, rx, ry, rot, a, col, hard) {
+    if (a <= 0 || rx <= 0) return;
+    if (cull) { const m = Math.max(rx, ry), c = x + cull.dx; if (c + m < 0 || c - m > tileW) return; } // 接縫用的複本大多在畫布外，不用畫
+    g.save(); g.translate(x, y); g.rotate(rot); g.scale(1, ry / rx);
+    const gr = g.createRadialGradient(0, 0, 0, 0, 0, rx);
+    gr.addColorStop(0, `rgba(${col},${a})`); gr.addColorStop(hard ? .72 : .6, `rgba(${col},${a * (hard ? .9 : .45)})`); gr.addColorStop(1, `rgba(${col},0)`);
+    g.fillStyle = gr; g.beginPath(); g.arc(0, 0, rx, 0, 6.283); g.fill(); g.restore();
+  }
+  // 漸層的透明端要用同一個顏色，不然中間會出現一圈灰黑色
+  function radial(g, x, y, r, col) { const rg = g.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, col); rg.addColorStop(1, col.replace(/[\d.]+\)$/, '0)')); g.fillStyle = rg; g.fillRect(0, 0, W, H); }
+  const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+  const tintAt = (y) => { const k = Math.min(1, Math.max(0, (y / H - .3) / .55)); return mix(S.tint[0], S.tint[1], k).join(','); };
+
+  // ---- 天空底圖：漸層、地平線光暈、太陽、月亮、銀河（不會動，先烤好）----
+  function buildBg() {
+    const [c, g] = layer(W, H);
+    const gr = g.createLinearGradient(0, 0, 0, H); S.stops.forEach((col, i) => gr.addColorStop(i / (S.stops.length - 1), col));
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    for (const [x, y, r, col] of S.glows || []) radial(g, W * x, H * y, Math.max(W, H) * r, col);
+    const narrow = W < 760, k = Math.max(.65, Math.min(1, W / 1100));
+    if (S.milky) { // 斜斜一條淡淡的銀河
+      const rr = seeded(7);
+      g.save(); g.translate(W * .5, H * .45); g.rotate(-.55);
+      for (let i = 0; i < 70; i++) { const x = (rr() - .5) * Math.max(W, H) * 1.4, y = (rr() - .5) * 120 * k; puff(g, x, y, (60 + rr() * 120) * k, (20 + rr() * 40) * k, 0, .035 + rr() * .035, rr() < .5 ? '150,160,230' : '200,180,230'); }
+      for (let i = 0; i < 1400; i++) { const x = (rr() - .5) * Math.max(W, H) * 1.4, y = (rr() + rr() + rr() - 1.5) * 90 * k; g.fillStyle = `rgba(230,235,255,${.15 + rr() * .45})`; g.fillRect(x, y, .8 + rr() * .6, .8 + rr() * .6); }
+      g.restore();
+    }
+    if (S.planets) { // 彩蛋：右上兩顆帶環的紫色小行星
+      for (const [px, py, pr] of narrow ? [[.84, .1, 22], [.58, .14, 11]] : [[.9, .12, 34], [.69, .13, 15]]) planet(g, W * px, H * py, pr * k);
+    }
+    if (S.sun) { // 晴天的太陽：小小一顆很亮，外面一圈柔光
+      const x = W * (narrow ? S.sun.mx : S.sun.x), y = H * (narrow ? S.sun.my : S.sun.y);
+      radial(g, x, y, 340 * k, 'rgba(255,252,235,.38)');
+      radial(g, x, y, 120 * k, 'rgba(255,255,245,.55)');
+      g.fillStyle = '#FFFEF6'; g.beginPath(); g.arc(x, y, 24 * k, 0, 6.283); g.fill();
+    }
+    if (S.moon) { // 晚上的月亮：有淡淡的月海紋路和光暈
+      const x = W * (narrow ? S.moon.mx : S.moon.x), y = H * (narrow ? S.moon.my : S.moon.y), r = 30 * k;
+      radial(g, x, y, r * 7, 'rgba(210,220,255,.12)');
+      radial(g, x, y, r * 2.4, 'rgba(240,238,225,.22)');
+      const mg = g.createRadialGradient(x - r * .3, y - r * .3, r * .1, x, y, r); mg.addColorStop(0, '#FBF8EE'); mg.addColorStop(1, '#DCD6C4');
+      g.fillStyle = mg; g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill();
+      g.save(); g.beginPath(); g.arc(x, y, r, 0, 6.283); g.clip();
+      for (const [dx, dy, s, a] of [[-.3, -.2, .32, .16], [.15, -.35, .22, .12], [.25, .1, .3, .14], [-.1, .35, .2, .1], [-.45, .2, .16, .1]]) puff(g, x + dx * r, y + dy * r, s * r, s * r * .8, 0, a, '120,118,110');
+      const sh = g.createLinearGradient(x - r, y, x + r, y); sh.addColorStop(0, 'rgba(20,25,60,.38)'); sh.addColorStop(.35, 'rgba(20,25,60,0)'); // 左邊一點點陰影，像盈凸月
+      g.fillStyle = sh; g.fillRect(x - r, y - r, r * 2, r * 2); g.restore();
+    }
+    bgLayer = c;
+  }
+
+  // ---- 雲：畫在比畫面寬的長條上，頭尾接得起來，慢慢往右飄 ----
+  function buildClouds() {
+    cloudLayer = null; if (!S.clouds) return;
+    const sc = Math.min(1.25, Math.max(.6, W / 1200));
+    tileW = Math.round(W * 1.6);
+    const [c, gMain] = layer(tileW, H); let g = gMain; // 雲很柔，1 倍解析度就夠，也比較省電
+    const tiled = (fn) => { // 左中右各畫一份；三份要用同一串亂數，頭尾才接得起來（不然接縫處雲會斷掉）
+      const seed = (Math.random() * 2 ** 31) | 0, orig = Math.random;
+      try { for (const dx of [-tileW, 0, tileW]) { Math.random = seeded(seed); cull = { dx }; g.save(); g.translate(dx, 0); fn(); g.restore(); } } finally { Math.random = orig; cull = null; }
+    };
+    const area = tileW * H / (1900 * 900);
+    const streak = (cx, cy, L, ang, bend, base, warm, aMul, thickMul) => { // 一條細絲雲
+      const n = Math.round(L / 5), lumps = Array.from({ length: 3 }, () => [rnd(-.4, .4), rnd(.6, 1.4)]);
+      tiled(() => {
+        for (let j = 0; j < n; j++) {
+          const t = j / n - .5, along = t * L, curve = bend * L * (t * t - .25);
+          const thick = lumps.reduce((m, [p, q]) => m + q * Math.exp(-((t - p) ** 2) / .02), .35) * thickMul;
+          const x = cx + Math.cos(ang) * along - Math.sin(ang) * curve + rnd(-8, 8) * sc, y = cy + Math.sin(ang) * along + Math.cos(ang) * curve + rnd(-6, 6) * sc * thick;
+          const fade = Math.max(0, 1 - Math.abs(t) * 1.7) * aMul;
+          if (warm) puff(g, x, y + 3 * sc, rnd(16, 40) * sc * thick, rnd(5, 11) * sc * thick, ang + rnd(-.3, .3), .07 * fade, warm);
+          puff(g, x, y, rnd(10, 30) * sc * thick, rnd(3, 8) * sc * thick, ang + rnd(-.3, .3), (.13 + rnd(0, .1)) * fade, base);
+          if (Math.random() < .3) puff(g, x + rnd(-6, 6), y - 2 * sc, rnd(5, 12) * sc, rnd(2, 4) * sc, ang, .3 * fade, '255,250,242');
+        }
+      });
+    };
+    const patch = (x0, x1, y0, y1, density, colFn, amax) => { // 魚鱗雲：一片細碎小顆粒，邊緣變稀
+      const n = Math.round((x1 - x0) * (y1 - y0) / (34 / density) / (sc * sc));
+      for (let i = 0; i < n; i++) {
+        const x = rnd(x0, x1), y = rnd(y0, y1);
+        const ex = Math.min(x - x0, x1 - x) / (x1 - x0) * 2, ey = Math.min(y - y0, y1 - y) / (y1 - y0) * 2;
+        if (Math.random() > Math.min(1, ex * 1.6) * Math.min(1, ey * 1.6)) continue;
+        const sz = rnd(2.2, 5) * sc * (.6 + .8 * (1 - y / H)), col = colFn(y);
+        tiled(() => puff(g, x, y, sz, sz * rnd(.45, .7), rnd(-.2, .2), rnd(.16, amax), col));
+      }
+    };
+    if (S.clouds === 'cirrus') { // 傍晚：斜斜的細絲雲＋魚鱗雲＋地平線橘色雲帶
+      cloudV = .06;
+      const nS = Math.max(9, Math.round(15 * area / Math.max(sc, .8)));
+      for (let i = 0; i < nS; i++) { const cy = H * rnd(.03, .6), t = tintAt(cy).split(',').map(Number); streak(rnd(0, tileW), cy, rnd(160, 420) * sc, rnd(-.42, -.1), rnd(-.3, .3), t.join(','), `255,${t[1] - 30},${t[2] - 55}`, 1, 1); }
+      patch(tileW * .55, tileW, H * .7, H * .84, 1.1, tintAt, .42);
+      patch(tileW * .1, tileW * .42, H * .76, H * .88, .7, tintAt, .42);
+      patch(0, tileW * .22, H * .22, H * .4, .9, tintAt, .42);
+      patch(tileW * .7, tileW * .95, H * .6, H * .68, .5, tintAt, .42);
+      tiled(() => { for (let i = 0; i < 60; i++) puff(g, rnd(0, tileW), H * rnd(.86, .93), rnd(40, 110) * sc, rnd(3, 6) * sc, rnd(-.05, .05), rnd(.12, .26), '255,170,110'); });
+    } else if (S.clouds === 'stratus') { // 清晨（照使用者的照片）：中上方一大片粉橘魚鱗雲、斜斜的淡白絲雲、地平線金黃細雲
+      cloudV = .05;
+      const body = (x0, x1, y0, y1, n, a) => tiled(() => { for (let i = 0; i < n; i++) { const x = rnd(x0, x1), y = rnd(y0, y1); puff(g, x, y, rnd(30, 80) * sc, rnd(10, 22) * sc, rnd(-.25, 0), rnd(.06, a), tintAt(y)); } }); // 魚鱗雲底下柔柔的一層粉橘
+      body(tileW * .32, tileW * .95, H * .17, H * .33, 70, .2); body(tileW * .22, tileW * .74, H * .31, H * .45, 45, .16); body(0, tileW * .2, H * .49, H * .6, 18, .14);
+      patch(tileW * .3, tileW * .95, H * .16, H * .34, 1.2, tintAt, .5);
+      patch(tileW * .2, tileW * .75, H * .3, H * .46, .9, tintAt, .46);
+      patch(tileW * .6, tileW, H * .06, H * .2, .6, tintAt, .4);
+      patch(0, tileW * .22, H * .48, H * .62, .7, tintAt, .4);
+      const nS = Math.max(8, Math.round(12 * area / Math.max(sc, .8)));
+      for (let i = 0; i < nS; i++) { const cy = H * rnd(.4, .78), t = tintAt(cy).split(',').map(Number); streak(rnd(0, tileW), cy, rnd(200, 480) * sc, rnd(-.3, -.05), rnd(-.2, .2), '250,244,236', `255,${t[1]},${t[2]}`, .8, 1); }
+      tiled(() => { for (let i = 0; i < 50; i++) puff(g, rnd(0, tileW), H * rnd(.8, .92), rnd(50, 130) * sc, rnd(3, 6) * sc, 0, rnd(.12, .26), i % 3 ? '255,206,150' : '240,150,120'); });
+    } else if (S.clouds === 'cumulus') { // 晴天：一朵朵積雲，上面白亮、底部帶點灰藍陰影
+      cloudV = .1;
+      const [tc, tg] = layer(tileW, H), g0 = g; g = tg; // 先畫在暫存畫布，最後整片輕輕柔化
+      const n = Math.max(5, Math.round(7 * area));
+      for (let i = 0; i < n; i++) {
+        const cy = H * rnd(.1, .62), persp = .55 + .6 * (1 - cy / H), w = rnd(150, 300) * sc * persp, h = w * rnd(.32, .45), cx = rnd(0, tileW);
+        const nb = 4 + Math.floor(Math.random() * 3), bumps = Array.from({ length: nb }, (_, j) => ({ x: (j / (nb - 1) - .5) * w * .8 + rnd(-.06, .06) * w, r: rnd(.22, .36) * w }));
+        tiled(() => {
+          puff(g, cx, cy + h * .1, w * .62, h * .35, 0, .22, '176,196,220'); // 底部陰影
+          const pts = [];
+          for (let p = 0; p < 320; p++) {
+            const b = bumps[Math.floor(Math.random() * bumps.length)], a = Math.random() * 6.283, d = Math.sqrt(Math.random()) * b.r;
+            pts.push([cx + b.x + Math.cos(a) * d, cy - Math.abs(Math.sin(a)) * d * (h / w) * 2.2 + rnd(0, h * .12)]);
+          }
+          pts.sort((p1, p2) => p2[1] - p1[1]); // 先畫下面的灰影，再畫上面的亮白，像一團一團的花椰菜
+          for (const [x, y] of pts) {
+            const top = 1 - Math.min(1, Math.max(0, (y - (cy - h)) / h));
+            const col = mix([196, 211, 230], [255, 255, 255], Math.min(1, top * 1.5)).join(',');
+            const rr0 = rnd(.05, .09) * w * (.75 + top * .45);
+            puff(g, x, y, rr0, rr0 * rnd(.75, .95), 0, rnd(.55, .85), col, true);
+          }
+          puff(g, cx, cy + h * .05, w * .5, h * .08, 0, .25, '196,212,230'); // 平平的雲底
+        });
+      }
+      g = g0; g.filter = 'blur(1.6px)'; for (const dx of [-tileW, 0, tileW]) g.drawImage(tc, dx, 0, tileW, H); g.filter = 'none'; // 左右也畫一份再柔化，頭尾接縫才不會變淡
+      tiled(() => { for (let i = 0; i < 14; i++) { const y = H * rnd(.7, .85); puff(g, rnd(0, tileW), y, rnd(40, 120) * sc, rnd(4, 9) * sc, 0, rnd(.25, .45), '245,250,255'); } }); // 遠處低低的碎雲
+    } else if (S.clouds === 'overcast') { // 雨天：整片灰色雲層蓋住天空上半部，越往下越淡
+      cloudV = .12;
+      tiled(() => {
+        for (let i = 0; i < 520 * area; i++) {
+          const y = H * Math.pow(Math.random(), 1.6) * .62, fade = 1 - y / (H * .65);
+          puff(g, rnd(0, tileW), y, rnd(60, 160) * sc, rnd(22, 50) * sc, rnd(-.1, .1), rnd(.08, .2) * fade, Math.random() < .55 ? '96,106,118' : '176,184,192');
+        }
+        for (let i = 0; i < 40 * area; i++) puff(g, rnd(0, tileW), H * rnd(.35, .6), rnd(70, 180) * sc, rnd(8, 16) * sc, 0, rnd(.1, .2), '86,96,108'); // 低低的碎雲
+      });
+    } else if (S.clouds === 'wisp') { // 晚上：幾條被月光照到的淡雲
+      cloudV = .04;
+      for (let i = 0; i < Math.max(4, Math.round(6 * area)); i++) { const cy = H * rnd(.15, .55); streak(rnd(0, tileW), cy, rnd(200, 420) * sc, rnd(-.2, .05), rnd(-.2, .2), tintAt(cy), null, .32, 1); }
+    }
+    cloudLayer = c;
+  }
+
+  // ---- 城市剪影：遠近兩排大樓、窗戶燈、球場燈塔、左邊一棵大樹 ----
+  function buildCity() {
+    cityLayer = null; if (!S.city) return;
+    const C = S.city, r = Math.min(devicePixelRatio || 1, 1.5), sc = Math.min(1.25, Math.max(.6, W / 1200));
+    // 城市只佔畫面下半部，圖層只留需要的高度，省記憶體也省每一格的繪圖量
+    const y0 = Math.max(0, Math.floor(H - (W >= 600 ? Math.min(H * .58, 560) + 130 : Math.min(130, H * .14) * Math.max(.7, sc) * 1.8 + 40)));
+    const [c, g] = layer(W, H - y0, r); g.translate(0, -y0);
+    const R = seeded(20261203), rr = (a, b) => a + R() * (b - a);
+    const base = H, maxH = Math.min(130, H * .14) * Math.max(.7, sc);
+    // 遠處一排：比較高、顏色比較淡（空氣遠近感）
+    g.fillStyle = C.far;
+    for (let x = -10; x < W;) { const w = rr(14, 60) * sc, h = maxH * (R() < .2 ? rr(.7, 1.05) : rr(.25, .6)); g.fillRect(x, base - h, w, h); if (R() < .3) g.fillRect(x + w * .3, base - h - 5 * sc, w * .4, 5 * sc); x += w + (R() < .35 ? rr(6, 30) * sc : 0); }
+    // 近處一排
+    const lightsOn = [];
+    g.fillStyle = C.ink; g.fillRect(0, base - maxH * .16, W, maxH * .16);
+    for (let x = rr(-10, 10); x < W;) {
+      const w = rr(16, 58) * sc, tall = R() < .14, h = maxH * (tall ? rr(.62, 1) : rr(.18, .48)), shade = R() < .5;
+      g.fillStyle = C.ink; g.fillRect(x, base - h, w, h);
+      if (tall) g.fillRect(x + w * .2, base - h - 6 * sc, w * .6, 6 * sc); // 頂樓水塔
+      if (R() < .12) g.fillRect(x + w * .5, base - h - 14 * sc, 1.5, 14 * sc); // 天線
+      if (C.snow) { g.fillStyle = C.snow; g.beginPath(); g.roundRect(x - 1.5 * sc, base - h - 2.5 * sc, w + 3 * sc, 5 * sc, 2.5 * sc); g.fill(); } // 屋頂積雪
+      if (shade) { g.fillStyle = 'rgba(255,255,255,.035)'; g.fillRect(x, base - h, w * .35, h); } // 一側受光
+      if (C.win && R() < (tall ? Math.min(1, C.winBld * 1.6) : C.winBld)) {
+        const cols = Math.max(1, Math.floor((w - 6 * sc) / (7 * sc))), rows = Math.max(1, Math.floor((h - 10 * sc) / (9 * sc)));
+        for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) if (R() < C.win) lightsOn.push([x + 4 * sc + i * 7 * sc, base - h + 8 * sc + j * 9 * sc, R()]);
+      }
+      x += w + (R() < .25 ? rr(4, 26) * sc : 0);
+    }
+    for (const [lx, ly, k] of lightsOn) { g.fillStyle = k < .7 ? 'rgba(255,214,150,.85)' : k < .9 ? 'rgba(255,240,210,.8)' : 'rgba(170,210,255,.7)'; g.fillRect(lx, ly, 2.6 * sc, 3.2 * sc); }
+    // 球場燈塔（傍晚、晚上會亮）
+    const tower = (x, hh, cols) => {
+      const top = base - hh, lw = cols * 7 * sc, lh = 14 * sc;
+      g.fillStyle = C.ink; g.fillRect(x - 1.5 * sc, top, 3 * sc, hh);
+      g.fillRect(x - lw / 2, top - lh, lw, lh * .25); g.fillRect(x - lw / 2, top - lh * .45, lw, lh * .2);
+      for (let q = 0; q < 2; q++) for (let k = 0; k < cols; k++) {
+        const lx = x - lw / 2 + (k + .5) * 7 * sc, ly = top - lh + (q + .5) * lh * .5;
+        if (C.lit) {
+          const gl = g.createRadialGradient(lx, ly, 0, lx, ly, 7 * sc); gl.addColorStop(0, 'rgba(255,250,225,.9)'); gl.addColorStop(1, 'rgba(255,250,225,0)');
+          g.fillStyle = gl; g.fillRect(lx - 7 * sc, ly - 7 * sc, 14 * sc, 14 * sc); g.fillStyle = '#FFF9E6';
+        } else g.fillStyle = C.far;
+        g.fillRect(lx - 1.6 * sc, ly - 1.4 * sc, 3.2 * sc, 2.8 * sc);
+      }
+    };
+    tower(W * .72, maxH * 1.35, 7); if (W > 700) tower(W * .93, maxH * .85, 5);
+    // 左邊的大樹（手機太窄就不畫，免得像墨點）
+    if (W >= 600) {
+      const tw0 = Math.min(W * .17, 210), th = Math.min(H * .58, 560), lsc = Math.max(.7, sc);
+      g.fillStyle = C.tree;
+      g.beginPath(); g.moveTo(tw0 * .2, base); g.quadraticCurveTo(tw0 * .3, base - th * .2, tw0 * .3, base - th * .4); g.lineTo(tw0 * .34, base - th * .4); g.quadraticCurveTo(tw0 * .34, base - th * .2, tw0 * .3, base); g.fill();
+      const clumps = Array.from({ length: 20 }, (_, i) => { const t = (i + R()) / 20, prof = Math.sin(Math.PI * Math.min(1, .15 + t * .95)); return { x: rr(-.25, .95) * tw0 * prof, y: base - th * (.12 + t * .88), r: rr(.2, .34) * tw0 * (.7 + prof * .5) }; });
+      for (const k of clumps) {
+        for (let i = 0; i < 420; i++) {
+          const a = R() * 6.283, d = Math.sqrt(R()) * k.r, x = k.x + Math.cos(a) * d, y = k.y + Math.sin(a) * d * .85;
+          g.fillStyle = C.leaf && Math.cos(a - .8) > .4 && R() < .6 ? C.leaf : C.tree; // 白天：右上方被陽光照到的葉子比較亮
+          g.beginPath(); g.ellipse(x, y, rr(1.4, 3.6) * lsc, rr(1, 2.4) * lsc, rr(0, 3.14), 0, 6.283); g.fill();
+        }
+        g.fillStyle = C.tree;
+        for (let i = 0; i < 26; i++) { const a = R() * 6.283, d = k.r * rr(1, 1.35); g.beginPath(); g.arc(k.x + Math.cos(a) * d, k.y + Math.sin(a) * d * .85, rr(.9, 2.2) * lsc, 0, 6.283); g.fill(); }
+      }
+    }
+    if (S.rain) { // 雨天：城市下半部起一層霧
+      const fg = g.createLinearGradient(0, base - maxH * 1.4, 0, base); fg.addColorStop(0, 'rgba(190,198,206,0)'); fg.addColorStop(1, 'rgba(190,198,206,.55)');
+      g.fillStyle = fg; g.fillRect(0, base - maxH * 1.4, W, maxH * 1.4);
+    }
+    cityLayer = { c, y: y0, h: H - y0 };
+  }
+
+  // ===== 彩蛋夜空（23:00–24:00）=====
+  // 四角星星
+  function spark(g, x, y, r) {
+    g.beginPath(); g.moveTo(x, y - r);
+    g.quadraticCurveTo(x + r * .14, y - r * .14, x + r, y); g.quadraticCurveTo(x + r * .14, y + r * .14, x, y + r);
+    g.quadraticCurveTo(x - r * .14, y + r * .14, x - r, y); g.quadraticCurveTo(x - r * .14, y - r * .14, x, y - r); g.fill();
+  }
+  // 帶環的扁平紫色行星（和桌布同一種畫風）
+  function planet(g, x, y, r) {
+    g.save(); g.translate(x, y); g.rotate(-.28);
+    g.lineWidth = Math.max(1.5, r * .09); g.strokeStyle = 'rgba(150,120,235,.85)';
+    g.beginPath(); g.ellipse(0, 0, r * 1.75, r * .42, 0, Math.PI, 6.283); g.stroke();
+    const pg = g.createLinearGradient(-r, -r, r, r); pg.addColorStop(0, '#7656E0'); pg.addColorStop(1, '#4A2FB4');
+    g.fillStyle = pg; g.beginPath(); g.arc(0, 0, r, 0, 6.283); g.fill();
+    g.save(); g.clip(); g.fillStyle = 'rgba(40,22,140,.35)';
+    g.beginPath(); g.ellipse(-r * .2, r * .25, r * 1.1, r * .16, .2, 0, 6.283); g.fill();
+    g.beginPath(); g.ellipse(r * .3, -r * .35, r * .8, r * .1, .15, 0, 6.283); g.fill(); g.restore();
+    g.beginPath(); g.ellipse(0, 0, r * 1.75, r * .42, 0, 0, Math.PI); g.stroke();
+    g.restore();
+  }
+  // 扁平的紫色雲：上面幾團圓、底部平平的，三層各自往左飄（遠的慢、近的快）
+  function flatCloud(g, x, yb, w, h, col, R) {
+    g.save(); g.beginPath(); g.rect(x - w, yb - h * 3, w * 3, h * 3); g.clip();
+    g.beginPath(); g.ellipse(x + w * .5, yb, w * .5, h * .32, 0, 0, 6.283);
+    const n = 3 + Math.floor(R() * 2);
+    for (let i = 0; i < n; i++) {
+      const u = n === 1 ? .5 : i / (n - 1), cx = x + w * (.2 + .6 * u) + (R() - .5) * w * .06;
+      const rr = h * (.32 + .34 * Math.sin(Math.PI * (.15 + .7 * u)) + R() * .12), cy = yb - rr * .5;
+      g.moveTo(cx + rr, cy); g.arc(cx, cy, rr, 0, 6.283);
+    }
+    g.fillStyle = col; g.fill(); g.restore();
+  }
+  const EGG = { img: null, bands: [], comet: null, nextComet: 0, dust: [] };
+  function buildEgg() {
+    EGG.bands = []; if (!S.egg) return;
+    if (!EGG.img) { EGG.img = new Image(); EGG.img.decoding = 'async'; EGG.img.src = 'assets/egg-island.webp'; EGG.img.onload = () => { if (reduce) paint(0); }; }
+    const sc = Math.min(1.3, Math.max(.6, W / 1200)), R = seeded(1000);
+    const defs = [ // [上緣, 下緣, 寬, 高, 顏色, 速度, 在小島前面?]
+      [.68, .8, [150, 300], [36, 62], 'rgba(104,80,214,.30)', .1, false],
+      [.8, .93, [230, 440], [54, 92], 'rgba(110,78,220,.36)', .22, false],
+      [.97, 1.05, [300, 560], [64, 110], 'rgba(122,84,228,.44)', .4, true],
+    ];
+    for (const [y0, y1, [w0, w1], [h0, h1], col, v, front] of defs) {
+      const tw = Math.round(W * 1.5), [c, g] = layer(tw, H);
+      const n = Math.max(3, Math.round(tw / ((w0 + w1) / 2 * sc) * .75));
+      for (let i = 0; i < n; i++) {
+        const w = (w0 + R() * (w1 - w0)) * sc, h = (h0 + R() * (h1 - h0)) * sc, x = (i + R() * .6) / n * tw, yb = H * (y0 + R() * (y1 - y0));
+        const seed = R();
+        for (const dx of [-tw, 0, tw]) { let s2 = seed * 1e9 | 0; flatCloud(g, x + dx, yb, w, h, col, seeded(s2)); }
+      }
+      EGG.bands.push({ c, tw, off: R() * tw, v, front });
+    }
+    EGG.comet = null; EGG.dust = []; EGG.nextComet = performance.now() + 1200;
+  }
+  function islandBox(t) {
+    const narrow = W < 760, iw = narrow ? Math.min(W * .8, 420) : Math.min(Math.max(W * .4, 320), 820, H * .7 * 1100 / 846), ih = iw * 846 / 1100;
+    const x = narrow ? W - iw - W * .02 : W - iw - W * .035, y = H * (narrow ? .97 : .95) - ih + (reduce ? 0 : Math.sin(t / 1700) * 6 * iw / 600);
+    return { x, y, iw, ih };
+  }
+  const bez = (a, b, c, u) => (1 - u) * (1 - u) * a + 2 * (1 - u) * u * b + u * u * c;
+  function eggBack(t) {
+    for (const b of EGG.bands) if (!b.front) drawBand(b);
+    // 金色流星：從左上劃一道弧線，飛向小島上方，尾巴慢慢淡掉
+    if (!reduce && !EGG.comet && t > EGG.nextComet) {
+      const box = islandBox(t), narrow = W < 760;
+      const p0 = [W * (narrow ? -.05 : .04 + Math.random() * .16), H * (.05 + Math.random() * .1)];
+      const p2 = [narrow ? W * .62 : Math.min(box.x + box.iw * .2, W * .68), Math.max(H * .22, box.y - box.ih * .05) + Math.random() * H * .04];
+      EGG.comet = { t0: t, dur: 2600 + Math.random() * 900, p0, p1: [p0[0] + (p2[0] - p0[0]) * .62, p0[1] - H * .015], p2 };
+    }
+    const cm = EGG.comet;
+    if (cm || reduce) {
+      const c = cm || (() => { const box = islandBox(0); return { p0: [W * .1, H * .1], p1: [W * .45, H * .09], p2: [Math.min(box.x + box.iw * .2, W * .68), box.y], done: 1 }; })();
+      const raw = reduce ? 1 : (t - c.t0) / c.dur, u = Math.min(1, 1 - Math.pow(1 - Math.min(1, raw), 2.2));
+      const fade = reduce ? 1 : raw < 1 ? 1 : Math.max(0, 1 - (raw - 1) * c.dur / 1600);
+      const tail = .62, from = Math.max(0, u - tail), steps = 46;
+      ctx.lineCap = 'round';
+      let px = bez(c.p0[0], c.p1[0], c.p2[0], from), py = bez(c.p0[1], c.p1[1], c.p2[1], from);
+      for (let i = 1; i <= steps; i++) {
+        const v = from + (u - from) * i / steps, x = bez(c.p0[0], c.p1[0], c.p2[0], v), y = bez(c.p0[1], c.p1[1], c.p2[1], v), q = i / steps;
+        ctx.globalAlpha = fade * q * q * .95; ctx.strokeStyle = '#FFC24A'; ctx.lineWidth = .6 + q * 2.4;
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke(); px = x; py = y;
+      }
+      const hx = px, hy = py, r = Math.max(10, Math.min(18, W / 90));
+      if (!reduce && raw < 1 && Math.random() < .5 * F) EGG.dust.push({ x: hx, y: hy, vx: (Math.random() - .5) * .6, vy: Math.random() * .5 + .1, r: 1 + Math.random() * 2.2, a: 1 });
+      ctx.globalAlpha = fade * .55; radialDot(hx, hy, r * 3.2, '255,214,110');
+      ctx.globalAlpha = fade; ctx.fillStyle = '#FFD45A'; spark(ctx, hx, hy, r);
+      ctx.fillStyle = '#FFF6D6'; spark(ctx, hx, hy, r * .42);
+      ctx.globalAlpha = fade * .9; ctx.fillStyle = '#FFD45A';
+      spark(ctx, hx + r * 1.8, hy - r * 1.3, r * .32); spark(ctx, hx - r * 1.5, hy + r * 1.6, r * .26);
+      if (cm && fade <= 0) { EGG.comet = null; EGG.nextComet = t + 6000 + Math.random() * 6000; }
+    }
+    EGG.dust = EGG.dust.filter((d) => d.a > 0);
+    ctx.fillStyle = '#FFD45A';
+    for (const d of EGG.dust) { d.x += d.vx * F; d.y += d.vy * F; d.a -= .012 * F; ctx.globalAlpha = Math.max(0, d.a) * .8; spark(ctx, d.x, d.y, d.r); }
+    ctx.globalAlpha = 1;
+  }
+  function radialDot(x, y, r, rgb) { const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${rgb},1)`); g.addColorStop(1, `rgba(${rgb},0)`); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); }
+  function drawBand(b) {
+    if (!reduce) b.off = (b.off + b.v * F) % b.tw;
+    ctx.drawImage(b.c, -b.off, 0, b.tw, H); ctx.drawImage(b.c, b.tw - b.off, 0, b.tw, H);
+  }
+  function eggFront(t) {
+    const im = EGG.img;
+    if (im && im.complete && im.naturalWidth) {
+      const { x, y, iw, ih } = islandBox(t);
+      ctx.globalAlpha = 1; ctx.drawImage(im, x, y, iw, ih);
+      // 燈籠的光一明一暗
+      ctx.globalAlpha = reduce ? .3 : .26 + .1 * Math.sin(t / 650) + .04 * Math.sin(t / 173);
+      radialDot(x + iw * .233, y + ih * .35, iw * .13, '255,196,100');
+      ctx.globalAlpha = 1;
+    }
+    for (const b of EGG.bands) if (b.front) drawBand(b);
+  }
+  // 節日場景：需要時才載入 holidays.js；沒載到也只是少了動畫，天空照常
+  let FX = null, holBusy = false;
+  function loadHolidays() { // 載入後 onload 會把場景和倒數都補上
+    if (holBusy) return; holBusy = true;
+    document.head.append(Object.assign(document.createElement('script'), { src: 'holidays.js?v=1226', onload: async () => {
+      try { await document.fonts.load('900 20px "Zen Maru Gothic"', '福π'); } catch (e) { /* 沒字型就用系統字 */ } // 燈籠、派上面的字要等字型
+      if (ready) { buildFx(); if (reduce) paint(0); } startCount();
+    }, onerror: () => { holBusy = false; document.querySelector('.count-slot')?.remove(); } }));
+  }
+  function buildFx() {
+    FX = null; if (!S.fx) return;
+    if (!window.Holidays) return loadHolidays();
+    FX = Holidays.scene(S.fx, { ctx, W, H, res: cvR, layer, seeded, reduce, now, step: () => F, dot: radialDot, midnight: COUNT.target });
+  }
+  function startCount() {
+    if (now() < COUNT.from || now() >= COUNT.end) return;
+    if (!$('count') && !document.querySelector('.count-slot')) $('wall').before(Object.assign(document.createElement('div'), { className: 'count-slot' })); // 先佔位置
+    if (!window.Holidays) return loadHolidays();
+    Holidays.countdown({ now, reduce, ...COUNT, slot: document.querySelector('.count-slot') });
+  }
+  // 分段準備天空：一次只做一小步，中間讓瀏覽器先顯示內容、回應點擊
+  function setup() {
+    S = SKIES[theme]; ready = false; glyphs.clear();
+    const id = ++buildId, steps = [buildBg, buildClouds, buildCity, () => { buildEgg(); buildFx(); buildActors(); }];
+    const next = () => {
+      if (id !== buildId) return; // 又換了時段或視窗大小，這次的不用做完
+      const step = steps.shift(); if (step) { step(); setTimeout(next); return; }
+      const w = Math.round(W * cvR), h = Math.round(H * cvR);
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      ctx.setTransform(cvR, 0, 0, cvR, 0, 0); cloudOff = 0; ready = true; paint(performance.now()); cv.classList.add('on');
+    };
+    setTimeout(next);
+  }
+  function buildActors() {
+    const top = S.starTop || 1;
+    stars = S.stars ? Array.from({ length: Math.round(W * H / 4200 * S.stars) }, () => ({
+      x: Math.random() * W, y: Math.random() * H * top, s: Math.random() < .08 ? rnd(1.1, 1.6) : rnd(.3, 1), p: Math.random() * 6.28, k: Math.random() * .8 + .4,
+      c: Math.random() < .1 ? '#CFDBFF' : Math.random() < .06 ? '#FFE3B8' : '#FFFFFF' })) : [];
+    const R = seeded(2026);
+    sparks = S.sparkle ? Array.from({ length: Math.round(Math.max(10, Math.min(26, W * H / 60000))) }, () => ({ x: R() * W, y: R() * H * .78, r: 2.2 + R() * 4.5, p: R() * 6.28, k: .5 + R() * .9 })) : [];
+    drops = S.rain ? Array.from({ length: Math.round(W * H / 4200) }, () => ({ x: Math.random() * W, y: Math.random() * H, l: rnd(12, 24), v: rnd(9, 14), a: rnd(.18, .42) })) : [];
+    meteors = [];
+    const n = Math.round(Math.max(14, Math.min(40, W * H / 36000)));
+    maths = Array.from({ length: n }, () => newMath(Math.random() * H));
+  }
+  // 數學符號先各畫成一張小圖，之後每一格只要貼圖，不用重新排字
+  const glyphs = new Map();
+  function glyph(t) {
+    let q = glyphs.get(t); if (q) return q;
+    const w = 24 + t.length * 24, [c, g] = layer(w, 48, cvR); g.font = '700 32px "Zen Maru Gothic", "Times New Roman", serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = `rgb(${MATH_COLOR[theme]})`; g.fillText(t, w / 2, 24);
+    glyphs.set(t, q = { c, w }); return q;
+  }
+  document.fonts?.load('700 32px "Zen Maru Gothic"', 'πx').then(() => { glyphs.clear(); if (reduce && ready) paint(0); }).catch(() => {});
+  function newMath(y) {
+    const t = MATH[Math.floor(Math.random() * MATH.length)];
+    return { t, x: Math.random() * W, y, size: (t.length > 4 ? 13 : 16) + Math.random() * 16, a: .14 + Math.random() * .22,
+      v: .15 + Math.random() * .35, sw: Math.random() * 6.28, sa: 8 + Math.random() * 18, r: (Math.random() - .5) * .6, vr: (Math.random() - .5) * .004 };
+  }
+  function applyTheme() {
+    const t = themeNow(); if (t === theme) return;
+    theme = t; document.body.dataset.theme = t;
+    document.querySelector('meta[name="theme-color"]').content = THEME_COLOR[t];
+    const root = document.documentElement.style, st = SKIES[t].stops; // 天空畫好之前，先用同色漸層墊著
+    root.background = `linear-gradient(${st.join(',')}) 0 0 / 100% 100lvh no-repeat ${st.at(-1)}`;
+    setup();
+  }
+  function resize() {
+    const r = Math.min(devicePixelRatio || 1, 1.5); // 背景很柔，1.5 倍就夠清楚，手機上省很多運算
+    // 手機捲動時網址列伸縮會觸發 resize：寬度和畫布高度都沒變就不重畫，背景才不會亂跳
+    const w = innerWidth, h = Math.round(cv.getBoundingClientRect().height) || innerHeight;
+    if (w === W && h === H && r === cvR) return;
+    W = w; H = h; cvR = r; if (theme) setup();
+  }
+  function paint(t) {
+    ctx.globalAlpha = 1;
+    ctx.drawImage(bgLayer, 0, 0, W, H);
+    for (const s of stars) {
+      ctx.globalAlpha = (reduce ? .75 : .3 + .6 * Math.abs(Math.sin(t / 1000 * s.k + s.p))) * (S.starTop ? 1 - s.y / (H * S.starTop) : 1);
+      ctx.fillStyle = s.c;
+      if (s.s <= 1) ctx.fillRect(s.x - s.s * .89, s.y - s.s * .89, s.s * 1.78, s.s * 1.78); // 1px 左右的小星星，方的圓的看不出來
+      else { ctx.beginPath(); ctx.arc(s.x, s.y, s.s, 0, 6.283); ctx.fill(); }
+    }
+    for (const s of sparks) { // 彩蛋：金色四角小星星，一閃一閃
+      ctx.globalAlpha = reduce ? .85 : .35 + .65 * Math.abs(Math.sin(t / 1000 * s.k + s.p));
+      ctx.fillStyle = '#FFD24A'; spark(ctx, s.x, s.y, s.r * (reduce ? 1 : .8 + .25 * Math.sin(t / 900 * s.k + s.p)));
+    }
+    ctx.globalAlpha = 1;
+    if (S.meteors && !reduce) { // 偶爾一顆細細的流星
+      if (t > nextMeteor) {
+        const ang = Math.PI * (0.72 + Math.random() * 0.08);
+        meteors.push({ x: W * (.35 + Math.random() * .75), y: -20 + Math.random() * H * .3, vx: Math.cos(ang) * 12, vy: Math.sin(ang) * 12, len: rnd(110, 220), life: 1 });
+        nextMeteor = t + 4000 + Math.random() * 7000;
+      }
+      meteors = meteors.filter((m) => m.life > 0 && m.y < H + 200);
+      for (const m of meteors) {
+        m.x += m.vx * F; m.y += m.vy * F; m.life -= 0.016 * F;
+        const n = Math.hypot(m.vx, m.vy), tx = m.x - m.vx / n * m.len, ty = m.y - m.vy / n * m.len;
+        const g = ctx.createLinearGradient(m.x, m.y, tx, ty);
+        g.addColorStop(0, 'rgba(255,255,245,.95)'); g.addColorStop(.3, 'rgba(200,215,255,.4)'); g.addColorStop(1, 'rgba(150,170,255,0)');
+        ctx.globalAlpha = Math.min(1, m.life * 1.5); ctx.strokeStyle = g; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(tx, ty); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+    if (S.egg) eggBack(t);
+    if (FX) FX.back(t);
+    if (cloudLayer) {
+      if (!reduce) cloudOff = (cloudOff + cloudV * F) % tileW;
+      const o = cloudOff; // 不要對齊像素，否則每幾格才跳一下，雲會一頓一頓的
+      ctx.drawImage(cloudLayer, -o, 0, tileW, H); if (tileW - o < W) ctx.drawImage(cloudLayer, tileW - o, 0, tileW, H);
+    }
+    for (const m of maths) {
+      if (!reduce) { m.y += m.v * F; m.sw += .01 * F; m.r += m.vr * F; if (m.y > H + 40) Object.assign(m, newMath(-40)); }
+      const q = glyph(m.t), k = m.size / 32; ctx.globalAlpha = m.a;
+      ctx.save(); ctx.translate(m.x + Math.sin(m.sw) * m.sa, m.y); ctx.rotate(m.r); ctx.drawImage(q.c, -q.w * k / 2, -24 * k, q.w * k, 48 * k); ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+    if (S.egg) eggFront(t);
+    if (cityLayer) ctx.drawImage(cityLayer.c, 0, cityLayer.y, W, cityLayer.h);
+    if (FX) FX.front(t);
+    if (drops.length) { // 細細斜斜的雨絲
+      ctx.lineWidth = 1; ctx.lineCap = 'round';
+      for (const a of [.22, .38]) {
+        ctx.strokeStyle = `rgba(230,236,242,${a})`; ctx.beginPath();
+        for (const d of drops) {
+          if ((d.a > .3) !== (a > .3)) continue;
+          ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - d.l * .22, d.y + d.l);
+        }
+        ctx.stroke();
+      }
+      if (!reduce) for (const d of drops) { d.y += d.v * F; d.x -= d.v * .22 * F; if (d.y > H) { d.y = -d.l; d.x = Math.random() * W * 1.15; } }
+    }
+  }
+  // 每秒最多約 60 格；手機上安靜的天空（沒有雨、流星、節日動畫）30 格就很順，省電。開著視窗看文章或影片時背景先停
+  const touch = matchMedia('(pointer: coarse)').matches;
+  let lastPaint = 0, lastLook = 0, covered = false;
+  function loop(t) {
+    requestAnimationFrame(loop);
+    if (t - lastLook > 250) { lastLook = t; covered = !!document.querySelector('dialog[open]'); }
+    if (!ready || covered) { lastPaint = t; return; }
+    const gap = t - lastPaint, calm = touch && !drops.length && !meteors.length && !S.fx && !S.egg;
+    if (gap < (calm ? 30 : 10.5)) return;
+    F = Math.min(3, gap / 16.667); lastPaint = t; paint(t);
+  }
+  resize(); applyTheme();
+  let sizing = 0; addEventListener('resize', () => { clearTimeout(sizing); sizing = setTimeout(resize, 120); });
+  startCount(); setInterval(() => { applyTheme(); if (!$('count')) startCount(); }, 60000); // 跨時段時自動換天空
+
+  // ===== 訪客便利貼：Google 試算表＋Apps Script，訪客送出先存成「未公開」，勾選「公開」才會顯示 =====
+  (() => {
+    const COLORS = ['#FFF3A8', '#FFD6E0', '#CDEFFF', '#D8F5C8', '#FFE1B8'];
+    if (!API) { $('wall').hidden = true; return; }
+    const board = $('wall-board'), dlg = $('wall-dlg'), msg = $('wall-msg');
+    const tilt = (i) => ((i * 37) % 7 - 3) * 1.1 + 'deg';
+    const show = (list) => { board.innerHTML = list.length ? list.map((n, i) => `<div class="sticky" role="button" tabindex="0" aria-label="放大便利貼：${esc(n.text)}" style="background:${COLORS.includes(n.color) ? n.color : COLORS[0]};--r:${tilt(i)}"><p>${esc(n.text)}</p><small>— ${esc(n.name || '路過的朋友')}</small></div>`).join('') : '<p class="wall-empty">還沒有便利貼，來當第一個吧！</p>'; };
+    // 試算表回應要一兩秒：先顯示上次看到的，拿到新的有不同再換
+    const SAVE = 'ericson-wall'; let old = null;
+    try { old = localStorage.getItem(SAVE); if (old) show(JSON.parse(old)); } catch (e) { old = null; }
+    fetch(API).then((r) => r.json()).then((d) => {
+      const list = (d.notes || []).slice(0, 24).map(({ text, name, color }) => ({ text, name, color })), str = JSON.stringify(list);
+      if (str !== old) show(list); try { localStorage.setItem(SAVE, str); } catch (e) { /* ignore */ }
+    }).catch(() => { if (!old) board.innerHTML = '<p class="wall-empty">便利貼暫時讀不到，晚點再來看看吧！</p>'; });
+    // 點便利貼：從原本的位置彈到畫面中間放大，點外面、按 ✕ 或 Esc 收回
+    const big = $('sticky-big'), card = $('sticky-card');
+    const zoom = (el) => {
+      card.style.background = el.style.background;
+      $('sticky-text').textContent = el.querySelector('p').textContent; $('sticky-name').textContent = el.querySelector('small').textContent;
+      const r = el.getBoundingClientRect();
+      card.style.setProperty('--fx', Math.round(r.left + r.width / 2 - innerWidth / 2) + 'px'); card.style.setProperty('--fy', Math.round(r.top + r.height / 2 - innerHeight / 2) + 'px');
+      card.style.setProperty('--r0', el.style.getPropertyValue('--r') || '0deg');
+      big.showModal(); big.last = el;
+    };
+    board.addEventListener('click', (e) => { const el = e.target.closest('.sticky'); if (el) zoom(el); });
+    board.addEventListener('keydown', (e) => { const el = e.target.closest('.sticky'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); zoom(el); } });
+    big.addEventListener('click', (e) => { if (e.target === big || e.target.closest('#sticky-x')) big.close(); });
+    big.addEventListener('close', () => big.last?.focus({ preventScroll: true }));
+    let color = COLORS[0];
+    $('wall-colors').innerHTML = COLORS.map((c, i) => `<button type="button" role="radio" aria-checked="${i === 0}" aria-label="顏色 ${i + 1}" style="background:${c}" data-c="${c}"></button>`).join('');
+    $('wall-colors').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; color = b.dataset.c; $('wall-colors').querySelectorAll('button').forEach((x) => x.setAttribute('aria-checked', x === b)); });
+    $('wall-add').addEventListener('click', () => { msg.textContent = ''; dlg.showModal(); });
+    $('wall-cancel').addEventListener('click', () => dlg.close());
+    $('wall-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = $('wall-text').value.trim(); if (!text) return;
+      $('wall-send').disabled = true; msg.textContent = '送出中…';
+      post({ name: $('wall-name').value.trim(), text, color })
+        .then((d) => {
+          if (!d.ok) throw 0;
+          msg.textContent = '收到了！審核後就會貼上牆 ✨'; $('wall-text').value = ''; setTimeout(() => dlg.close(), 1600);
+        }).catch(() => { msg.textContent = '送出失敗，等一下再試試看'; }).finally(() => { $('wall-send').disabled = false; });
+    });
+  })();
+
+  // ===== 小日曆時鐘（台灣時間）=====
+  const WEEK = '日一二三四五六', pad = (n) => String(n).padStart(2, '0');
+  let lastMin = '';
+  function tickClock() {
+    const d = tw(), hm = pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes());
+    if (hm === lastMin) return; lastMin = hm;
+    $('cl-time').innerHTML = hm.replace(':', '<i>:</i>');
+    $('cl-date').textContent = `${d.getUTCMonth() + 1}月${d.getUTCDate()}日`; $('cl-week').textContent = `星期${WEEK[d.getUTCDay()]}`;
+    $('clock').setAttribute('aria-label', `台灣時間 ${$('cl-date').textContent} ${$('cl-week').textContent} ${hm}`);
+  }
+  tickClock(); setInterval(tickClock, 1000);
+  if (!reduce) requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1170 @@
+{
+  "categories": [
+    {
+      "id": "math",
+      "name": "數學互動教室",
+      "icon": "📐",
+      "desc": "做給學生的數學互動網頁，動手摺一摺、拉一拉就看懂。"
+    },
+    {
+      "id": "fun",
+      "name": "好玩的網站",
+      "icon": "🎮",
+      "desc": "興趣做的小網站，逛起來輕鬆又療癒。"
+    },
+    {
+      "id": "ai",
+      "name": "AI 作品",
+      "icon": "🤖",
+      "desc": "用 AI 做的影片和海報，把點子變成畫面！"
+    },
+    {
+      "id": "school",
+      "name": "學校小工具",
+      "icon": "🏫",
+      "desc": "在學校用得到的小工具，讓考試、行政更順手。"
+    },
+    {
+      "id": "aicode",
+      "name": "AI 程式碼",
+      "icon": "📦",
+      "desc": "把我的作品打包成給 AI 看的說明書，輸入密碼就能帶走，貼給 AI 做出類似的東西。"
+    },
+    {
+      "id": "anime",
+      "name": "推薦動漫",
+      "icon": "📺",
+      "desc": "我自己追過、真心推薦的動漫，點海報看介紹。"
+    },
+    {
+      "id": "video",
+      "name": "影音頻道",
+      "icon": "🎬",
+      "desc": "我拍的影片都在這裡。"
+    },
+    {
+      "id": "temp",
+      "name": "暫存檔放置區",
+      "icon": "🗂️",
+      "desc": "暫時放在這裡的檔案，輸入密碼才能下載。"
+    }
+  ],
+  "vault": {
+    "school": {
+      "kdf": "argon2id",
+      "m": 131072,
+      "t": 4,
+      "p": 1,
+      "salt": "HvDd2zGm96c5jY4PdfVzIA==",
+      "tag": "MauYgO9H//Gjjr3sJwqL7/kbb78XmjsQnCPJgx0u41s="
+    },
+    "temp": {
+      "kdf": "argon2id",
+      "m": 131072,
+      "t": 4,
+      "p": 1,
+      "salt": "nV/r6L4Q1Qv3qo5ePvcQxQ==",
+      "tag": "hLhCt/nlgihGJ/XD11y8acc68A+g+FrMHAz91Uas1uU="
+    },
+    "aicode": {
+      "kdf": "argon2id",
+      "m": 131072,
+      "t": 4,
+      "p": 1,
+      "salt": "YeTkjlHH2Jtn6F5IAqmdkA==",
+      "tag": "VGHx+NAzsQEfDPO6TGvxwrI7btveQTsy4zRUhG4/bE8="
+    }
+  },
+  "works": [
+    {
+      "title": "賽爾號Q版圖庫",
+      "category": "fun",
+      "url": "https://ericson1617.github.io/seer-q-gallery/",
+      "cover": "assets/works/seer-q-gallery.webp",
+      "desc": "收藏我畫的賽爾號Q版角色，可以搜尋、按讚、下載，還有小賽爾陪你每日一抽。",
+      "tags": [
+        "圖庫",
+        "每日一抽",
+        "星空"
+      ],
+      "date": "2026-11-26",
+      "featured": true
+    },
+    {
+      "title": "2027 舒壓日曆",
+      "category": "fun",
+      "url": "https://ericson1617.github.io/2027_Calender/",
+      "cover": "assets/works/2027-calendar.webp",
+      "desc": "2027 年每天一句不太正經的舒壓小語，選一天就能翻開那一頁。",
+      "tags": [
+        "日曆",
+        "每日一句"
+      ],
+      "date": "2026-11-29"
+    },
+    {
+      "title": "艾薛爾平移鑲嵌",
+      "category": "math",
+      "url": "https://ericson1617.github.io/115-1-_---/escher-translation.html",
+      "cover": "assets/works/escher-tessellation.webp",
+      "desc": "選一條邊拖拉控制點或自由畫線，對邊自動平移配對；四步驟演示剪貼、移動、接合到密鋪，還有 12 種造型靈感，可下載 PNG 或直接列印。",
+      "tags": [
+        "平移鑲嵌",
+        "四步驟演示",
+        "可列印"
+      ],
+      "date": "2026-10-04"
+    },
+    {
+      "title": "線對稱打洞模擬器・解答版",
+      "category": "math",
+      "url": "https://ericson1617.github.io/115-1-_---/advanced2.html",
+      "cover": "assets/works/fold-punch.webp",
+      "desc": "直摺、斜摺、偏移斜摺、局部摺通通有，摺好再打洞，展開檢查洞會出現在哪裡；還有關卡目標可以挑戰。",
+      "tags": [
+        "線對稱",
+        "摺紙",
+        "關卡挑戰"
+      ],
+      "date": "2026-10-18",
+      "likeId": "線對稱打洞模擬器・進階版"
+    },
+    {
+      "title": "線對稱打洞模擬器・課堂版",
+      "category": "math",
+      "url": "https://ericson1617.github.io/115-1-_---/classroom.html",
+      "cover": "assets/works/fold-punch-classroom.webp",
+      "desc": "只能打 1 次洞！用顏色深淺看紙疊了幾層，打洞後先預測，再一步一步展開，看洞怎麼跨過摺痕鏡射出去；分成基礎關和挑戰卡關卡。",
+      "tags": [
+        "線對稱",
+        "摺紙打洞",
+        "逐步展開"
+      ],
+      "date": "2026-12-14"
+    },
+    {
+      "title": "考試時鐘",
+      "category": "school",
+      "url": "",
+      "cover": "assets/works/beizheng-clock.webp",
+      "desc": "教室大螢幕用的無廣告時鐘，考試時自動顯示本節科目與進度條，老師可在後台輸入考程。",
+      "tags": [
+        "教室大屏",
+        "考試",
+        "分年級"
+      ],
+      "date": "2026-12-02",
+      "locked": "sFVPYPEOWvTuC4sw3ezVqd2qlrYzQtr7yOFRmhTEdiAnu/VYlcvjmBpVm0qkFJma/sZHtWDDEH9fFzaaIVXpMvEvlonFUqDPPA==",
+      "likeId": "北政國中考試時鐘"
+    },
+    {
+      "title": "巡堂登記表",
+      "category": "school",
+      "url": "",
+      "cover": "assets/works/patrol.webp",
+      "desc": "行政巡堂時用手機就能快速登記各班的缺失，資料自動存進 Google 試算表，方便事後統計追蹤。",
+      "tags": [
+        "Google 試算表",
+        "手機登記",
+        "行政"
+      ],
+      "locked": "XxBRkrgvD0Hhs/Ysx6ARenecaRn6nRxgX2Ns+lSbWqr7sWO/ftmLAcmQLAuvc6Xwk7TxHv5VjbGBmLc2EuReyta6MM7Ui9IfnKAf08DmdgW2k6pTTR6ZiyBrOWDDvebZMrL6YdBelZVr7LY9uTjezxftIg5j3PDn3ZdpOw94q4ly4Egd98YY1CIkhdA=",
+      "likeId": "北政國中巡堂缺失登記"
+    },
+    {
+      "title": "課堂同儕互評公佈欄",
+      "category": "school",
+      "url": "",
+      "cover": "assets/works/class-feedback.webp",
+      "desc": "學生上台報告時，台下用手機掃 QR Code 各項評分、提問、分享想法，投影公佈欄即時更新；下課後每組拿到一份老師＋同學的回饋報告。",
+      "tags": [
+        "同儕互評",
+        "即時公佈欄",
+        "Google 試算表"
+      ],
+      "date": "2026-12-03",
+      "locked": "d0kUrAfDBdez2nCxcOPhJ815x2jBmnQtC9ELHBPUrZy3BA5w4jWIrYmQZpLK/ldScX6pHIi/uKHsNP/52eNMSonbtVK3wZvUzuTwbbKmmvMCqvg="
+    },
+    {
+      "title": "班級網站",
+      "category": "school",
+      "url": "",
+      "cover": "assets/works/class-site.webp",
+      "desc": "聯絡簿、公佈欄、課表、投票、班級相簿一站搞定；學生用自己的號碼牌＋密碼查缺交，導師後台一次派發作業、登記缺交、叮嚀好幾位同學。",
+      "tags": [
+        "班級經營",
+        "缺交號碼牌",
+        "Google 試算表"
+      ],
+      "date": "2026-12-03",
+      "locked": "N+ATLEabO2kcA6WU392TfwvxbC/fOf5+9HUSK1D00DF+paOdK8RhDudzCfNrbf6Wb1jw6SolOrbUfKa+neCfg82hKdIcS4qzye8bxG9i5R4p8Q==",
+      "likeId": "班級網站（705 示範）"
+    },
+    {
+      "title": "筆電借用管理",
+      "category": "school",
+      "url": "",
+      "cover": "assets/works/laptop-loan.webp",
+      "desc": "資訊組管理借用筆電：每台一張卡片，顏色一看就知道可借用、借用中、長期借用或報修中，記下借用人、歸還日與備註，幹事也能輕鬆上手。",
+      "tags": [
+        "設備管理",
+        "Google 試算表",
+        "行政"
+      ],
+      "date": "2026-12-08",
+      "locked": "LHix8f+mHP4MiGLgwlkDZ5etL5eRgkHqRvGF74nt4S0NfKE3Hbc2XTzAy8hjMKNRXN/JSJv5v3sny0W7LN04NOfvwjGxbw=="
+    },
+    {
+      "title": "平板管理",
+      "category": "school",
+      "url": "",
+      "cover": "assets/works/tablet-loan.webp",
+      "desc": "全校平板車一目了然：依平板車分區，每台平板一張卡片，顏色看出可借用、借用中、報修中、未知或報廢，記下借用人與備註。",
+      "tags": [
+        "設備管理",
+        "平板車",
+        "Google 試算表"
+      ],
+      "date": "2026-12-08",
+      "locked": "pQAQPTRO6NNoyBSKsqEs5Eyrr79HdUKbUyGCMfxp/19hHIFsenyvKPhLzL7ktnDrSvEHwFZQNrYWUNpkA3pgG1knZioMmA=="
+    },
+    {
+      "title": "軟Q的阿光 YouTube 頻道",
+      "category": "video",
+      "url": "https://www.youtube.com/@ericson1617",
+      "cover": "assets/works/youtube.webp",
+      "desc": "我的 YouTube 頻道「軟Q的阿光」，歡迎訂閱、開啟小鈴鐺！",
+      "tags": [
+        "YouTube",
+        "影片"
+      ],
+      "date": "2026-11-01"
+    },
+    {
+      "title": "我不知道我在幹嘛@@",
+      "category": "ai",
+      "video": "assets/videos/aguang-math.mp4",
+      "poster": "assets/videos/aguang-math-poster.webp",
+      "cover": "assets/works/aguang-math.webp",
+      "desc": "阿光拿起平板一筆一畫，數學符號在身邊發光飛舞，用 AI 讓自己的角色動起來的第一支短片。",
+      "tags": [
+        "AI 動畫",
+        "直式短片",
+        "數學"
+      ],
+      "date": "2026-12-02"
+    },
+    {
+      "title": "北政偵探任務：古校徽失竊案",
+      "category": "ai",
+      "image": "assets/ai/detective-poster.webp",
+      "file": "detective-poster",
+      "cover": "assets/works/ai-detective-poster.webp",
+      "desc": "幫學校圖書館書展做的活動海報：軟木板線索牆、紅線串起四大任務，中英雙語的偵探風設計，用 AI 一起完成。",
+      "tags": [
+        "AI 海報",
+        "書展",
+        "圖書館"
+      ],
+      "date": "2026-12-03"
+    },
+    {
+      "title": "個人網站",
+      "category": "aicode",
+      "pack": "assets/aicode/personal-site.enc",
+      "file": "aicode-personal-site.md",
+      "cover": "assets/works/aicode-site.webp",
+      "desc": "依時間變換天空的個人作品集網站：飄落的數學符號、分類作品卡、密碼解鎖、會走動的小角色。",
+      "tags": [
+        "作品集",
+        "動態背景",
+        "GitHub Pages"
+      ],
+      "date": "2026-12-03",
+      "likeId": "會變天空的個人網站"
+    },
+    {
+      "title": "星空角色圖庫＋每日一抽",
+      "category": "aicode",
+      "pack": "assets/aicode/seer-gallery.enc",
+      "file": "aicode-star-gallery-daily-draw.md",
+      "cover": "assets/works/aicode-seer.webp",
+      "desc": "星空背景的角色圖庫：放進圖片就自動上架，可以按讚、下載，還有翻牌的每日一抽。",
+      "tags": [
+        "圖庫",
+        "每日一抽",
+        "自動發布"
+      ],
+      "date": "2026-12-03"
+    },
+    {
+      "title": "艾薛爾平移鑲嵌互動教室",
+      "category": "aicode",
+      "pack": "assets/aicode/escher-translation.enc",
+      "file": "aicode-escher-translation.md",
+      "cover": "assets/works/aicode-escher.webp",
+      "desc": "艾薛爾平移鑲嵌互動網頁：拖曳改邊、對邊自動配對、步驟演示，鋪滿畫面後可列印。",
+      "tags": [
+        "鑲嵌",
+        "數學教材",
+        "可列印"
+      ],
+      "date": "2026-12-03"
+    },
+    {
+      "title": "線對稱打洞模擬器",
+      "category": "aicode",
+      "pack": "assets/aicode/fold-punch.enc",
+      "file": "aicode-fold-punch.md",
+      "cover": "assets/works/aicode-punch.webp",
+      "desc": "摺紙打洞模擬器：多種摺法、摺紙動畫、展開檢查，附 12 關挑戰。",
+      "tags": [
+        "線對稱",
+        "數學教材",
+        "關卡挑戰"
+      ],
+      "date": "2026-12-03"
+    },
+    {
+      "title": "教室大螢幕考試時鐘",
+      "category": "aicode",
+      "pack": "assets/aicode/exam-clock.enc",
+      "file": "aicode-exam-clock.md",
+      "cover": "assets/works/aicode-clock.webp",
+      "desc": "無廣告的教室大螢幕時鐘，考試時自動顯示本節科目與進度條，考程從後台設定。",
+      "tags": [
+        "教室大屏",
+        "Google 試算表",
+        "考試"
+      ],
+      "date": "2026-12-03"
+    },
+    {
+      "title": "公文擬稿模型",
+      "category": "aicode",
+      "pack": "assets/aicode/official-doc.enc",
+      "file": "aicode-official-doc.md",
+      "cover": "assets/works/aicode-official.webp",
+      "desc": "學校公文擬稿助理：簽、函、開會通知單、公告的格式與用語，貼給 AI 就能擬出公文。",
+      "tags": [
+        "公文",
+        "學校行政",
+        "提示詞"
+      ],
+      "date": "2026-12-03"
+    },
+    {
+      "title": "軟 Q 畫風指南",
+      "category": "aicode",
+      "pack": "assets/aicode/soft-q-style.enc",
+      "file": "aicode-soft-q-style.md",
+      "cover": "assets/works/aicode-softq.webp",
+      "desc": "把角色轉繪成日系 2D 軟 Q 畫風的指南，交給繪圖 AI 就能維持同一種畫風。",
+      "tags": [
+        "AI 繪圖",
+        "Q版",
+        "透明 PNG"
+      ],
+      "date": "2026-12-03"
+    },
+    {
+      "title": "課堂同儕互評",
+      "category": "aicode",
+      "pack": "assets/aicode/class-feedback.enc",
+      "file": "aicode-class-feedback.md",
+      "cover": "assets/works/aicode-feedback.webp",
+      "desc": "課堂同儕互評公佈欄：多項評分、提問與想法、投影即時更新、各組回饋報告。",
+      "tags": [
+        "同儕互評",
+        "Google 試算表",
+        "學習證據"
+      ],
+      "date": "2026-12-03"
+    },
+    {
+      "title": "班級網站",
+      "category": "aicode",
+      "pack": "assets/aicode/class-site.enc",
+      "file": "aicode-class-site.md",
+      "cover": "assets/works/aicode-classsite.webp",
+      "desc": "班級網站：聯絡簿、便利貼公佈欄、課表、投票、相簿，學生用號碼牌查缺交。",
+      "tags": [
+        "班級經營",
+        "Google 試算表",
+        "號碼牌"
+      ],
+      "date": "2026-12-03"
+    },
+    {
+      "title": "網站許願池",
+      "category": "aicode",
+      "pack": "assets/aicode/wish-pool.enc",
+      "file": "aicode-wish-pool.md",
+      "cover": "assets/works/aicode-wish.webp",
+      "desc": "網站許願池：一顆按鈕打開線上表單，讓訪客許願、回報問題或打聲招呼。",
+      "tags": [
+        "許願池",
+        "Jotform",
+        "訪客留言"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "title": "桌布圖1",
+      "category": "ai",
+      "image": "assets/ai/wallpaper-blue-e.webp",
+      "file": "wallpaper-blue-e",
+      "cover": "assets/works/ai-wallpaper-blue-e.webp",
+      "desc": "阿光坐在藍色的 e 上，抬頭看著遠方的星點。藍色漸層的直式構圖，上方留白多，很適合當手機桌布。",
+      "tags": [
+        "AI 繪圖",
+        "桌布"
+      ],
+      "date": "2026-12-04",
+      "download": "assets/ai/wallpaper-blue-e.jpg"
+    },
+    {
+      "title": "桌布圖2",
+      "category": "ai",
+      "image": "assets/ai/wallpaper-pi-geometry.webp",
+      "file": "wallpaper-pi-geometry",
+      "cover": "assets/works/ai-wallpaper-pi-geometry.webp",
+      "desc": "阿光坐在藍色的 π 上拿著平板畫畫，螢幕上浮出一個發光的幾何圖形。",
+      "tags": [
+        "AI 繪圖",
+        "桌布"
+      ],
+      "date": "2026-12-04",
+      "download": "assets/ai/wallpaper-pi-geometry.jpg"
+    },
+    {
+      "title": "桌布圖3",
+      "category": "ai",
+      "image": "assets/ai/wallpaper-pi-warm.webp",
+      "file": "wallpaper-pi-warm",
+      "cover": "assets/works/ai-wallpaper-pi-warm.webp",
+      "desc": "和桌布圖2 同一個場景，色調更柔和，平板透出暖暖的光。",
+      "tags": [
+        "AI 繪圖",
+        "桌布"
+      ],
+      "date": "2026-12-04",
+      "download": "assets/ai/wallpaper-pi-warm.jpg"
+    },
+    {
+      "title": "頻道 2026 桌布回饋",
+      "category": "ai",
+      "image": "assets/ai/wallpaper-channel-2026.webp",
+      "file": "wallpaper-channel-2026",
+      "download": "assets/ai/wallpaper-channel-2026.jpg",
+      "cover": "assets/works/ai-wallpaper-channel-2026.webp",
+      "desc": "送給頻道觀眾的 2026 桌布：星塵拼出的「1000」拖著流星劃過夜空，頭頂小白貓的綠髮小夥伴抱著搖桿，坐在掛著燈籠的漂浮小島上。寬版構圖，適合電腦桌布。",
+      "tags": [
+        "AI 繪圖",
+        "桌布",
+        "頻道回饋"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "title": "頻道 2026 桌布回饋（無字版）",
+      "category": "ai",
+      "image": "assets/ai/wallpaper-channel-2026-clean.webp",
+      "file": "wallpaper-channel-2026-clean",
+      "download": "assets/ai/wallpaper-channel-2026-clean.jpg",
+      "cover": "assets/works/ai-wallpaper-channel-2026-clean.webp",
+      "desc": "同一張桌布的乾淨版本：拿掉星塵「1000」，只留下流星、夜空和漂浮小島，左邊大片留白，放桌面圖示更清爽。",
+      "tags": [
+        "AI 繪圖",
+        "桌布",
+        "頻道回饋"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "title": "頻道 2026 桌布回饋（星座版）",
+      "category": "ai",
+      "image": "assets/ai/wallpaper-secret-base-gold.webp",
+      "file": "wallpaper-secret-base-gold",
+      "download": "assets/ai/wallpaper-secret-base-gold.jpg",
+      "cover": "assets/works/ai-wallpaper-secret-base-gold.webp",
+      "desc": "星空秘密基地的星座版：夜空裡淡金色的星座描線拉出一道流星，落在綠髮小夥伴的漂浮小島上方，下方有小小的「1000」，右下角落款「軟Q的阿光 · 2026」。4K 寬版桌布。",
+      "tags": [
+        "AI 繪圖",
+        "桌布",
+        "4K"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "title": "頻道 2026 桌布回饋（星座無字版）",
+      "category": "ai",
+      "image": "assets/ai/wallpaper-secret-base-line.webp",
+      "file": "wallpaper-secret-base-line",
+      "download": "assets/ai/wallpaper-secret-base-line.jpg",
+      "cover": "assets/works/ai-wallpaper-secret-base-line.webp",
+      "desc": "星座版的無字版本：星座描線更完整、更亮，流星劃出一道弧線落在小島上方，畫面上沒有任何文字。4K 寬版桌布。",
+      "tags": [
+        "AI 繪圖",
+        "桌布",
+        "4K"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "title": "原圖轉鉛筆描線",
+      "category": "aicode",
+      "pack": "assets/aicode/pencil-trace.enc",
+      "file": "aicode-pencil-trace.md",
+      "cover": "assets/works/aicode-pencil.webp",
+      "desc": "把圖片轉成白底黑線的鉛筆描線稿，和原圖同尺寸，可以 1:1 疊合。",
+      "tags": [
+        "AI 繪圖",
+        "線稿",
+        "描圖"
+      ],
+      "date": "2026-12-04",
+      "likeId": "鉛筆軌跡畫風"
+    },
+    {
+      "title": "鉛筆繪圖",
+      "category": "ai",
+      "image": "assets/ai/pencil-drawing.png",
+      "file": "pencil-drawing",
+      "download": "assets/ai/pencil-drawing.png",
+      "cover": "assets/works/ai-pencil-drawing.webp",
+      "desc": "角色與神鳥的鉛筆描線：沿著原圖抽出的白底黑線稿，長槍、羽翼和披風的線條都照原圖的位置，可以拿來著色或做成星光描線。",
+      "tags": [
+        "AI 繪圖",
+        "線稿"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "title": "彩蛋夜空動態背景",
+      "category": "aicode",
+      "pack": "assets/aicode/sky-secret.enc",
+      "file": "aicode-sky-secret.md",
+      "cover": "assets/works/aicode-sky-secret.webp",
+      "desc": "紫色星空秘密基地：帶環行星、金色星星、飄動的紫雲，金色流星飛向漂浮小島。",
+      "tags": [
+        "動態背景",
+        "canvas",
+        "網站特效"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "title": "月夜動態背景",
+      "category": "aicode",
+      "pack": "assets/aicode/sky-night.enc",
+      "file": "aicode-sky-night.md",
+      "cover": "assets/works/aicode-sky-night.webp",
+      "desc": "月夜城市：月亮、閃爍星星、淡淡的雲，城市燈火和亮著的球場燈塔。",
+      "tags": [
+        "動態背景",
+        "canvas",
+        "網站特效"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "title": "日落動態背景",
+      "category": "aicode",
+      "pack": "assets/aicode/sky-sunset.enc",
+      "file": "aicode-sky-sunset.md",
+      "cover": "assets/works/aicode-sky-sunset.webp",
+      "desc": "日落城市：橘色夕陽、細絲雲和魚鱗雲，窗燈和球場燈塔一盞盞亮起。",
+      "tags": [
+        "動態背景",
+        "canvas",
+        "網站特效"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "title": "雨天動態背景",
+      "category": "aicode",
+      "pack": "assets/aicode/sky-rain.enc",
+      "file": "aicode-sky-rain.md",
+      "cover": "assets/works/aicode-sky-rain.webp",
+      "desc": "雨天城市：灰色雲層、斜斜的雨絲一直落下，城市籠罩在霧裡。",
+      "tags": [
+        "動態背景",
+        "canvas",
+        "網站特效"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "title": "晴天動態背景",
+      "category": "aicode",
+      "pack": "assets/aicode/sky-clear.enc",
+      "file": "aicode-sky-clear.md",
+      "cover": "assets/works/aicode-sky-clear.webp",
+      "desc": "晴天城市：藍天、小太陽、一朵朵往右飄的白雲和綠色大樹。",
+      "tags": [
+        "動態背景",
+        "canvas",
+        "網站特效"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "title": "清晨日出動態背景",
+      "category": "aicode",
+      "pack": "assets/aicode/sky-dawn.enc",
+      "file": "aicode-sky-dawn.md",
+      "cover": "assets/works/aicode-sky-dawn.webp",
+      "desc": "清晨日出：深藍到粉橘的天空、朝陽光暈、殘星和被染成粉金色的雲。",
+      "tags": [
+        "動態背景",
+        "canvas",
+        "網站特效"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "title": "星空動態背景",
+      "category": "aicode",
+      "pack": "assets/aicode/sky-stars.enc",
+      "file": "aicode-sky-stars.md",
+      "cover": "assets/works/aicode-sky-stars.webp",
+      "desc": "深夜星空：斜斜的銀河、閃爍的星星、偶爾劃過的流星和城市剪影。",
+      "tags": [
+        "動態背景",
+        "canvas",
+        "網站特效"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "title": "角色金句泡泡",
+      "category": "aicode",
+      "pack": "assets/aicode/mascot-quotes.enc",
+      "file": "aicode-mascot-quotes.md",
+      "cover": "assets/works/aicode-quotes.webp",
+      "desc": "點網站上走動的小角色，它會隨機說一句金句。",
+      "tags": [
+        "網站角色",
+        "互動",
+        "金句"
+      ],
+      "date": "2026-12-05"
+    },
+    {
+      "title": "訪客便利貼牆",
+      "category": "aicode",
+      "pack": "assets/aicode/sticky-wall.enc",
+      "file": "aicode-sticky-wall.md",
+      "cover": "assets/works/aicode-wall.webp",
+      "desc": "訪客便利貼牆：訪客選顏色貼一句話，審核通過才會出現在牆上。",
+      "tags": [
+        "留言板",
+        "Google 試算表",
+        "審核"
+      ],
+      "date": "2026-12-05"
+    },
+    {
+      "title": "筆電借用管理",
+      "category": "aicode",
+      "pack": "assets/aicode/laptop-loan.enc",
+      "file": "aicode-laptop-loan.md",
+      "cover": "assets/works/aicode-laptop.webp",
+      "desc": "筆電借用管理網站：四色狀態卡片、借用人與歸還日、逾期提醒、備註與借用紀錄，組長和幹事共用。",
+      "tags": [
+        "設備管理",
+        "Google 試算表",
+        "逾期提醒"
+      ],
+      "date": "2026-12-08",
+      "likeId": "筆電借用管理-程式碼"
+    },
+    {
+      "title": "平板管理",
+      "category": "aicode",
+      "pack": "assets/aicode/tablet-loan.enc",
+      "file": "aicode-tablet-loan.md",
+      "cover": "assets/works/aicode-tablet.webp",
+      "desc": "平板車管理網站：從 Excel 匯入整份清單，依車分區的狀態卡片、借用紀錄與報廢區。",
+      "tags": [
+        "設備管理",
+        "平板車",
+        "Excel 匯入"
+      ],
+      "date": "2026-12-08",
+      "likeId": "平板管理-程式碼"
+    },
+    {
+      "title": "時光代理人",
+      "category": "anime",
+      "cover": "https://cdn.myanimelist.net/images/anime/1135/114867l.jpg",
+      "url": "https://zh.moegirl.org.cn/zh-hant/时光代理人",
+      "desc": "第一～三季＋英都篇都推！照相館的兩個人能「進入照片」回到過去，懸疑又燒腦的國產動畫。",
+      "tags": [
+        "懸疑",
+        "穿越",
+        "國產動畫"
+      ],
+      "date": "2026-12-05",
+      "pin": true
+    },
+    {
+      "title": "有獸焉",
+      "category": "anime",
+      "cover": "https://cdn.myanimelist.net/images/anime/1242/157530l.jpg",
+      "url": "https://zh.moegirl.org.cn/zh-hant/有兽焉",
+      "desc": "神獸四不像來到人間，和老朋友們過著毛茸茸又溫暖的日常。",
+      "tags": [
+        "神獸",
+        "溫馨",
+        "國產動畫"
+      ],
+      "date": "2026-12-05"
+    },
+    {
+      "title": "非人哉",
+      "category": "anime",
+      "cover": "https://cdn.myanimelist.net/images/anime/1085/137076l.jpg",
+      "url": "https://zh.moegirl.org.cn/zh-hant/非人哉",
+      "desc": "九尾狐在現代城市上班，同事全是神仙妖怪，日常笑點滿滿。",
+      "tags": [
+        "神話",
+        "搞笑",
+        "國產動畫"
+      ],
+      "date": "2026-12-05"
+    },
+    {
+      "title": "萬聖街",
+      "category": "anime",
+      "cover": "https://cdn.myanimelist.net/images/anime/1854/106930l.jpg",
+      "url": "https://zh.moegirl.org.cn/zh-hant/万圣街",
+      "desc": "吸血鬼、狼人、死神都是室友，一條街上的妖怪們吵吵鬧鬧過日子。",
+      "tags": [
+        "妖怪",
+        "搞笑",
+        "國產動畫"
+      ],
+      "date": "2026-12-05"
+    },
+    {
+      "title": "大理寺日誌",
+      "category": "anime",
+      "cover": "https://cdn.myanimelist.net/images/anime/1659/105254l.jpg",
+      "url": "https://zh.moegirl.org.cn/zh-hant/大理寺日志",
+      "desc": "大白貓李餅當上大理寺少卿，在神都洛陽辦奇案，古風懸疑又好笑。",
+      "tags": [
+        "古風",
+        "懸疑",
+        "國產動畫"
+      ],
+      "date": "2026-12-05"
+    },
+    {
+      "title": "我推的孩子",
+      "category": "anime",
+      "cover": "https://cdn.myanimelist.net/images/anime/1812/134736l.jpg",
+      "url": "https://zh.moegirl.org.cn/zh-hant/我推的孩子",
+      "desc": "醫生轉生成偶像的孩子，閃亮的演藝圈背後藏著謊言與謎團，追星又追真相。",
+      "tags": [
+        "演藝圈",
+        "懸疑",
+        "日本動畫"
+      ],
+      "date": "2026-12-15"
+    },
+    {
+      "title": "大頭貼",
+      "category": "ai",
+      "image": "assets/ai/avatar-01.webp",
+      "file": "avatar-01",
+      "cover": "assets/works/ai-avatar-01.webp",
+      "desc": "戴眼鏡的阿光拿著平板和觸控筆，背後是藍色科技圓環，水彩黃底，是我的 Q 版大頭貼。",
+      "tags": [
+        "AI 繪圖",
+        "大頭貼"
+      ],
+      "date": "2026-12-05",
+      "nodl": true
+    },
+    {
+      "title": "頻道大頭貼",
+      "category": "ai",
+      "image": "assets/ai/avatar-channel.webp",
+      "file": "avatar-channel",
+      "cover": "assets/works/ai-avatar-channel.webp",
+      "desc": "綠頭髮的男孩披著藍袍、圍著黃圍巾坐在雲上，頭頂趴著一隻小白貓，背後是月亮和雪花夜空，是我 YouTube 頻道的大頭貼。",
+      "tags": [
+        "AI 繪圖",
+        "頻道大頭貼"
+      ],
+      "date": "2026-12-05",
+      "nodl": true
+    },
+    {
+      "title": "頻道banner",
+      "category": "ai",
+      "image": "assets/ai/banner-channel.webp",
+      "file": "banner-channel",
+      "cover": "assets/works/ai-banner-channel.webp",
+      "desc": "深藍星空底上寫著大大的「軟Q的阿光」，綠頭髮的阿光抱著遊戲手把，兩旁是賽爾號精靈，是我 YouTube 頻道的橫幅。",
+      "tags": [
+        "AI 繪圖",
+        "頻道 banner"
+      ],
+      "date": "2026-12-05",
+      "nodl": true
+    },
+    {
+      "title": "阿光的手機桌布3",
+      "category": "ai",
+      "image": "assets/ai/phone-wallpaper-3.webp",
+      "file": "phone-wallpaper-3",
+      "cover": "assets/works/ai-phone-wallpaper-3.webp",
+      "desc": "黃昏的屋頂上，粉橘色的雲和漸層天空，阿光在晚霞裡微笑。",
+      "tags": [
+        "AI 繪圖",
+        "桌布"
+      ],
+      "date": "2026-12-06",
+      "download": "assets/ai/phone-wallpaper-3.jpg"
+    },
+    {
+      "title": "阿光的手機桌布2",
+      "category": "ai",
+      "image": "assets/ai/phone-wallpaper-2.webp",
+      "file": "phone-wallpaper-2",
+      "cover": "assets/works/ai-phone-wallpaper-2.webp",
+      "desc": "同一片極光夜空，阿光坐在屋簷邊、雙腳垂下來，安靜地看著天空。",
+      "tags": [
+        "AI 繪圖",
+        "桌布"
+      ],
+      "date": "2026-12-06",
+      "download": "assets/ai/phone-wallpaper-2.jpg"
+    },
+    {
+      "title": "阿光的手機桌布1",
+      "category": "ai",
+      "image": "assets/ai/phone-wallpaper-1.webp",
+      "file": "phone-wallpaper-1",
+      "cover": "assets/works/ai-phone-wallpaper-1.webp",
+      "desc": "阿光坐在積雪的屋頂上，抬頭看著夜空裡的極光和星星，畫面留白多，很適合當手機桌布。",
+      "tags": [
+        "AI 繪圖",
+        "桌布"
+      ],
+      "date": "2026-12-06",
+      "download": "assets/ai/phone-wallpaper-1.jpg"
+    },
+    {
+      "title": "阿光的平板桌布1",
+      "category": "ai",
+      "image": "assets/ai/tablet-wallpaper-1.webp",
+      "file": "tablet-wallpaper-1",
+      "cover": "assets/works/ai-tablet-wallpaper-1.webp",
+      "desc": "阿光站在小星球上，雙手插口袋望著晚霞，粉紫色的雲和亮起燈的小房子，橫式構圖很適合當平板桌布。",
+      "tags": [
+        "AI 繪圖",
+        "桌布"
+      ],
+      "date": "2026-12-07",
+      "download": "assets/ai/tablet-wallpaper-1.jpg"
+    },
+    {
+      "title": "阿光的豆豆人風貼圖",
+      "category": "ai",
+      "image": "assets/ai/sticker-beans.webp",
+      "file": "sticker-beans",
+      "cover": "assets/works/ai-sticker-beans.webp",
+      "desc": "九個圓滾滾的阿光：揮手、比 YA、走路、跳起來、坐著、按讚、思考、捧星星、歡呼，一整組豆豆人風格的貼圖。",
+      "tags": [
+        "AI 繪圖",
+        "貼圖"
+      ],
+      "date": "2026-12-07",
+      "download": "assets/ai/sticker-beans.jpg"
+    },
+    {
+      "title": "阿光的遊戲封面",
+      "category": "ai",
+      "image": "assets/ai/game-cover-cave.webp",
+      "file": "game-cover-cave",
+      "cover": "assets/works/ai-game-cover-cave.webp",
+      "desc": "發光的瀑布、水晶和藤蔓，阿光站在洞窟裡的石台上托著下巴思考，像冒險遊戲開場的一幕。",
+      "tags": [
+        "AI 繪圖",
+        "遊戲封面"
+      ],
+      "date": "2026-12-07",
+      "download": "assets/ai/game-cover-cave.jpg"
+    },
+    {
+      "title": "遊戲封面設計",
+      "category": "ai",
+      "image": "assets/ai/game-cover-cyber.webp",
+      "file": "game-cover-cyber",
+      "cover": "assets/works/ai-game-cover-cyber.webp",
+      "desc": "《Cyber Code Hero》：阿光化身數據守護者，一手拿任務平板、一手握發光的筆，站在藍色科幻城市裡，HP、等級、技能欄一應俱全的遊戲封面。",
+      "tags": [
+        "AI 繪圖",
+        "遊戲封面"
+      ],
+      "date": "2026-12-10",
+      "download": "assets/ai/game-cover-cyber.jpg"
+    },
+    {
+      "title": "明信片3・黃昏山丘",
+      "category": "ai",
+      "image": "assets/ai/postcard-3.webp",
+      "file": "postcard-3",
+      "cover": "assets/works/ai-postcard-3.webp",
+      "desc": "阿光雙手插口袋站在小星球山丘上，粉紫色的晚霞和亮燈的小房子，配上手寫簽名。",
+      "tags": [
+        "AI 繪圖",
+        "明信片"
+      ],
+      "date": "2026-12-18",
+      "download": "assets/ai/postcard-3.jpg"
+    },
+    {
+      "title": "明信片2・屋頂極光",
+      "category": "ai",
+      "image": "assets/ai/postcard-2.webp",
+      "file": "postcard-2",
+      "cover": "assets/works/ai-postcard-2.webp",
+      "desc": "阿光坐在積雪的屋簷邊看極光和滿天星星，左下角是手寫的「軟Q的阿光」。",
+      "tags": [
+        "AI 繪圖",
+        "明信片"
+      ],
+      "date": "2026-12-18",
+      "download": "assets/ai/postcard-2.jpg"
+    },
+    {
+      "title": "明信片1・島嶼夜空",
+      "category": "ai",
+      "image": "assets/ai/postcard-1.webp",
+      "file": "postcard-1",
+      "cover": "assets/works/ai-postcard-1.webp",
+      "desc": "綠髮的阿光抱著遊戲手把坐在漂浮小島上，頭頂趴著小白貓，提燈、大樹和劃過夜空的金色流星。",
+      "tags": [
+        "AI 繪圖",
+        "明信片"
+      ],
+      "date": "2026-12-18",
+      "download": "assets/ai/postcard-1.jpg"
+    },
+    {
+      "title": "明信片3・黃昏山丘（聖誕浮水印版）",
+      "category": "ai",
+      "image": "assets/ai/postcard-xmas-3-wm.webp",
+      "file": "postcard-xmas-3-wm",
+      "cover": "assets/works/ai-postcard-xmas-3-wm.webp",
+      "desc": "沒有簽名、加上 Ericson 浮水印的版本。",
+      "tags": [
+        "AI 繪圖",
+        "明信片",
+        "聖誕"
+      ],
+      "date": "2026-12-22",
+      "download": "assets/ai/postcard-xmas-3-wm.jpg"
+    },
+    {
+      "title": "明信片3・黃昏山丘（聖誕無字版）",
+      "category": "ai",
+      "image": "assets/ai/postcard-xmas-3-clean.webp",
+      "file": "postcard-xmas-3-clean",
+      "cover": "assets/works/ai-postcard-xmas-3-clean.webp",
+      "desc": "沒有簽名和日期的滿版版本，適合當桌布。",
+      "tags": [
+        "AI 繪圖",
+        "明信片",
+        "聖誕"
+      ],
+      "date": "2026-12-22",
+      "download": "assets/ai/postcard-xmas-3-clean.jpg"
+    },
+    {
+      "title": "明信片3・黃昏山丘（聖誕版）",
+      "category": "ai",
+      "image": "assets/ai/postcard-xmas-3.webp",
+      "file": "postcard-xmas-3",
+      "cover": "assets/works/ai-postcard-xmas-3.webp",
+      "desc": "聖誕版的黃昏山丘：雪白的山丘、滿天星點，遠處小房子旁多了一棵亮燈的聖誕樹。",
+      "tags": [
+        "AI 繪圖",
+        "明信片",
+        "聖誕"
+      ],
+      "date": "2026-12-22",
+      "download": "assets/ai/postcard-xmas-3.jpg"
+    },
+    {
+      "title": "明信片2・屋頂極光（聖誕浮水印版）",
+      "category": "ai",
+      "image": "assets/ai/postcard-xmas-2-wm.webp",
+      "file": "postcard-xmas-2-wm",
+      "cover": "assets/works/ai-postcard-xmas-2-wm.webp",
+      "desc": "沒有簽名、加上 Ericson 浮水印的版本。",
+      "tags": [
+        "AI 繪圖",
+        "明信片",
+        "聖誕"
+      ],
+      "date": "2026-12-22",
+      "download": "assets/ai/postcard-xmas-2-wm.jpg"
+    },
+    {
+      "title": "明信片2・屋頂極光（聖誕無字版）",
+      "category": "ai",
+      "image": "assets/ai/postcard-xmas-2-clean.webp",
+      "file": "postcard-xmas-2-clean",
+      "cover": "assets/works/ai-postcard-xmas-2-clean.webp",
+      "desc": "沒有簽名和日期的滿版版本，適合當桌布。",
+      "tags": [
+        "AI 繪圖",
+        "明信片",
+        "聖誕"
+      ],
+      "date": "2026-12-22",
+      "download": "assets/ai/postcard-xmas-2-clean.jpg"
+    },
+    {
+      "title": "明信片2・屋頂極光（聖誕版）",
+      "category": "ai",
+      "image": "assets/ai/postcard-xmas-2.webp",
+      "file": "postcard-xmas-2",
+      "cover": "assets/works/ai-postcard-xmas-2.webp",
+      "desc": "聖誕版的屋頂極光：阿光換上雪花毛衣和綠圍巾，屋簷掛滿小燈泡，旁邊的煙囪冒著煙。",
+      "tags": [
+        "AI 繪圖",
+        "明信片",
+        "聖誕"
+      ],
+      "date": "2026-12-22",
+      "download": "assets/ai/postcard-xmas-2.jpg"
+    },
+    {
+      "title": "明信片1・島嶼夜空（聖誕浮水印版）",
+      "category": "ai",
+      "image": "assets/ai/postcard-xmas-1-wm.webp",
+      "file": "postcard-xmas-1-wm",
+      "cover": "assets/works/ai-postcard-xmas-1-wm.webp",
+      "desc": "沒有簽名、加上 Ericson 浮水印的版本。",
+      "tags": [
+        "AI 繪圖",
+        "明信片",
+        "聖誕"
+      ],
+      "date": "2026-12-22",
+      "download": "assets/ai/postcard-xmas-1-wm.jpg"
+    },
+    {
+      "title": "明信片1・島嶼夜空（聖誕無字版）",
+      "category": "ai",
+      "image": "assets/ai/postcard-xmas-1-clean.webp",
+      "file": "postcard-xmas-1-clean",
+      "cover": "assets/works/ai-postcard-xmas-1-clean.webp",
+      "desc": "沒有簽名和日期的滿版版本，適合當桌布。",
+      "tags": [
+        "AI 繪圖",
+        "明信片",
+        "聖誕"
+      ],
+      "date": "2026-12-22",
+      "download": "assets/ai/postcard-xmas-1-clean.jpg"
+    },
+    {
+      "title": "明信片1・島嶼夜空（聖誕版）",
+      "category": "ai",
+      "image": "assets/ai/postcard-xmas-1.webp",
+      "file": "postcard-xmas-1",
+      "cover": "assets/works/ai-postcard-xmas-1.webp",
+      "desc": "聖誕版的島嶼夜空：小島鋪上白雪，燈柱掛上花圈、大樹變成聖誕樹，連頭上的小白貓都戴了聖誕帽。",
+      "tags": [
+        "AI 繪圖",
+        "明信片",
+        "聖誕"
+      ],
+      "date": "2026-12-22",
+      "download": "assets/ai/postcard-xmas-1.jpg"
+    },
+    {
+      "title": "聖誕動畫：本尊與阿光的雪夜",
+      "category": "ai",
+      "video": "assets/videos/christmas-story.mp4",
+      "poster": "assets/videos/christmas-story-poster.webp",
+      "cover": "assets/works/christmas-story.webp",
+      "desc": "30 秒的聖誕小動畫：本尊從雪夜山丘到屋頂上看極光，配上溫柔的鋼琴；接著來到阿光的漂浮小島，音樂也變成掌機風。原創配樂，結尾藏了一段 Jingle Bells，記得開聲音！",
+      "tags": [
+        "AI 動畫",
+        "直式短片",
+        "聖誕"
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "title": "115-1 代數數論期末報告",
+      "category": "temp",
+      "cover": "assets/temp/t20261213a.webp",
+      "date": "2026-12-13",
+      "uploaded": "2026-12-13 17:39",
+      "url": "",
+      "lockfile": "assets/temp/t20261213a.enc",
+      "file": "115-1 代數數論期末報告.pdf"
+    },
+    {
+      "title": "學生海報",
+      "category": "temp",
+      "cover": "assets/temp/t20261207a.webp",
+      "date": "2026-12-07",
+      "uploaded": "2026-12-07 14:12",
+      "url": "",
+      "lockfile": "assets/temp/t20261207a.enc",
+      "file": "學生海報.pdf"
+    },
+    {
+      "title": "九年級第二次段考數學解析",
+      "category": "temp",
+      "cover": "assets/temp/t20261214a.webp",
+      "date": "2026-12-14",
+      "uploaded": "2026-12-14 10:06",
+      "url": "",
+      "lockfile": "assets/temp/t20261214a.enc",
+      "file": "九年級第二次段考_數學解析.pptx"
+    },
+    {
+      "title": "3-1 幾何證明 學生講義",
+      "category": "temp",
+      "cover": "assets/temp/t20261215a.webp",
+      "date": "2026-12-15",
+      "uploaded": "2026-12-15 12:52",
+      "url": "",
+      "lockfile": "assets/temp/t20261215a.enc",
+      "file": "3-1幾何證明_學生講義_V2.pdf"
+    },
+    {
+      "title": "3-1 幾何證明 上課簡報",
+      "category": "temp",
+      "cover": "assets/temp/t20261215b.webp",
+      "date": "2026-12-15",
+      "uploaded": "2026-12-15 12:52",
+      "url": "",
+      "lockfile": "assets/temp/t20261215b.enc",
+      "file": "3-1幾何證明_上課簡報_V3.pptx"
+    },
+    {
+      "title": "第二次模考複習 上課簡報",
+      "category": "temp",
+      "cover": "assets/temp/t20261218a.webp",
+      "date": "2026-12-18",
+      "uploaded": "2026-12-18 10:14",
+      "url": "",
+      "lockfile": "assets/temp/t20261218a.enc",
+      "file": "第二次模考複習_上課簡報.pptx"
+    }
+  ]
+}
