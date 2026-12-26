@@ -240,7 +240,7 @@
   // ===== 聲音：預設開（瀏覽器規定要點過畫面才能出聲，所以打不開的時候會等第一次點擊）。煙火聲用程式合成；音樂是兩首原創曲子，用 Python 編曲，樂器音色是 FluidR3 GM（MIT 授權）=====
   let ac, out, bus, vol, noise, loud = false;
   function wake() {
-    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); if (bus) return;
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'playback' }); ac.resume(); if (bus) return;
     out = ac.createDynamicsCompressor(); for (const [k, v] of [['threshold', -4], ['knee', 4], ['ratio', 16], ['attack', .002], ['release', .12]]) out[k].value = v; out.connect(ac.destination); // 最後一關：音樂加煙火也不會爆音
     bus = ac.createDynamicsCompressor(); vol = ac.createGain(); vol.gain.value = .85; bus.connect(vol); vol.connect(out);
     noise = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -259,28 +259,42 @@
     if (k === 'paper') [0, .13, .31].forEach((d) => puff(t + d, .16, 6000, 2400, .16, 'highpass')); else if (k === 'fly') { puff(t, .5, 300, 2600, .2, 'bandpass'); puff(t + .4, 1.1, 2600, 500, .14, 'bandpass'); } else [1175, 1480, 1760, 2349].forEach((hz, i) => note(t + i * .07, .9, hz, hz, .12));
   };
 
-  // 音樂：wait 等待時循環，每一聲滴答對準一秒；show 的第 64 秒就是歸零（從 -64 秒開始放，最前面 4 秒幾乎沒聲音，用來對時間）
-  const SONG = { wait: 144, show: 373 }, HUSH = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==', deck = {};
-  const band = () => loud && deck.show && deck.show.live && !deck.show.a.paused && deck.show.a.readyState > 2; // 最後一分鐘的曲子有沒有真的在放
-  function unlock() { // 手機規定要在按下去的那一刻先播過，之後才能自己換歌；所以先放一小段無聲的，用不到的那首就先不下載
-    ac.resume(); for (const k in SONG) { if (!deck[k]) { const a = new Audio(HUSH), v = ac.createGain(); v.gain.value = 0; a.addEventListener('playing', () => setTimeout(music, 150)); ac.createMediaElementSource(a).connect(v); v.connect(out); deck[k] = { a, v, live: false, off: 0, jump: 0, lead: 0 }; } const d = deck[k]; if (!d.live) d.a.play().then(() => { if (!d.live) d.a.pause(); }).catch(() => {}); }
+  // 音樂：wait 等待時循環，每一聲滴答對準一秒；show 的第 64 秒就是歸零（從 -64 秒開始放，最前面兩秒多沒有聲音，用來對時間）
+  // 兩首都讓瀏覽器自己放，不經過 Web Audio，也不調快慢：iPhone 上這兩件事都會讓音樂一頓一頓。先靜音對好時間，放出聲音以後就不再動它
+  const SONG = { wait: 144, show: 373 }, HUSH = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==', LEVEL = .85, deck = {}, saved = {};
+  const hand = matchMedia('(hover: none) and (pointer: coarse)').matches; // 手機、平板
+  const band = () => loud && deck.show && deck.show.set && !deck.show.a.paused && deck.show.a.readyState > 2; // 最後一分鐘的曲子有沒有真的在放
+  const url = (k) => `../assets/2027/bgm-${k}.m4a`, save = (k) => (saved[k] = saved[k] || fetch(url(k)).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => URL.createObjectURL(new Blob([b], { type: 'audio/mp4' }))).catch(() => url(k))); // 先整首下載好，才不會放到一半等網路
+  const load = (d, k, src) => { if (d.ready) return; d.ready = true; d.a.src = src; d.a.loop = k === 'wait'; music(); };
+  const fade = (d, to, ms) => { clearInterval(d.fader); const from = d.a.volume, t0 = performance.now(); d.fader = setInterval(() => { const u = Math.min(1, (performance.now() - t0) / ms); d.a.volume = from + (to - from) * u; if (u === 1) { clearInterval(d.fader); if (!to) d.a.pause(); } }, 40); }; // iPhone 不能調音量，會直接開始、直接停
+  const stop = (d, fast) => { d.on = d.set = false; clearTimeout(d.bye); d.bye = 0; if (hand || fast) { clearInterval(d.fader); d.a.pause(); } else fade(d, 0, 250); };
+  function unlock() { // 手機規定要在按下去的那一刻先播過，之後才能自己換歌；所以兩首都先放一小段無聲的
+    ac.resume();
+    for (const k in SONG) {
+      if (!deck[k]) { const a = new Audio(HUSH); for (const e of ['playing', 'seeked']) a.addEventListener(e, () => setTimeout(music, 320)); deck[k] = { a, ok: false, asked: false, ready: false, on: false, set: false, tries: 0, lead: .1, moved: -9e9, need: 0, bye: 0 }; }
+      const d = deck[k]; if (d.ok) continue; d.a.muted = d.ready; d.a.play().then(() => { d.ok = true; if (!d.on) d.a.pause(); }).catch((e) => { if (e.name !== 'NotAllowedError') d.ok = true; });
+    }
     music();
   }
-  function music() { // 每半秒看一次：該放哪一首、有沒有跟時間對齊
-    if (!deck.show) return; const T = since(), t = ac.currentTime; if (loud && ac.state !== 'running') ac.resume(); vol.gain.setTargetAtTime(band() ? .5 : .85, t, .3);
+  function music() { // 每半秒看一次：該放哪一首
+    if (!deck.show) return; const T = since(), t = performance.now(), here = loud && !(hand && document.hidden); vol.gain.setTargetAtTime(band() ? .5 : .85, ac.currentTime, .3); // 手機切到別的 App 就先停，回來再接著放
     for (const k in deck) {
-      const d = deck[k], { a, v } = d, len = SONG[k], wait = k === 'wait', on = loud && (wait ? T < -60 || T >= 308 : T >= -64 && T < 308);
-      if (loud && !d.live && (on || !wait && T > -150 && T < 0)) { d.live = true; a.src = `../assets/2027/bgm-${k}.m4a`; a.loop = wait; a.preload = 'auto'; a.load(); }
-      if (on && a.paused) d.jump = 1; // 剛開始放：先對好時間，再慢慢變大聲
-      if (wait && T > -61.2 && T < -60) v.gain.setTargetAtTime(0, t + Math.max(0, -60.08 - T), .03); else v.gain.setTargetAtTime(on && !d.jump ? .85 : 0, t, on ? .25 : .12);
-      if (!on) { if (++d.off > 2 && d.live && !a.paused) a.pause(); continue; } d.off = 0;
+      const d = deck[k], { a } = d, len = SONG[k], wait = k === 'wait', on = here && (wait ? T < -60 || T >= 308 : T >= -64 && T < 308);
+      if (loud && !d.asked && (on || !wait && T > -300 && T < 0)) { d.asked = true; if (!wait && T > -64 && !saved.show) load(d, k, url(k)); else save(k).then((src) => load(d, k, src)); } // 晚到的人直接邊下載邊放
+      if (!on) { if (d.on) stop(d); continue; }
+      if (!d.on) { d.on = true; d.set = false; d.tries = 0; d.need = t; d.moved = -9e9; clearInterval(d.fader); if (!a.paused) a.pause(); }
+      if (!d.ready) { if (t - d.need > (wait ? 5000 : 1000)) load(d, k, url(k)); continue; }
+      if (wait && T > -61.2 && T < -60 && !d.bye) d.bye = setTimeout(() => stop(d, true), (-60.05 - T) * 1000); // 接到最後一分鐘的曲子
       const at = wait ? ((T < 0 ? T + 60 : T - 308) % len + len) % len : T + 64; if (!wait && at > len - 1) continue;
-      if (a.paused) { a.currentTime = at + d.lead; a.play().catch(() => {}); continue; }
-      if (a.seeking || a.readyState < 3) continue; let gap = a.currentTime - at; if (wait) gap = ((gap + len / 2) % len + len) % len - len / 2;
-      if (d.jump > 1 && Math.abs(gap) < .8) d.lead = clamp(d.lead - gap, 0, .8); // 跳過去要花一點時間，下次就多跳一點
-      if (Math.abs(gap) > (d.jump && d.jump < 5 ? .08 : .3)) { a.playbackRate = 1; a.currentTime = at + d.lead; d.jump++; } else { d.jump = 0; a.playbackRate = Math.abs(gap) > .03 ? 1 - clamp(gap * .3, -.02, .02) : 1; } // 差一點點就用快慢慢慢追
+      const jump = () => { a.currentTime = at + d.lead; d.moved = t; }, mute = () => { clearInterval(d.fader); a.muted = true; a.volume = 0; };
+      if (a.paused) { if (t - d.moved < 1500 || wait && T > -64.5 && T < -60) continue; d.set = false; d.tries = 0; mute(); jump(); a.play().catch(() => {}); continue; }
+      if (a.seeking || a.readyState < 3 || t - d.moved < 300) continue; let gap = a.currentTime - at; if (wait) gap = ((gap + len / 2) % len + len) % len - len / 2;
+      if (d.set) { if (!wait && Math.abs(gap) > 1 && t - d.moved > 3000) { d.set = false; d.tries = 0; mute(); jump(); } continue; } // 差超過一秒（接過電話、按了再放一次）才重新對
+      if (Math.abs(gap) > (d.tries > 2 ? .25 : wait ? .15 : .07) && d.tries < 5 && !(!wait && T > -61.2 && T < -58)) { if (Math.abs(gap) < 1) d.lead = clamp(d.lead - gap, 0, 1); d.tries++; jump(); continue; } // 跳過去要花一點時間，下次就多跳一點
+      d.set = true; a.muted = false; fade(d, LEVEL, wait ? 1200 : 400);
     }
   }
+  document.addEventListener('visibilitychange', music);
   setInterval(music, 500);
 
   // ===== 每一秒：換階段、換字、換動作 =====
@@ -351,8 +365,9 @@
   if (!quiet) { // 一進來就放音樂
     const FIRST = ['pointerup', 'touchend', 'click', 'keydown'], go = () => sound(true, '音樂開始囉 ♪ 右上角可以關'), first = (e) => {
       if (e.target.closest && e.target.closest('#sound')) return FIRST.forEach((k) => removeEventListener(k, first)); // 直接按音樂鍵的，就照他按的
-      if (!loud) go(); else if (Object.values(deck).some((d) => d.live && !d.a.paused)) FIRST.forEach((k) => removeEventListener(k, first)); else unlock();
+      if (!loud) go(); else if (Object.values(deck).every((d) => d.ok)) FIRST.forEach((k) => removeEventListener(k, first)); else unlock();
     };
+    if (since() < -64 && !navigator.connection?.saveData) setTimeout(() => save('wait'), 2500); // 先下載好，點下去就有聲音
     FIRST.forEach((k) => addEventListener(k, first)); $('sound').querySelector('span').textContent = '點一下開音樂';
     try { wake(); ac.onstatechange = () => { if (ac.state === 'running') { ac.onstatechange = null; go(); } }; if (ac.state === 'running') ac.onstatechange(); } catch (e) { /* 不能出聲的瀏覽器 */ }
   }
