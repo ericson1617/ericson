@@ -1107,6 +1107,21 @@
       "date": "2026-12-25"
     },
     {
+      "title": "跨年短片：俺在這裡等你",
+      "category": "ai",
+      "video": "assets/videos/countdown-2027.mp4",
+      "poster": "assets/videos/countdown-2027-poster.webp",
+      "wide": true,
+      "cover": "assets/works/countdown-2027.webp",
+      "desc": "60 秒的跨年小短片：把 2026 的回憶收好，寫一句話給 2027 的自己，再一起數到最後一秒。記得開聲音！",
+      "tags": [
+        "AI 動畫",
+        "橫式短片",
+        "跨年"
+      ],
+      "date": "2026-12-26"
+    },
+    {
       "title": "115-1 代數數論期末報告",
       "category": "temp",
       "cover": "assets/temp/t20261213a.webp",
