@@ -36,11 +36,11 @@ button { cursor: pointer; border: 0; background: none; padding: 0; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 [hidden] { display: none !important; }
 
-/* 上方：回網站、分享、聲音、全螢幕 */
-header { position: fixed; z-index: 5; inset: max(14px, env(safe-area-inset-top)) 16px auto; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
-header > * { pointer-events: auto; }
-#home { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 15px; padding-right: 14px; border-radius: 99px; background: rgba(10, 12, 50, .45); }
-#home img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .7); }
+/* 右上：分享、聲音、全螢幕；左下：回網站、人數 */
+header { position: fixed; z-index: 5; top: max(14px, env(safe-area-inset-top)); right: 16px; }
+footer { position: fixed; z-index: 5; left: 14px; bottom: max(10px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--soft); }
+#home { display: flex; align-items: center; gap: 8px; text-decoration: none; padding-right: 13px; border-radius: 99px; background: rgba(10, 12, 50, .55); color: var(--ink); }
+#home img { width: 36px; height: 36px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .7); }
 .tools { display: flex; gap: 8px; }
 .tools button { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(10, 12, 50, .45); border: 1.5px solid var(--line); }
 .tools svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -79,7 +79,7 @@ main > * { position: fixed; z-index: 2; }
 @keyframes drop { from { transform: translateY(-105vh) rotate(5deg); } 70% { transform: rotate(-3deg); } to { transform: none; } }
 @keyframes sway { 25% { transform: rotate(1.4deg); } 75% { transform: rotate(-1.4deg); } }
 
-#views { position: fixed; z-index: 4; left: 16px; bottom: max(12px, env(safe-area-inset-bottom)); font-size: 14px; color: var(--soft); } #views b { color: var(--gold); }
+#views b { color: var(--gold); }
 #toast { position: fixed; z-index: 9; left: 50%; bottom: 60px; transform: translateX(-50%); padding: 8px 18px; border-radius: 99px; background: #fff; color: #20224F; font-size: 15px; opacity: 0; transition: opacity .3s; pointer-events: none; } #toast.show { opacity: 1; }
 
 dialog { margin: auto; width: min(92vw, 520px); max-height: 92vh; border: 0; border-radius: 22px; padding: 26px 24px 22px; background: #FFFAEE; color: #33305C; text-align: center; box-shadow: 0 24px 80px rgba(0, 0, 0, .6); }
@@ -105,7 +105,6 @@ body[data-phase="last"] #say { display: none; }
 <canvas id="back" aria-hidden="true"></canvas><canvas id="fire" aria-hidden="true"></canvas><canvas id="city" aria-hidden="true"></canvas>
 
 <header>
-  <a id="home" href="../" aria-label="回阿光的網站"><img src="../assets/avatar.jpg" width="40" height="40" alt=""><span>阿光的網站</span></a>
   <div class="tools">
     <button id="share" type="button" aria-label="邀朋友一起倒數"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
     <button id="sound" type="button" aria-label="煙火的聲音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/><path class="off" d="m17 9 5 6m0-6-5 6"/></svg></button>
@@ -129,7 +128,7 @@ body[data-phase="last"] #say { display: none; }
   <button id="me" type="button" aria-label="跟阿光說說話"><img alt="阿光" src="../assets/2027/sit.webp"></button>
   <p id="say" role="status"></p>
 </main>
-<p id="views" hidden>已經有 <b></b> 個人來點亮 2027</p>
+<footer><a id="home" href="../" aria-label="回阿光的網站"><img src="../assets/avatar.jpg" width="36" height="36" alt=""><span>阿光的網站</span></a><p id="views" hidden>已經有 <b></b> 個人來點亮 2027</p></footer>
 <div id="toast" role="status"></div>
 
 <dialog id="dlg-letter" aria-labelledby="dl-t"><form method="dialog"><h2 id="dl-t">寫一句話給 2027 的自己</h2><p>讓現在的自己，留下一點溫暖給未來的自己。俺先幫你保管，午夜就還給你。</p><textarea id="words" maxlength="120" placeholder="例如：這一年你真的很努力了" aria-label="給 2027 的自己"></textarea><p style="margin:8px 0 0">只會存在這台裝置，不會傳出去。</p><div class="row"><button class="pill" value="no">先不要</button><button class="pill main" value="yes">收好，午夜還我</button></div></form></dialog>
