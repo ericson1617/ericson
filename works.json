@@ -1,6 +1,12 @@
 {
   "categories": [
     {
+      "id": "nye2027",
+      "name": "2027 跨年專區",
+      "icon": "🌙",
+      "desc": "一天一支，陪你倒數到跨年。"
+    },
+    {
       "id": "math",
       "name": "數學互動教室",
       "icon": "📐",
@@ -1107,19 +1113,71 @@
       "date": "2026-12-25"
     },
     {
-      "title": "跨年短片：俺在這裡等你",
-      "category": "ai",
-      "video": "assets/videos/countdown-2027.mp4",
-      "poster": "assets/videos/countdown-2027-poster.webp",
+      "title": "倒數 Day6",
+      "category": "nye2027",
+      "video": "assets/videos/nye2027-day6.mp4",
+      "poster": "assets/videos/nye2027-day6-poster.webp",
       "wide": true,
-      "cover": "assets/works/countdown-2027.webp",
-      "desc": "60 秒的跨年小短片：把 2026 的回憶收好，寫一句話給 2027 的自己，再一起數到最後一秒。記得開聲音！",
-      "tags": [
-        "AI 動畫",
-        "橫式短片",
-        "跨年"
-      ],
-      "date": "2026-12-26"
+      "cover": "assets/works/nye2027-day6.webp",
+      "desc": "",
+      "date": "2026-12-26",
+      "from": "2026-12-26T07:00:00+08:00",
+      "likeId": "跨年短片：俺在這裡等你"
+    },
+    {
+      "title": "倒數 Day5",
+      "category": "nye2027",
+      "video": "assets/videos/nye2027-day5.mp4",
+      "poster": "assets/videos/nye2027-day5-poster.webp",
+      "wide": true,
+      "cover": "assets/works/nye2027-day5.webp",
+      "desc": "",
+      "date": "2026-12-27",
+      "from": "2026-12-27T07:00:00+08:00"
+    },
+    {
+      "title": "倒數 Day4",
+      "category": "nye2027",
+      "video": "assets/videos/nye2027-day4.mp4",
+      "poster": "assets/videos/nye2027-day4-poster.webp",
+      "wide": true,
+      "cover": "assets/works/nye2027-day4.webp",
+      "desc": "",
+      "date": "2026-12-28",
+      "from": "2026-12-28T07:00:00+08:00"
+    },
+    {
+      "title": "倒數 Day3",
+      "category": "nye2027",
+      "video": "assets/videos/nye2027-day3.mp4",
+      "poster": "assets/videos/nye2027-day3-poster.webp",
+      "wide": true,
+      "cover": "assets/works/nye2027-day3.webp",
+      "desc": "",
+      "date": "2026-12-29",
+      "from": "2026-12-29T07:00:00+08:00"
+    },
+    {
+      "title": "倒數 Day2",
+      "category": "nye2027",
+      "video": "assets/videos/nye2027-day2.mp4",
+      "poster": "assets/videos/nye2027-day2-poster.webp",
+      "wide": true,
+      "cover": "assets/works/nye2027-day2.webp",
+      "desc": "",
+      "date": "2026-12-30",
+      "from": "2026-12-30T07:00:00+08:00"
+    },
+    {
+      "title": "倒數 Day1",
+      "category": "nye2027",
+      "video": "assets/videos/nye2027-day1.mp4",
+      "poster": "assets/videos/nye2027-day1-poster.webp",
+      "wide": true,
+      "cover": "assets/works/nye2027-day1.webp",
+      "desc": "",
+      "date": "2026-12-31",
+      "from": "2026-12-31T07:00:00+08:00"
     },
     {
       "title": "115-1 代數數論期末報告",
