@@ -241,7 +241,7 @@
   // ===== 每一秒：換階段、換字、換動作 =====
   const seen = {}, put = (id, html) => { if (seen[id] === html) return; seen[id] = html; const e = $(id); e.innerHTML = html; e.classList.remove('fade'); void e.offsetWidth; e.classList.add('fade'); };
   let sayEnd = 0, talkNext = 0, talkAt = 0, posed = '', watched = 0, arrived = null;
-  const say = (s, ms = 6500) => { $('say').textContent = s; $('say').classList.add('show'); sayEnd = Date.now() + ms; if (guy) guy.talk(Math.min(ms, s.length * 95)); };
+  const say = (s, ms = 6500) => { const b = $('say'), r = document.createRange(); b.style.width = ''; b.textContent = s; r.selectNodeContents(b); b.style.width = Math.ceil(r.getBoundingClientRect().width) + 31 + 'px'; /* 兩行的時候，泡泡剛好包住字 */ $('say').classList.add('show'); sayEnd = Date.now() + ms; if (guy) guy.talk(Math.min(ms, s.length * 95)); };
   const pose = (k) => { if (guy && posed !== k) guy.mood(posed = k); };
   function chat(T) { // 看時間說不同的話
     const h = new Date(now() + 8 * 36e5).getUTCHours(), left = -T, set = left < 600 ? 'soon' : left < 3600 ? 'hour' : h < 5 ? 'late' : left < 86400 ? 'eve' : 'far', a = TALK[set]; say(a[talkNext++ % a.length], 7500); talkAt = Date.now();
