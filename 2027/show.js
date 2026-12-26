@@ -74,7 +74,7 @@
     css('me', { left: x - w / 2, top: y, width: w, height: h });
     place();
     css('hug', { top: wide ? Math.min(H * .68, mid - 90) : y - 66 }); css('cap', { top: wide ? mid - 116 : y - 92 - 95 * kk });
-    css('after', { top: H * (wide ? .4 : .34) }); const roomy = wide && H >= 520; $('mail').textContent = roomy ? '✉️ 2026 年的你，留了一句話' : '✉️ 你的信'; css('mail', roomy ? { left: '50%', right: 'auto', top: mid + roof.th + 14, bottom: 'auto', transform: 'translateX(-50%)' } : { left: 'auto', right: 14, top: 'auto', bottom: 'max(8px, env(safe-area-inset-bottom))', transform: 'none' });
+    css('after', { top: H * (wide ? .4 : .34) }); const roomy = wide && H >= 520; $('mail').textContent = roomy ? '✉️ 2026 年的你，留了一句話' : '✉️ 你的信'; css('mail', roomy ? { left: '50%', right: 'auto', top: mid + roof.th + 14, bottom: 'auto', transform: 'translateX(-50%)' } : { left: W > 700 ? 'auto' : 14, right: W > 700 ? 14 : 'auto', top: 'auto', bottom: 'max(8px, env(safe-area-inset-bottom))', transform: 'none' });
     css('gift', wide ? { left: W * .05, width: clamp(Math.min(W * .21, H * .4), 150, 360), top: H * .4 } : { left: 14, width: Math.min(W * .41, 176), top: Math.min(y + h * .3 + 14, H - 122 - Math.min(W * .41, 176) * .53) }); // 手機：下面要留給左下角的連結
     // 星星
     const q = still('back'), r = seeded(77), n = Math.round(W * H / 7000); twinkle = [];

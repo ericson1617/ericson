@@ -107,7 +107,7 @@ body[data-phase="last"] #sky button { pointer-events: none; } body[data-phase="s
 body:not([data-phase="wait"]) #units, body:not([data-phase="last"]) #hug, body[data-ten] #hug, body:not([data-phase="show"]) #cap { display: none; }
 body:is([data-phase="last"], [data-phase="show"], [data-phase="after"]) #title { opacity: 0; }
 body[data-phase="last"] #say { display: none; }
-@media (max-width: 700px) { #home span, #views span { display: none; } #views b { margin-right: 4px; } #home { padding: 0; } #mail { padding: 7px 15px; font-size: 15px; } #say { font-size: 15px; } #gift { font-size: 12.5px; } }
+@media (max-width: 700px) { #home span, #views span { display: none; } #views b { margin-right: 4px; } #home { padding: 0; } footer { left: auto; right: 14px; flex-direction: row-reverse; } #mail { padding: 7px 15px; font-size: 15px; } #say { font-size: 15px; } #gift { font-size: 12.5px; } }
 @media (max-height: 519px) and (min-width: 560px) { #title { top: 20px; left: 18px; right: auto; font-size: 19px; } #views { display: none; } } @media (max-height: 519px) and (max-width: 559px) { #title { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
 </style>
@@ -148,6 +148,6 @@ body[data-phase="last"] #say { display: none; }
 <dialog id="dlg-wall" aria-labelledby="dw-t"><form method="dialog"><h2 id="dw-t">跨年限定桌布，送給陪俺倒數的你</h2><img id="wall-img" alt="阿光的 2027 跨年限定桌布"><div class="row"><a id="dl-pc" class="pill main" download>下載電腦版</a><a id="dl-phone" class="pill main" download>下載手機版</a><button class="pill" style="order: 2">關閉</button></div></form></dialog>
 <script src="aguang.js?v=3"></script>
 <script src="wish.js?v=7"></script>
-<script src="show.js?v=9"></script>
+<script src="show.js?v=10"></script>
 </body>
 </html>
