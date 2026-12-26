@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """把 Zen Maru Gothic 只留下網站用到的字，存成 assets/fonts/zmg-<粗細>.woff2（首頁的字）和 zmg-<粗細>-x.woff2（少用的字，用到才下載）。
 
-網站加了新文字（works.json、notes.json、index.html、holidays.js）後重跑一次：
+另外替跨年倒數頁做一份很小的 ny27-<粗細>.woff2（只有 2027/ 用到的字）；
+Zen Maru Gothic 是日文字型，沒有「你、桌、吧」這些字，用同樣圓圓的 Huninn（粉圓）補成 ny27-tc.woff2。
+網站加了新文字（works.json、notes.json、index.html、holidays.js、2027/）後重跑一次：
     python3 scripts/subset-font.py
 需要：pip install fonttools brotli；會自動從 Google Fonts 下載完整字型（放在 /tmp）。
 沒收進來的字會用系統字型顯示，不會變成方塊。
@@ -11,6 +13,7 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+TC = 'https://fonts.gstatic.com/s/huninn/v9/OpNNnoINg9bQ4xkpjg.ttf'
 SRC = {500: 'cGWtCPA', 700: 'cUW1CPA', 900: 'caW9CPA'}
 URL = 'https://fonts.gstatic.com/s/zenmarugothic/v20/o-0XIpIxzW5b-RxT-6A8jWAtCp-{}.ttf'
 # 每日一抽的鼓勵語在賽爾號圖庫的共用模組裡，有那個 repo 就一起收
@@ -39,15 +42,18 @@ for w, key in SRC.items():
     ttf = pathlib.Path('/tmp') / f'zmg-{w}.ttf'
     if not ttf.exists():
         urllib.request.urlretrieve(URL.format(key), ttf)
+if not os.path.exists('/tmp/huninn.ttf'):
+    urllib.request.urlretrieve(TC, '/tmp/huninn.ttf')
 have = {chr(c) for c in TTFont('/tmp/zmg-500.ttf').getBestCmap()}  # 表情符號等字型沒有的字不用列
 core &= have; extra &= have
+ny = {c for c in ''.join(chr(c) for c in range(0x20, 0x7f)) + '，。、！？：；「」（）～…—・０１２３４５６７８９' + ''.join(strip(read('2027/' + f)) for f in ('index.html', 'show.js')) if ord(c) >= 0x20}
 print(len(core), 'chars +', len(extra), 'extra')
 
 out = ROOT / 'assets' / 'fonts'
 out.mkdir(parents=True, exist_ok=True)
-for w in SRC:
-    ttf = pathlib.Path('/tmp') / f'zmg-{w}.ttf'
-    for suffix, chars in (('', core), ('-x', extra)):
+for w in [*SRC, 'tc']:
+    ttf = '/tmp/huninn.ttf' if w == 'tc' else f'/tmp/zmg-{w}.ttf'
+    for name, chars in [('ny27-tc', ny - have)] if w == 'tc' else [(f'zmg-{w}', core), (f'zmg-{w}-x', extra)] + ([(f'ny27-{w}', ny & have)] if w > 500 else []):
         opts = subset.Options()
         opts.flavor = 'woff2'
         opts.layout_features = ['*']
@@ -56,7 +62,7 @@ for w in SRC:
         s = subset.Subsetter(opts)
         s.populate(text=''.join(sorted(chars)))
         s.subset(font)
-        dst = out / f'zmg-{w}{suffix}.woff2'
+        dst = out / f'{name}.woff2'
         subset.save_font(font, str(dst), opts)
         print(dst.name, os.path.getsize(dst) // 1024, 'KB')
 

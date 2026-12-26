@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>阿光的 2027 跨年倒數</title>
+<meta name="description" content="阿光在屋頂佔好位子了，一起等 2027 吧！歸零那一刻，放 5 分鐘的數學煙火給你看。">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://ericson1617.github.io/ericson/2027/">
+<meta name="theme-color" content="#070A2E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="阿光 Ericson">
+<meta property="og:url" content="https://ericson1617.github.io/ericson/2027/">
+<meta property="og:title" content="阿光的 2027 跨年倒數">
+<meta property="og:description" content="阿光在屋頂佔好位子了，一起等 2027 吧！歸零那一刻，放 5 分鐘的數學煙火給你看。">
+<meta property="og:image" content="https://ericson1617.github.io/ericson/assets/2027/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/ny27-900.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Zen Maru Gothic"; font-weight: 700; font-display: swap; src: url(../assets/fonts/ny27-700.woff2) format("woff2"); }
+@font-face { font-family: "Zen Maru Gothic"; font-weight: 900; font-display: swap; src: url(../assets/fonts/ny27-900.woff2) format("woff2"); }
+@font-face { font-family: Huninn; font-weight: 400; font-display: swap; src: url(../assets/fonts/ny27-tc.woff2) format("woff2"); }
+:root { --ink: #F6F3FF; --soft: #CFCBF5; --gold: #FFDC83; --night: #0B0E3A; --line: rgba(255, 255, 255, .22); }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { font: 700 17px/1.6 "Zen Maru Gothic", Huninn, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; color: var(--ink); background: #0B0730 linear-gradient(#070A2E, #10154A 34%, #1F2268 58%, #3A2F80 76%, #6A4390); -webkit-tap-highlight-color: transparent; }
+canvas { position: fixed; pointer-events: none; } body > canvas { inset: 0; width: 100%; height: 100%; }
+button, a { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; padding: 0; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[hidden] { display: none !important; }
+
+/* 上方：回網站、分享、聲音、全螢幕 */
+header { position: fixed; z-index: 5; inset: max(14px, env(safe-area-inset-top)) 16px auto; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+header > * { pointer-events: auto; }
+#home { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 15px; padding-right: 14px; border-radius: 99px; background: rgba(10, 12, 50, .45); }
+#home img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .7); }
+.tools { display: flex; gap: 8px; }
+.tools button { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(10, 12, 50, .45); border: 1.5px solid var(--line); }
+.tools svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tools button[aria-pressed="true"] { background: var(--gold); color: #2A1E00; border-color: var(--gold); }
+#sound .on, #sound[aria-pressed="true"] .off { display: none; } #sound[aria-pressed="true"] .on { display: inline; }
+
+/* 中間的文字 */
+main > * { position: fixed; z-index: 2; }
+#title { left: 0; right: 0; top: clamp(70px, 9.5vh, 100px); text-align: center; font-size: clamp(21px, 1.5vw + 1.9vh, 38px); font-weight: 900; letter-spacing: .04em; text-shadow: 0 2px 16px #070A2E; transition: opacity .6s; }
+#units span { position: absolute; transform: translateX(-50%); font-size: clamp(15px, 1.5vw, 22px); color: var(--soft); }
+#you { transform: translate(-50%, -100%); padding: 3px 12px; border-radius: 99px; background: #FFE3EC; color: #7A1D45; font-size: 14px; white-space: nowrap; opacity: 0; transition: opacity .6s; pointer-events: none; }
+#you.show { opacity: 1; }
+#formula { left: 0; right: 0; text-align: center; font-weight: 900; font-size: clamp(26px, 4.4vw, 60px); color: var(--gold); } #formula sup, #formula sub { font-size: .6em; }
+#hug, #cap { left: 0; right: 0; padding: 0 20px; text-align: center; text-shadow: 0 2px 14px #070A2E, 0 0 4px #070A2E; text-wrap: balance; pointer-events: none; }
+#hug { font-size: clamp(20px, 2.4vw, 34px); font-weight: 900; }
+#cap b { display: block; font-weight: 900; font-size: clamp(18px, 2vw, 30px); color: var(--gold); } #cap span { display: block; font-size: clamp(16px, 1.5vw, 22px); }
+.fade { animation: fade .9s both; } @keyframes fade { from { opacity: 0; transform: translateY(8px); } }
+.pill { padding: 10px 22px; border-radius: 99px; border: 1.5px solid var(--line); background: rgba(20, 22, 80, .62); text-decoration: none; }
+.pill.main { background: var(--gold); border-color: var(--gold); color: #33260A; font-weight: 900; }
+@media (hover: hover) { .pill:hover, .tools button:hover { border-color: var(--gold); } .pill.main:hover { filter: brightness(1.08); } }
+#mail { z-index: 3; } #letter, #mail { left: 50%; transform: translateX(-50%); white-space: nowrap; }
+#after { left: 50%; transform: translateX(-50%); width: min(92vw, 640px); text-align: center; text-shadow: 0 2px 14px #070A2E; }
+#after h2 { font-size: clamp(22px, 2.7vw, 38px); font-weight: 900; } #after p { font-size: clamp(16px, 1.6vw, 21px); color: var(--soft); margin: 4px 0 18px; }
+#after div { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; text-shadow: none; }
+
+/* 阿光和他說的話 */
+#guy { z-index: 3; } #me { z-index: 3; } #me img { display: block; width: 100%; height: 100%; } #me.live img { visibility: hidden; }
+#say { z-index: 3; max-width: 300px; padding: 9px 15px; border-radius: 18px 18px 4px 18px; background: #fff; color: #20224F; font-size: 16px; line-height: 1.5; text-wrap: balance; box-shadow: 0 8px 24px rgba(5, 6, 30, .4); opacity: 0; transition: opacity .5s; pointer-events: none; } #say.show { opacity: 1; }
+
+/* 兩顆光把桌布吊下來 */
+#gift { z-index: 4; padding: 7px 7px 5px; border-radius: 14px; background: #FFF8E6; color: #4A3510; font-size: 14px; line-height: 1.4; box-shadow: 0 14px 40px rgba(5, 6, 30, .55); transform-origin: 50% -120px; transition: scale 1.6s, translate 1.6s; animation: drop 5s cubic-bezier(.2, .7, .3, 1) both, sway 5s 5s ease-in-out infinite; }
+#gift img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 9px; } #gift b { display: block; font-weight: 900; font-size: 1.12em; margin-top: 5px; }
+#gift.small { scale: .7; translate: -14% 40%; }
+#gift::before, #gift::after { content: ""; position: absolute; top: -120px; width: 1.5px; height: 120px; background: linear-gradient(rgba(255, 236, 180, .9), rgba(255, 236, 180, .35)); } #gift::before { left: 14%; } #gift::after { right: 14%; }
+#gift i { position: absolute; top: -127px; width: 14px; height: 14px; margin: 0 -6px; border-radius: 50%; background: #FFF6D8; box-shadow: 0 0 18px 7px rgba(255, 220, 130, .75); } #gift i:first-of-type { left: 14%; } #gift i:last-of-type { right: 14%; }
+@keyframes drop { from { transform: translateY(-105vh) rotate(5deg); } 70% { transform: rotate(-3deg); } to { transform: none; } }
+@keyframes sway { 25% { transform: rotate(1.4deg); } 75% { transform: rotate(-1.4deg); } }
+
+#views { position: fixed; z-index: 4; left: 16px; bottom: max(12px, env(safe-area-inset-bottom)); font-size: 14px; color: var(--soft); } #views b { color: var(--gold); }
+#toast { position: fixed; z-index: 9; left: 50%; bottom: 60px; transform: translateX(-50%); padding: 8px 18px; border-radius: 99px; background: #fff; color: #20224F; font-size: 15px; opacity: 0; transition: opacity .3s; pointer-events: none; } #toast.show { opacity: 1; }
+
+dialog { margin: auto; width: min(92vw, 520px); max-height: 92vh; border: 0; border-radius: 22px; padding: 26px 24px 22px; background: #FFFAEE; color: #33305C; text-align: center; box-shadow: 0 24px 80px rgba(0, 0, 0, .6); }
+dialog::backdrop { background: rgba(5, 6, 30, .62); }
+dialog h2 { font-size: 23px; font-weight: 900; line-height: 1.45; text-wrap: balance; } dialog p { font-size: 15.5px; margin: 6px 0 14px; color: #6A668F; }
+dialog textarea { width: 100%; height: 118px; padding: 12px 14px; border-radius: 14px; border: 2px solid #D9D2EE; background: #fff; font: inherit; color: #33305C; resize: none; }
+dialog textarea:focus { outline: none; border-color: #7D6BD6; }
+dialog .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
+dialog .pill { background: #fff; border-color: #CFC7EA; } dialog .pill.main { background: #4B3FB0; border-color: #4B3FB0; color: #fff; }
+#dlg-wall { width: min(94vw, 860px); } #dlg-wall img { display: block; max-width: 100%; max-height: 62vh; margin: 14px auto 0; border-radius: 12px; }
+#dlg-open blockquote { margin: 14px 0 4px; padding: 18px; border-radius: 14px; background: #fff; font-size: 20px; font-weight: 900; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* 什麼時候出現什麼 */
+body:not([data-phase="wait"]) :is(#units, #letter, #you), body:not([data-phase="last"]) #hug, body:not([data-ten]) #formula, body[data-ten] #hug, body:not([data-phase="show"]) #cap { display: none; }
+body:is([data-phase="last"], [data-phase="show"], [data-phase="after"]) #title { opacity: 0; }
+body[data-phase="last"] #say { display: none; }
+@media (max-width: 700px) { #home span { display: none; } #home { padding: 0; } #say { font-size: 15px; } #gift { font-size: 12.5px; } }
+@media (max-height: 480px) { #title { top: 18px; font-size: 19px; } #views { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body data-phase="wait">
+<canvas id="back" aria-hidden="true"></canvas><canvas id="fire" aria-hidden="true"></canvas><canvas id="city" aria-hidden="true"></canvas>
+
+<header>
+  <a id="home" href="../" aria-label="回阿光的網站"><img src="../assets/avatar.jpg" width="40" height="40" alt=""><span>阿光的網站</span></a>
+  <div class="tools">
+    <button id="share" type="button" aria-label="邀朋友一起倒數"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
+    <button id="sound" type="button" aria-label="煙火的聲音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/><path class="off" d="m17 9 5 6m0-6-5 6"/></svg></button>
+    <button id="full" type="button" aria-label="全螢幕"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <h1 id="title">阿光的 2027 跨年倒數</h1>
+  <p class="sr" id="sr" role="timer"></p>
+  <div id="units" aria-hidden="true"><span>天</span><span>時</span><span>分</span><span>秒</span></div>
+  <p id="you" aria-hidden="true">這顆光是你 ✨</p>
+  <p id="formula" aria-hidden="true"></p>
+  <p id="hug"></p>
+  <button id="letter" class="pill" type="button">✉️ 寫一句話給 2027 的自己</button>
+  <div id="cap"></div>
+  <section id="after" hidden><h2>謝謝你陪俺跨年</h2><p>新的一年，看見自己可能的光吧 ✨</p><div><button id="again" class="pill main" type="button">🎆 再放一次煙火</button><a class="pill" href="../">回阿光的網站</a></div></section>
+  <button id="gift" type="button" hidden><i></i><i></i><img id="gift-img" alt=""><b>跨年限定桌布</b>點開就能下載</button>
+  <button id="mail" class="pill" type="button" hidden>✉️ 2026 年的你，留了一句話</button>
+  <canvas id="guy" aria-hidden="true"></canvas>
+  <button id="me" type="button" aria-label="跟阿光說說話"><img alt="阿光" src="../assets/2027/wait.webp"></button>
+  <p id="say" role="status"></p>
+</main>
+<p id="views" hidden>已經有 <b></b> 個人來點亮 2027</p>
+<div id="toast" role="status"></div>
+
+<dialog id="dlg-letter" aria-labelledby="dl-t"><form method="dialog"><h2 id="dl-t">寫一句話給 2027 的自己</h2><p>讓現在的自己，留下一點溫暖給未來的自己。俺先幫你保管，午夜就還給你。</p><textarea id="words" maxlength="120" placeholder="例如：這一年你真的很努力了" aria-label="給 2027 的自己"></textarea><p style="margin:8px 0 0">只會存在這台裝置，不會傳出去。</p><div class="row"><button class="pill" value="no">先不要</button><button class="pill main" value="yes">收好，午夜還我</button></div></form></dialog>
+<dialog id="dlg-open" aria-labelledby="do-t"><form method="dialog"><h2 id="do-t"></h2><blockquote id="letter-text"></blockquote><div class="row"><button class="pill main">好，我收到了 ❤️</button></div></form></dialog>
+<dialog id="dlg-wall" aria-labelledby="dw-t"><form method="dialog"><h2 id="dw-t">跨年限定桌布，送給陪俺倒數的你</h2><img id="wall-img" alt="阿光的 2027 跨年限定桌布"><div class="row"><a id="dl-pc" class="pill main" download>下載電腦版</a><a id="dl-phone" class="pill main" download>下載手機版</a><button class="pill" style="order: 2">關閉</button></div></form></dialog>
+<script src="aguang.js"></script>
+<script src="show.js"></script>
+</body>
+</html>
