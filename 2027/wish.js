@@ -55,7 +55,7 @@ window.wishes = ({ now, calm, say, cue, sfx, look, glow, view }) => {
   function measure() { const r = form.getBoundingClientRect(); paper = { w: r.width / 2, h: r.height / 2, x: r.left + r.width / 2, y: r.top + r.height / 2 }; return { x: paper.x, y: paper.y, f: UP, tilt: .5, s: Math.min(paper.h * .62, 150) }; }
   async function unfold() { // 點紙飛機：飛到中間，攤開成一張信紙
     if (state !== 'rest') return; state = 'busy'; tag.hidden = true; shade.style.opacity = 0; form.inert = true; dlg.className = ''; const a = pose;
-    const party = phase === 'after'; $('dl-t').textContent = party ? '寫下你的 2027 心願' : '寫一句話給 2027 的自己'; $('dl-p').textContent = party ? '寫好了，就讓它飛上去吧。' : '俺先幫你收好，午夜就還給你。';
+    $('dl-t').textContent = phase === 'after' ? '寫下你的 2027 心願' : '寫一句話給 2027 的自己';
     dlg.showModal(); dlg.append(svg); const b = measure(); sfx('paper');
     await run(1150, (t) => { const u = smooth(t / .55), v = 1 - u; draw({ x: mix(a.x, b.x, u), y: mix(a.y, b.y, u) - Math.sin(u * Math.PI) * 60, f: a.f.map((q, i) => q * v + UP[i] * u), tilt: mix(a.tilt, .5, u), roll: 0, s: mix(a.s, b.s, u), open: clamp((t - .4) / .6) }); });
     if (!dlg.open) return; dlg.className = 'ready'; form.inert = false; state = 'open'; if (matchMedia('(pointer: fine)').matches) words.focus(); setTimeout(() => { if (state === 'open') show(false); }, 200);
@@ -109,7 +109,7 @@ window.wishes = ({ now, calm, say, cue, sfx, look, glow, view }) => {
     } while (sky.children.length > seats.length) sky.lastChild.remove();
   }
   function read1(w, from) { // 從那顆星星的位置彈出來
-    open = w; w.seen = true; const { W, H } = view(), r = (from || card).getBoundingClientRect(); $('wish-text').textContent = w.text; $('wish-by').textContent = '— ' + (w.name || (w.at ? '你' : '路過的朋友')); $('wish-wait').hidden = !(w.at && w.pub && !others.some((o) => same(o, w)));
+    open = w; w.seen = true; const { W, H } = view(), r = (from || card).getBoundingClientRect(); $('wish-text').textContent = w.text; $('wish-by').textContent = '— ' + (w.name || (w.at ? '你' : '路過的朋友'));
     card.style.setProperty('--fx', from ? r.left + r.width / 2 - W / 2 + 'px' : '0px'); card.style.setProperty('--fy', from ? r.top + r.height / 2 - H / 2 + 'px' : '40px'); if (!card.open) card.showModal(); const f = card.querySelector('form'); f.style.animation = 'none'; void f.offsetWidth; f.style.animation = ''; sfx('star'); paint();
   }
   $('wish-next').addEventListener('click', () => { const all = [...slots.filter(Boolean), ...everyone().filter((w) => !slots.some((s) => s && same(s, w)))], w = all[(all.findIndex((x) => same(x, open)) + 1) % all.length], i = slots.indexOf(w); read1(w, i >= 0 ? $('sky').children[i] : null); });
