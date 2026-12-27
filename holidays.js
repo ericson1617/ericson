@@ -447,7 +447,7 @@
       <div class="ct-live"><div class="ct-tiles" role="timer" aria-label="離 2027 還有">${['天', '時', '分', '秒'].map((u) => `<div><b>00</b><span>${u}</span></div>`).join('')}</div>
         <p class="ct-math" id="ct-math"></p></div>
       <a class="ct-go" href="2027/">🎆 進入倒數現場</a>
-      <div class="ct-line" aria-hidden="true"><i></i><u></u><img alt="" width="97" height="200"><span style="left:0">${day(from)}</span><span style="left:50%">${day((from + target) / 2)}</span><span style="left:100%">2027</span></div>`);
+      <div class="ct-line" aria-hidden="true"><i></i><u></u><b></b><span style="left:0">${day(from)}</span><span style="left:50%">${day((from + target) / 2)}</span><span style="left:100%">2027</span></div>`);
     box.id = 'count'; box.setAttribute('aria-label', '跨年倒數'); slot.append(box);
     const go = box.querySelector('.ct-go');
     go.addEventListener('click', (e) => { // 夜色從按鈕散開，再進到倒數頁；那邊的光點會從同一個位置飛出來
@@ -457,19 +457,17 @@
       const sim = /[?&]now=/.test(location.search) ? '?now=' + new Date(now() + 8 * 36e5).toISOString().slice(0, 19) : ''; // 彩排的時間一起帶過去
       setTimeout(() => { location.href = go.getAttribute('href') + sim; }, reduce ? 0 : 560); addEventListener('pageshow', () => iris.remove(), { once: true });
     });
-    const tiles = box.querySelectorAll('.ct-tiles b'), math = box.querySelector('.ct-math'), run = box.querySelector('img'), bar = box.querySelector('.ct-line u');
-    const frames = Array.from({ length: 8 }, (_, i) => Object.assign(new Image(), { src: `assets/aguang/runR/${i}.webp` })); let f = 0, last = null;
-    run.src = frames[0].src;
-    const legs = reduce ? 0 : setInterval(() => { if (!document.hidden && last > 0) run.src = frames[f = (f + 1) % 8].src; }, 110);
+    const tiles = box.querySelectorAll('.ct-tiles b'), math = box.querySelector('.ct-math'), run = box.querySelector('.ct-line b'), bar = box.querySelector('.ct-line u');
+    let last = null; // 時間線上走路的是瀚宇星皇蘇摩（assets/suma/hanyu-walk.webp：上排平常走，下排笑著走，各 12 格，取自蘇摩養成攻略的動作）
     const party = () => {
-      clearInterval(legs); run.src = 'assets/aguang/jump/2.webp'; run.style.left = bar.style.width = '100%';
+      run.style.left = bar.style.width = '100%';
       box.classList.add('done');
       go.textContent = '🎆 看 5 分鐘的煙火';
       box.querySelector('.ct-live').innerHTML = '<h2>🎉 2027 新年快樂！</h2><p class="ct-wish">新的一年，也做<b>獨一無二</b>的自己。</p>';
     };
     const tick = () => {
       const ms = target - now(), s = Math.ceil(ms / 1000);
-      if (now() >= end) { clearInterval(timer); clearInterval(legs); slot.remove(); return; }
+      if (now() >= end) { clearInterval(timer); slot.remove(); return; }
       if (s === last) return; const prev = last; last = s;
       if (s <= 0) {
         if (!box.classList.contains('done')) { party(); if (prev > 0 && prev <= 10) { pop('<small>e<sup>iπ</sup> + 1 = 0</small><b>2027</b><strong>新年快樂！</strong>', 9000); if (!reduce) celebrate(); } }
@@ -493,7 +491,10 @@
     .ct-go { display: inline-block; margin: 12px 0 2px; padding: 11px 24px; border-radius: 99px; background: #FFD45A; color: #33260A; font-size: 17px; font-weight: 900; text-decoration: none; box-shadow: 0 6px 20px rgba(20, 16, 60, .22); transition: transform .2s; } .ct-go:hover { transform: translateY(-2px); }
     .ct-iris { position: fixed; inset: 0; z-index: 95; background: #070A2E; clip-path: circle(0 at var(--x) var(--y)); animation: ctiris .56s cubic-bezier(.5, 0, .75, .5) forwards; } @keyframes ctiris { to { clip-path: circle(150vmax at var(--x) var(--y)); } }
     .ct-line { position: relative; height: 104px; margin: 0 34px; } .ct-line i, .ct-line u { position: absolute; left: 0; top: 74px; height: 5px; border-radius: 3px; } .ct-line i { width: 100%; background: var(--line); } .ct-line u { background: var(--accent); }
-    .ct-line img { position: absolute; top: 4px; width: 35px; height: 72px; transform: translateX(-50%); } .ct-line span { position: absolute; top: 82px; transform: translateX(-50%); font-size: 13px; font-weight: 700; color: var(--soft); }
+    .ct-line b { position: absolute; top: 3px; width: 86px; height: 78px; margin-left: -43px; background: url(assets/suma/hanyu-walk.webp) 0 0 / 1032px 156px; animation: sumawalk .78s steps(12) infinite, sumasmile 7s step-end infinite; }
+    .count.done .ct-line b { background-position-y: -78px; animation: sumawalk .78s steps(12) infinite, sumahop .62s ease-in-out infinite alternate; }
+    @keyframes sumawalk { to { background-position-x: -1032px; } } @keyframes sumasmile { 82% { background-position-y: -78px; } } @keyframes sumahop { to { transform: translateY(-13px); } }
+    @media (prefers-reduced-motion: reduce) { .ct-line b, .count.done .ct-line b { animation: none; } } .ct-line span { position: absolute; top: 82px; transform: translateX(-50%); font-size: 13px; font-weight: 700; color: var(--soft); }
     .ct-wish { margin: 0; font-size: 22px; font-weight: 700; } .ct-wish b { color: var(--accent); font-weight: 900; }
     .hol-fire { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 60; pointer-events: none; }
     .hol-pop { position: fixed; z-index: 59; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; pointer-events: none; color: #FFF6DC; background: radial-gradient(circle at 50% 50%, rgba(10, 12, 50, .82), rgba(10, 12, 50, .5) 45%, rgba(10, 12, 50, 0) 75%); animation: holpop .3s ease-out; }
