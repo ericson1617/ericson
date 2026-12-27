@@ -162,6 +162,19 @@
       "date": "2026-12-14"
     },
     {
+      "title": "鑲嵌畫室",
+      "category": "math",
+      "url": "https://ericson1617.github.io/115-1-_---/paint/",
+      "cover": "assets/works/tessellation-studio.webp",
+      "desc": "從一張正方形開始，剪一塊、推一推、轉一轉，就能鋪滿整個畫面；分平移、旋轉、我的鑲嵌畫三站，最後設計一張自己的鑲嵌畫。",
+      "tags": [
+        "平移鑲嵌",
+        "旋轉鑲嵌",
+        "平板可用"
+      ],
+      "date": "2026-12-28"
+    },
+    {
       "title": "考試時鐘",
       "category": "school",
       "url": "",
@@ -1124,6 +1137,21 @@
         "聖誕"
       ],
       "date": "2026-12-25"
+    },
+    {
+      "title": "鑲嵌：一張正方形，變出一整片世界",
+      "category": "ai",
+      "video": "assets/videos/tessellation-intro.mp4",
+      "poster": "assets/videos/tessellation-intro-poster.webp",
+      "wide": true,
+      "cover": "assets/works/tessellation-intro.webp",
+      "desc": "兩分鐘的數學課開場動畫：一張正方形剪一刀、推一下變成魚，轉一轉又是另一種美，最後畫成自己的鑲嵌畫。原創配樂，記得開聲音！",
+      "tags": [
+        "AI 動畫",
+        "數學",
+        "鑲嵌"
+      ],
+      "date": "2026-12-28"
     },
     {
       "title": "倒數 Day6",
