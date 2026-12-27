@@ -1,6 +1,6 @@
 /* 節日特別版：背景動畫、跨年倒數、彩蛋。
-   只有節日期間 index.html 才會載入這個檔案，平常不影響網站速度。
-   期間設定在 index.html 的 HOLIDAYS、COUNT；網址加 ?theme=xmas|xmasday|newyear|newyearday|cny|cnyday|pi 或 ?now=2026-12-31T23:59:40 可以預覽。 */
+   只有節日期間和凌晨 1～4 點的彩蛋，index.html 才會載入這個檔案，平常不影響網站速度。
+   期間設定在 index.html 的 HOLIDAYS、COUNT；網址加 ?theme=xmas|xmasday|newyear|newyearday|cny|cnyday|pi|desk 或 ?now=2026-12-31T23:59:40 可以預覽。 */
 (() => {
   const TAU = Math.PI * 2, FONT = '"Zen Maru Gothic", "Noto Sans TC", sans-serif';
   const rnd = (a, b) => a + Math.random() * (b - a), one = (a) => a[Math.floor(Math.random() * a.length)];
@@ -118,6 +118,7 @@
     cny(env) { return lunar(env, false); },
     cnyday(env) { return lunar(env, true); },
     pi: piDay,
+    desk: nightDesk,
   };
 
   // ===== 農曆新年：燈籠、梅花、金箔、鞭炮，還有坐在祥雲上的小羊 =====
@@ -294,6 +295,78 @@
         ctx.globalAlpha = 1;
         if (!reduce) for (const f of XM.flakes) { f.y += f.v * step(); f.p += .012 * step(); if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; } }
       },
+    };
+  }
+
+  // ===== 凌晨 1～4 點的彩蛋：夜裡的書桌。筆尖的光會飄出窗外變成星星 =====
+  // 座標都用原圖的 1122×1402；圖檔左邊多 8px 純色，拿來往左拉長成一整片窗戶
+  function nightDesk({ ctx, W, H, layer, seeded, reduce, step, dot, redraw }) {
+    const IW = 1122, IH = 1402, tall = W / H < .85, R = seeded(114);
+    const s = tall ? Math.max(H / IH, W / 800) : H / IH, vis = W / s; // 手機：桌燈和阿光都要在畫面裡
+    const x0 = tall ? -Math.min(IW - vis, Math.max(0, 675 - vis / 2)) * s : W - IW * s, y0 = H - IH * s, left = -x0 / s; // left＝畫面左緣在原圖的位置
+    const sky = [[85, 590, 20, 560], [85, 765, 110, 560]]; if (left < -40) sky.push([left, -30, 20, 600], [left, -30, 20, 600]);
+    const inSky = (r) => { const [a, b, c, d] = sky[Math.floor(r() * sky.length)]; return [a + r() * (b - a), c + Math.pow(r(), 1.3) * (d - c)]; };
+    const stars = Array.from({ length: Math.round(Math.min(110, 34 + Math.max(0, -left) * .06)) }, () => { const [x, y] = inSky(R); return { x, y, r: .7 + R() * 1.3, p: R() * TAU, k: .4 + R() * .9 }; });
+    const lamps = [[126, 762, 15, 18], [217, 739, 9, 9], [565, 763, 10, 9]].map((w, i) => ({ w, p: i * 2.1 })); // 遠方還亮著的窗，偶爾有一戶熄燈
+    let pic = null, born = 0, dust = [], next = 0, met = null, nextMet = 0, blink = 0, nextBlink = 0;
+    const im = new Image(); im.decoding = 'async';
+    im.onload = () => {
+      const [c, g] = layer(W, H, 1.5); g.translate(x0, y0); g.scale(s, s); g.imageSmoothingQuality = 'high';
+      if (left < 0) { // 寬螢幕：窗景和桌面往左延伸，再補上窗框和遠方的房子
+        g.drawImage(im, 1, 0, 5, IH, left - 2, 0, -left + 4, IH);
+        g.save(); g.beginPath(); g.rect(left - 2, 0, -left - 2, 893); g.clip();
+        for (let x = left - 60; x < 0;) { const w = 60 + R() * 90, h = 90 + R() * 130; g.fillStyle = `rgba(12,26,66,${.22 + R() * .2})`; g.fillRect(x, 893 - h, w, h); if (R() < .3) { const wx = x + w * (.25 + R() * .4), wy = 893 - h * (.4 + R() * .35), z = 7 + R() * 5; g.fillStyle = 'rgba(255,190,96,.75)'; g.fillRect(wx, wy, z, z * 1.15); g.fillStyle = 'rgba(40,34,60,.6)'; g.fillRect(wx + z / 2 - .6, wy, 1.2, z * 1.15); } x += w * (.55 + R() * .5); }
+        g.restore();
+        for (let x = -690; x > left - 60; x -= 700) g.drawImage(im, 26, 0, 57, 893, x, 0, 57, 893);
+      }
+      g.drawImage(im, 8, 0, IW, IH, 0, 0, IW, IH);
+      if (y0 > 0) g.drawImage(im, 8, 0, IW, 2, 0, -y0 / s - 2, IW, y0 / s + 3);
+      pic = c; redraw();
+    };
+    im.src = 'assets/egg-desk.webp';
+    const eye = (x, y, rx, ry, rot, skin) => {
+      ctx.fillStyle = skin; ctx.beginPath(); ctx.ellipse(x + .6, y + 1, rx + 2.8, ry + 2.6, rot, 0, TAU); ctx.fill();
+      ctx.strokeStyle = '#2B1D3E'; ctx.lineWidth = 3.4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - rx, y + 5); ctx.quadraticCurveTo(x, y + 11, x + rx + 1, y + 4); ctx.stroke();
+    };
+    return {
+      back(t) {
+        if (!pic) return;
+        born ||= t; ctx.globalAlpha = reduce ? 1 : Math.min(1, (t - born) / 900); const on = ctx.globalAlpha;
+        ctx.drawImage(pic, 0, 0, W, H); ctx.save(); ctx.translate(x0, y0); ctx.scale(s, s);
+        for (const a of stars) { ctx.globalAlpha = on * (reduce ? .7 : .25 + .6 * Math.abs(Math.sin(t / 1300 * a.k + a.p))) * (1 - a.y / 640); ctx.fillStyle = '#FFF4DC'; ctx.beginPath(); ctx.arc(a.x, a.y, a.r / Math.max(.6, s), 0, TAU); ctx.fill(); }
+        if (!reduce) for (const { w, p } of lamps) { const k = Math.min(1, Math.max(0, (Math.sin(t / 7300 + p) - .72) * 14)); if (k) { ctx.globalAlpha = on * k; ctx.fillStyle = '#13244F'; ctx.fillRect(...w); } }
+        // 桌燈的光慢慢呼吸
+        ctx.globalAlpha = on * (reduce ? .1 : .1 + .05 * Math.sin(t / 1500) + .012 * Math.sin(t / 210)); dot(405, 815, 330, '255,190,96');
+        if (reduce) { ctx.restore(); ctx.globalAlpha = 1; return; }
+        // 馬克杯的熱氣
+        ctx.lineCap = 'round'; ctx.strokeStyle = '#E9EEFF';
+        for (let i = 0; i < 3; i++) {
+          const u = (t / 5200 + i / 3) % 1; ctx.lineWidth = 5 + u * 7;
+          for (let q = 0; q < 9; q++) { const f = (v) => [198 + i * 7 - 7 + Math.sin(v * 5 + t / 1100 + i * 2) * (3 + v * 9), 958 - v * 92 - u * 26], a = f(q / 9), b = f((q + 1) / 9); ctx.globalAlpha = on * .055 * Math.sin(Math.PI * u) * Math.sin(Math.PI * (q + .5) / 9); ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke(); }
+        }
+        // 筆尖的光飄上去，到了窗外亮一下，像多了一顆星
+        if (t > next) { next = t + rnd(700, 1500); const [x, y] = [rnd(tall ? Math.max(left + 30, 330) : 180, 610), rnd(130, 470)]; dust.push({ x, y, bx: rnd(420, 560), by: rnd(620, 760), t0: t, d: rnd(6500, 9500), r: rnd(3.2, 6) }); }
+        dust = dust.filter((p) => t < p.t0 + p.d); ctx.fillStyle = '#FFD98A';
+        for (const p of dust) {
+          const u = (t - p.t0) / p.d, m = Math.min(1, u / .8), e = 1 - (1 - m) ** 1.8, x = (1 - e) ** 2 * 592 + 2 * e * (1 - e) * p.bx + e * e * p.x + Math.sin(u * 9 + p.r) * 7, y = (1 - e) ** 2 * 972 + 2 * e * (1 - e) * p.by + e * e * p.y;
+          const a = u < .08 ? u / .08 : u < .8 ? .75 : 1 - (u - .8) / .2, r = p.r * (u < .8 ? .8 + .2 * Math.sin(t / 260 + p.r) : 1 + 1.1 * Math.sin((u - .8) / .2 * Math.PI));
+          ctx.globalAlpha = on * a * .35; dot(x, y, r * 3.4, '255,200,110'); ctx.globalAlpha = on * a; ctx.fillStyle = '#FFE3A6';
+          ctx.beginPath(); ctx.moveTo(x, y - r); ctx.quadraticCurveTo(x + r * .16, y - r * .16, x + r, y); ctx.quadraticCurveTo(x + r * .16, y + r * .16, x, y + r); ctx.quadraticCurveTo(x - r * .16, y + r * .16, x - r, y); ctx.quadraticCurveTo(x - r * .16, y - r * .16, x, y - r); ctx.fill();
+        }
+        // 偶爾一顆流星劃過窗外
+        if (!nextMet) nextMet = t + 4000;
+        if (!met && t > nextMet) met = { t0: t, x: left < -500 ? rnd(left * .7, -120) : rnd(430, 700), y: rnd(60, 180) };
+        if (met) {
+          const u = (t - met.t0) / 1100; if (u >= 1) { met = null; nextMet = t + rnd(9000, 17000); } else {
+            const x = met.x - u * 330, y = met.y + u * 170, g = ctx.createLinearGradient(x, y, x + 120, y - 62); g.addColorStop(0, 'rgba(255,250,235,.95)'); g.addColorStop(1, 'rgba(180,205,255,0)');
+            ctx.save(); ctx.beginPath(); if (met.x < 0) ctx.rect(left, 0, -left - 4, 640); else ctx.rect(80, 0, 690, 640); ctx.clip();
+            ctx.globalAlpha = on * Math.sin(Math.PI * u); ctx.strokeStyle = g; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 120, y - 62); ctx.stroke(); ctx.restore();
+          }
+        }
+        if (t > nextBlink) { if (nextBlink) blink = t; nextBlink = t + rnd(2600, 5600); }
+        if (t - blink < 150) { ctx.globalAlpha = 1; eye(715, 770, 7.5, 16, -.2, '#EEAA7C'); eye(762.5, 765.5, 8.5, 17.5, -.19, '#E5A17B'); }
+        ctx.restore(); ctx.globalAlpha = 1;
+      }, front() {},
     };
   }
 
