@@ -85,11 +85,11 @@
   function view() { // 給紙飛機和星星用：畫面大小、屋頂，和星星要避開的地方（no）
     const goal = dotGoal, party = since() >= 0, tight = !wide || H < 520, rect = (e) => { const q = e.getBoundingClientRect(); return [q.left, q.top, q.right, q.bottom]; }, { x, y, ay, kk } = me, tw = Math.min(H * (wide ? .34 : .25), 330 * clamp(H / 850, .5, 1.5)), tx = W * (wide ? .19 : .2);
     const cell = (key) => cellsFor(key).out.map(([a, b, h]) => [a, b, a + h * .714, b + h]), all = (l) => [Math.min(...l.map((r) => r[0])), Math.min(...l.map((r) => r[1])), Math.max(...l.map((r) => r[2])), Math.max(...l.map((r) => r[3]))], title = document.createRange(); title.selectNodeContents($('title'));
-    const no = [rect(title), ...['share', 'sound', 'full'].map((k) => rect($(k))), [x - 122 * kk - 300, ay - 205 * kk - 95, x - 100 * kk, ay - 205 * kk], [x - 150 * kk, y - 40 * kk, x + 150 * kk, ay], [tx - tw * .12, roof.y - tw * .8, tx + tw * .12, H]];
+    let digits = []; const no = [rect(title), ...['share', 'sound', 'full'].map((k) => rect($(k))), [x - 122 * kk - 300, ay - 205 * kk - 95, x - 100 * kk, ay - 205 * kk], [x - 150 * kk, y - 40 * kk, x + 150 * kk, ay], [tx - tw * .12, roof.y - tw * .8, tx + tw * .12, H]];
     if (party) { no.push(all(cell('mini'))); if (!$('after').hidden) no.push(rect($('after'))); no.push(wide ? [0, H * .38, W * .05 + 380, H] : [0, y - 20, 200, H]); }
-    else if (tight) { no.push(...cell('wait'), ...[...$('units').children].map(rect)); } // 小螢幕：數字中間的空位也放星星，最後一分鐘再收起來
+    else if (tight) digits = [...cell('wait'), ...[...$('units').children].map(rect)]; // 小螢幕：數字附近盡量不放星星，最後一分鐘再收起來
     else { const w = all(cell('wait')); w[3] += (w[3] - w[1]) * .3; no.push(w, all(cell('two')), [W / 2 - 230, 0, W / 2 + 230, 110]); } // 大螢幕：最後十秒的大數字和算式也要避開
-    dotGoal = goal; return { W, H, wide, tight, me, crew: crew.on, ridge, drop: roof.drop, no, low: wide ? roof.y - clamp(H * .13, 50, 130) : y - 12 };
+    dotGoal = goal; return { W, H, wide, tight, me, crew: crew.on, ridge, drop: roof.drop, no, digits, low: wide ? roof.y - clamp(H * .13, 50, 130) : y - 12 };
   }
   const crew = pals({ calm, view: () => ({ W, H, wide, me, ridge, lite: Q < 1 }), relayout: () => layout(), cue: (...l) => cue(...l), look: (x, y) => { eye = { x, y, till: performance.now() + 300 }; }, say: (s, ms) => { say(s, ms, true); talkAt = Date.now(); }, quiet: () => { sayEnd = 0; talkAt = Date.now(); $('say').classList.remove('show'); } }); // 12/31 來陪阿光的豆豆人
   function city(q) {
