@@ -1,9 +1,9 @@
 /* 阿光的 2027 跨年倒數。網址加 ?now=2026-12-31T23:59:40 可以彩排（台灣時間）。
    煙火是固定的劇本，位置用時間算出來：每個人看到的都一樣，晚到會直接接上正在放的那一段。
-   阿光說的話在 TALK、ACTS、HUGS，桌布在 WALL；會動的阿光在 aguang.js，紙飛機和心願星星在 wish.js，12/31 來陪他的豆豆人在 pals.js。 */
+   阿光說的話在 TALK、ACTS、HUGS，賀圖在 CARD_PREVIEW；會動的阿光在 aguang.js，紙飛機和心願星星在 wish.js，12/31 來陪他的豆豆人在 pals.js。 */
 (() => {
   const $ = (id) => document.getElementById(id), body = document.body, TAU = Math.PI * 2;
-  const TARGET = Date.UTC(2026, 11, 31, 16), SHOW = 300, GIFT_END = Date.UTC(2027, 0, 1, 16); // 台灣時間 1/1 00:00；煙火放 300 秒；1/2 00:00 收起桌布
+  const TARGET = Date.UTC(2026, 11, 31, 16), SHOW = 300, GIFT_END = Date.UTC(2027, 0, 1, 16); // 台灣時間 1/1 00:00；煙火放 300 秒；1/2 00:00 收起賀圖
   const SHIFT = (() => { const v = Date.parse((new URLSearchParams(location.search).get('now') || '') + '+08:00'); return v ? v - Date.now() : 0; })();
   const now = () => Date.now() + SHIFT, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = (u) => (u < .5 ? 4 * u ** 3 : 1 - (2 - 2 * u) ** 3 / 2);
@@ -11,12 +11,12 @@
   const since = () => (replay ? Date.now() - replay : now() - TARGET) / 1000; // 歸零後幾秒，負的就是還沒到
 
   const guy = window.aguang ? aguang($('guy')) : null; if (guy) guy.ready = () => $('me').classList.add('live'); // 會動的阿光
-  const WALL = { pc: '../assets/2027/desktop.jpg', phone: '../assets/2027/phone.jpg', small: ['../assets/2027/wall-pc.webp', '../assets/2027/wall-phone.webp'] };
+  const CARD_PREVIEW = '../assets/2027/aguang-new-year-2027.webp';
 
   // ===== 阿光說的話 =====
   const TALK = {
-    far: ['俺先來佔位子，你慢慢來，不急～', '這一年辛苦了，先坐下來休息一下吧。', '你一來，天上就多了一顆光。', '午夜過後，俺有一張限定桌布要送你。', '天上的星星是大家的心願，點一顆看看吧。', '一個人跨年也沒關係，俺在這裡陪你。'],
-    eve: ['今天是 2026 的最後一天，謝謝你來陪俺。', '晚餐吃了沒？跨年也要好好吃飯喔 XD', '有想見的人，記得傳個訊息給他。', '天上的星星是大家的心願，點一顆看看吧。', '一個人跨年也沒關係，俺在這裡陪你。', '午夜過後，俺有一張限定桌布要送你。'],
+    far: ['俺先來佔位子，你慢慢來，不急～', '這一年辛苦了，先坐下來休息一下吧。', '你一來，天上就多了一顆光。', '午夜過後，俺有一張限定賀圖要送你。', '天上的星星是大家的心願，點一顆看看吧。', '一個人跨年也沒關係，俺在這裡陪你。'],
+    eve: ['今天是 2026 的最後一天，謝謝你來陪俺。', '晚餐吃了沒？跨年也要好好吃飯喔 XD', '有想見的人，記得傳個訊息給他。', '天上的星星是大家的心願，點一顆看看吧。', '一個人跨年也沒關係，俺在這裡陪你。', '午夜過後，俺有一張限定賀圖要送你。'],
     hour: ['倒杯熱的，找個舒服的位子坐好吧～', '等一下有 5 分鐘的煙火，俺準備很久了！', '想聽音樂和煙火聲，按右上角的「開音樂」。'],
     soon: ['快到了快到了，俺好緊張 🥹', '可以叫家人一起來看喔！', '想聽音樂和煙火聲，按右上角的「開音樂」。'],
     late: ['這麼晚還沒睡呀？早點休息，明天俺還在。'],
@@ -75,8 +75,10 @@
     crew.layout(); place();
     const head = crew.on ? h * .32 : 0; css('hug', { top: wide ? Math.min(H * .68, mid - 90) - head : y - 66 }); css('cap', { top: wide ? mid - 116 - head * 1.9 : y - 92 - 95 * kk }); // 豆豆人來了，字要往上讓
     css('after', { top: H * (wide ? .4 : .34) }); const roomy = wide && H >= 520; $('mail').textContent = roomy ? '✉️ 2026 年的你，留了一句話' : '✉️ 你的信'; css('mail', roomy ? { left: '50%', right: 'auto', top: mid + roof.th + 14, bottom: 'auto', transform: 'translateX(-50%)' } : { left: W > 700 ? 'auto' : 14, right: W > 700 ? 14 : 'auto', top: 'auto', bottom: W > 700 ? 40 : 'max(8px, env(safe-area-inset-bottom))', transform: 'none' }); // 右下角是回網站的小字，寬螢幕要往上讓
-    css('gift', wide ? { left: W * .05, width: clamp(Math.min(W * .21, H * .4), 150, 360), top: H * .4 } : crew.on ? { left: 12, width: Math.min(W * .32, 176), top: y + 30 } : { left: 14, width: Math.min(W * .41, 176), top: Math.min(y + h * .3 + 14, H - 122 - Math.min(W * .41, 176) * .53) }); // 手機：下面要留給左下角的連結
-    $('gift').style.setProperty('--low', crew.on && !wide ? '10%' : '40%'); // 星星
+    const cardWidth = wide ? clamp(Math.min(W * .16, H * .26), 92, 232) : clamp(Math.min(W * .30, H * .164), 84, 148);
+    const cardTop = wide ? H * .4 : Math.min(y + 30, H - 108 - cardWidth * 1.25);
+    css('gift', { left: wide ? W * .045 : 12, width: cardWidth, top: Math.max(12, Math.min(cardTop, H - 65 - cardWidth * 1.25)) });
+    $('gift').style.setProperty('--low', wide ? '25%' : '10%');
     const q = still('back'), r = seeded(77), n = Math.round(W * H / 7000); twinkle = [];
     q.fillStyle = '#fff'; for (let i = 0; i < n; i++) { q.globalAlpha = .2 + r() * .6; q.beginPath(); q.arc(r() * W, r() ** 1.4 * roof.y, .5 + r() * .9, 0, TAU); q.fill(); }
     for (let i = 0; i < (wide ? 18 : 10); i++) { const s = [r() * W, r() * roof.y * .75, 3 + r() ** 2 * 8]; if (i % 2) twinkle.push(s); else star(q, ...s, .9); }
@@ -324,13 +326,13 @@
       put('cap', arrived > 3 && T - arrived < 6 && !replay ? '<b>晚到也沒關係</b><span>煙火還在放，快坐下來一起看～</span>' : act[1] ? `<b>${act[1]}</b><span>${act[2]}</span>` : `<b class="solo">${act[2]}</b>`);
       const moves = act[3].split(' '); plan = moves[Math.floor((T - act[0]) / 5) % moves.length]; $('sr').textContent = ''; watched++;
       if (T < 1.5) { say('新年快樂！！🎉', 9000); if (loud && !band()) [523, 659, 784, 1047].forEach((hz, i) => note(ac.currentTime + i * .07, 1.8, hz, hz, .22, 'triangle')); }
-      else if (T >= 15 && T < 16.1 && !$('gift').hidden) say('這張桌布送你，只有今天有喔！', 8000);
+      else if (T >= 15 && T < 16.1 && !$('gift').hidden) say('這張賀圖送你，只有今天有喔！', 8000);
       else if (T >= 30 && T < 31.1 && sky.letters().length) say('對了，這是你之前交給俺保管的。', 9000);
     } else {
       plan = 'wave'; const ok = watched > 20 || replay;
       if ($('after').hidden) { $('after').querySelector('h2').textContent = ok ? '謝謝你陪俺跨年' : '錯過了也沒關係'; $('after').querySelector('p').textContent = ok ? '新的一年，一起發光發熱啦～' : '按一下，俺再放一次給你看。'; $('after').hidden = false; }
     }
-    const party = phase === 'show' || phase === 'after', gift = party && (T >= 10) && now() < GIFT_END && now() >= TARGET; if (gift && !$('gift-img').src) $('gift-img').src = WALL.small[0]; $('gift').hidden = !gift; $('gift').classList.toggle('small', T > 32);
+    const party = phase === 'show' || phase === 'after', gift = party && (T >= 10) && now() < GIFT_END && now() >= TARGET; if (gift && !$('gift-img').src) $('gift-img').src = CARD_PREVIEW; $('gift').hidden = !gift; $('gift').classList.toggle('small', T > 32);
     $('mail').hidden = !(party && T >= 28 && sky.letters().length); crew.tick(T, phase); sky.tick(T, phase);
   }
 
@@ -377,7 +379,7 @@
     const list = sky.letters(), day = (at) => { const d = new Date(at + 8 * 36e5); return `${d.getUTCFullYear()} 年 ${d.getUTCMonth() + 1} 月 ${d.getUTCDate()} 日`; }; $('do-t').textContent = list.length > 1 ? '2026 年的你，留給現在的你' : `${day(list[0].at)}的你，留給現在的你`;
     $('letter-text').replaceChildren(...list.map((w) => { const q = document.createElement('blockquote'); q.textContent = w.text; if (list.length > 1) { const e = document.createElement('small'); e.textContent = day(w.at) + (w.name ? '，' + w.name : ''); q.append(e); } return q; })); $('dlg-open').showModal();
   });
-  $('gift').addEventListener('click', () => { $('dl-pc').classList.toggle('main', wide); $('dl-phone').classList.toggle('main', !wide); $('dl-pc').style.order = wide ? 0 : 1; $('wall-img').src = WALL.small[wide ? 0 : 1]; $('dl-pc').href = WALL.pc; $('dl-pc').download = '阿光的2027跨年桌布-電腦版.jpg'; $('dl-phone').href = WALL.phone; $('dl-phone').download = '阿光的2027跨年桌布-手機版.jpg'; $('dlg-wall').showModal(); });
+  $('gift').addEventListener('click', () => { $('wall-img').src = CARD_PREVIEW; $('dlg-wall').showModal(); });
   for (const d of document.querySelectorAll('dialog:not(#dlg-letter)')) d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
   const awake = () => { if (document.visibilityState === 'visible') navigator.wakeLock?.request('screen').catch(() => {}); }; awake(); document.addEventListener('visibilitychange', awake); // 倒數時手機不要自己關螢幕
   let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(layout, 120); });

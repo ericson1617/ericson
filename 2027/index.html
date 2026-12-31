@@ -66,9 +66,9 @@ main > * { position: fixed; z-index: 2; }
 #pal-say { z-index: 5; padding: 7px 13px; border-radius: 16px; background: #fff; color: #20224F; font-size: 15px; line-height: 1.45; text-align: center; box-shadow: 0 8px 24px rgba(5, 6, 30, .4); opacity: 0; transition: opacity .35s; pointer-events: none; } #pal-say.show { opacity: 1; } #pal-say::after { content: ""; position: absolute; left: var(--t); bottom: -6px; width: 13px; height: 13px; margin-left: -6.5px; background: #fff; border-radius: 0 0 4px 0; transform: rotate(45deg); }
 #say { z-index: 5; max-width: 300px; padding: 9px 15px; border-radius: 18px 18px 4px 18px; background: #fff; color: #20224F; font-size: 16px; line-height: 1.5; text-wrap: balance; box-shadow: 0 8px 24px rgba(5, 6, 30, .4); opacity: 0; transition: opacity .5s; pointer-events: none; } #say.show { opacity: 1; }
 
-/* 兩顆光把桌布吊下來 */
+/* 兩顆光把賀圖吊下來 */
 #gift { z-index: 4; padding: 7px 7px 5px; border-radius: 14px; background: #FFF8E6; color: #4A3510; font-size: 14px; line-height: 1.4; box-shadow: 0 14px 40px rgba(5, 6, 30, .55); transform-origin: 50% -120px; transition: scale 1.6s, translate 1.6s; animation: drop 5s cubic-bezier(.2, .7, .3, 1) both, sway 5s 5s ease-in-out infinite; }
-#gift img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 9px; } #gift b { display: block; font-weight: 900; font-size: 1.12em; margin-top: 5px; }
+#gift img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; border-radius: 9px; } #gift b { display: block; font-weight: 900; font-size: 1.12em; margin-top: 5px; }
 #gift.small { scale: .7; translate: -14% var(--low, 40%); }
 #gift::before, #gift::after { content: ""; position: absolute; top: -120px; width: 1.5px; height: 120px; background: linear-gradient(rgba(255, 236, 180, .9), rgba(255, 236, 180, .35)); } #gift::before { left: 14%; } #gift::after { right: 14%; }
 #gift i { position: absolute; top: -127px; width: 14px; height: 14px; margin: 0 -6px; border-radius: 50%; background: #FFF6D8; box-shadow: 0 0 18px 7px rgba(255, 220, 130, .75); } #gift i:first-of-type { left: 14%; } #gift i:last-of-type { right: 14%; }
@@ -83,7 +83,12 @@ dialog::backdrop { background: rgba(5, 6, 30, .62); }
 dialog h2 { font-size: 23px; font-weight: 900; line-height: 1.45; text-wrap: balance; } dialog p { font-size: 15.5px; margin: 6px 0 14px; color: #6A668F; }
 dialog .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
 dialog .pill { background: #fff; border-color: #CFC7EA; } dialog .pill.main { background: #4B3FB0; border-color: #4B3FB0; color: #fff; }
-#dlg-wall { width: min(94vw, 860px); } #dlg-wall img { display: block; max-width: 100%; max-height: 62vh; margin: 14px auto 0; border-radius: 12px; }
+#dlg-wall { width: min(94vw, 520px); max-height: 94dvh; padding: 18px 14px; }
+#dlg-wall h2 { font-size: clamp(17px, 4.5vw, 22px); }
+#dlg-wall img { display: block; width: auto; height: auto; max-width: 100%; max-height: min(64vh, 620px); max-height: min(64dvh, calc(94dvh - 158px), 620px); object-fit: contain; margin: 12px auto 0; border-radius: 10px; }
+#dlg-wall .pill { padding-inline: 16px; }
+@media (max-height: 470px) { #dlg-wall { padding: 10px; } #dlg-wall img { margin-top: 6px; max-height: calc(94vh - 118px); } #dlg-wall .row { margin-top: 8px; } }
+@media (max-height: 519px) { #gift { font-size: 12px; } }
 #dlg-open form { max-height: 78vh; overflow: auto; } #dlg-open blockquote { margin: 14px 0 4px; padding: 18px; border-radius: 14px; background: #fff; font-size: 20px; font-weight: 900; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; } #dlg-open small { display: block; font-size: 13.5px; font-weight: 700; color: #7A76A0; }
 
 /* 紙飛機攤開的信紙：摺痕和飛機的邊是同一條線 */
@@ -131,7 +136,7 @@ body[data-phase="last"] :is(#say, #pal-say) { display: none; }
   <div id="sky"></div>
   <div id="cap"></div>
   <section id="after" hidden><h2>謝謝你陪俺跨年</h2><p>新的一年，看見自己可能的光吧 ✨</p><div><button id="again" class="pill main" type="button">🎆 再放一次煙火</button><a class="pill" href="../">回阿光的網站</a></div></section>
-  <button id="gift" type="button" hidden><i></i><i></i><img id="gift-img" alt=""><b>跨年限定桌布</b>點開就能下載</button>
+  <button id="gift" type="button" aria-haspopup="dialog" aria-controls="dlg-wall" hidden><i></i><i></i><img id="gift-img" alt=""><b>新年賀圖</b>點開下載</button>
   <button id="mail" class="pill" type="button" hidden></button>
   <canvas id="pals" aria-hidden="true"></canvas>
   <div id="pal-taps"></div>
@@ -148,10 +153,10 @@ body[data-phase="last"] :is(#say, #pal-say) { display: none; }
 <dialog id="dlg-letter" aria-labelledby="dl-t"><form method="dialog"><h2 id="dl-t" tabindex="-1" autofocus>寫一句話給 2027 的自己</h2><textarea id="words" maxlength="60" rows="3" placeholder="例如：這一年你真的很努力了" aria-label="你想說的話，最多 60 個字"></textarea><label class="by">— <input id="by" maxlength="10" placeholder="你的暱稱，可以不寫" aria-label="你的暱稱，可以不寫" autocomplete="off"></label><label class="pub"><input id="pub" type="checkbox" checked><span><span class="yes">變成星星，讓大家也看得到</span><span class="no">變成星星，只有自己看得到</span></span></label><div class="row"><button id="not-now" class="pill" type="button">先不要</button><button class="pill main">摺成飛機，飛出去</button></div></form></dialog>
 <dialog id="dlg-wish" aria-label="一顆心願"><form method="dialog"><p id="wish-text"></p><p id="wish-by"></p><button class="sr">關閉</button></form></dialog>
 <dialog id="dlg-open" aria-labelledby="do-t"><form method="dialog"><h2 id="do-t"></h2><div id="letter-text"></div><div class="row"><button class="pill main">好，我收到了 ❤️</button></div></form></dialog>
-<dialog id="dlg-wall" aria-labelledby="dw-t"><form method="dialog"><h2 id="dw-t">跨年限定桌布，送給陪俺倒數的你</h2><img id="wall-img" alt="阿光的 2027 跨年限定桌布"><div class="row"><a id="dl-pc" class="pill main" download>下載電腦版</a><a id="dl-phone" class="pill main" download>下載手機版</a><button class="pill" style="order: 2">關閉</button></div></form></dialog>
+<dialog id="dlg-wall" aria-labelledby="dw-t"><form method="dialog"><h2 id="dw-t">新年賀圖，送給陪俺倒數的你</h2><img id="wall-img" alt="2027 Happy New Year，阿光在星空下伸手邀你一起迎接新年"><div class="row"><a class="pill main" href="../assets/2027/aguang-new-year-2027.png" download="阿光的2027新年賀圖.png">下載賀圖原檔</a><button class="pill">關閉</button></div></form></dialog>
 <script src="aguang.js?v=3"></script>
 <script src="wish.js?v=9"></script>
 <script src="pals.js?v=2"></script>
-<script src="show.js?v=14"></script>
+<script src="show.js?v=15"></script>
 </body>
 </html>
